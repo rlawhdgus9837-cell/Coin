@@ -1,0 +1,14 @@
+{
+  "name": "crypto-core-tycoon-server",
+  "version": "1.0.0",
+  "description": "Real-time multiplayer server for Crypto Core Tycoon (Global Ranking, Live Chat, Guild Presence, PvP Arena)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ws": "^8.17.1"
+  }
+}
