@@ -110,6 +110,17 @@ async function flushDb() {
   }
 }
 
+function sanitizeLegacyPlayers() {
+  let changed = false;
+  for (const [uid, p] of Object.entries(db.players || {})) {
+    if (!p || (!p.title && !(p.wealth > 0))) {
+      delete db.players[uid];
+      changed = true;
+    }
+  }
+  if (changed) saveDb();
+}
+
 function sanitizeLegacyAiGuilds() {
   const gs = db.guildState;
   if (!gs || !Array.isArray(gs.guilds)) return;
@@ -136,6 +147,7 @@ function saveDb() {
 
 function getRankings() {
   return Object.values(db.players)
+    .filter(p => p && (p.title || (p.wealth || 0) > 0))
     .sort((a, b) => (b.wealth || 0) - (a.wealth || 0))
     .slice(0, 100);
 }
@@ -191,8 +203,8 @@ function handleGuildApi(req, res) {
 
   const uid = String(req.headers['x-guild-device'] || req.body?.uid || 'anon');
   const nick = decodeURIComponent(String(req.headers['x-guild-nickname'] || '')).trim().slice(0, 12);
-  if (nick && uid !== 'anon') {
-    db.players[uid] = { ...(db.players[uid] || { uid, wealth: 0 }), name: nick };
+  if (nick && uid !== 'anon' && db.players[uid]) {
+    db.players[uid].name = nick;
   }
 
   if (req.query.profile) {
@@ -402,6 +414,7 @@ setInterval(() => {
 
 initPersistence().then(() => {
   sanitizeLegacyAiGuilds();
+  sanitizeLegacyPlayers();
   server.listen(PORT, () => {
     console.log(`Crypto Core Tycoon Server running on port ${PORT}`);
   });

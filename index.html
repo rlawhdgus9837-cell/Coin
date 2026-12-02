@@ -2284,7 +2284,7 @@ function getMpUid(){
 }
 const mpState = {
   uid: getMpUid(),
-  serverUrl: (()=>{try{return localStorage.getItem(MP_SRV_KEY)||'';}catch{return '';}})(),
+  serverUrl: (()=>{try{const v=localStorage.getItem(MP_SRV_KEY);return v||(location.protocol.startsWith('http')?location.origin:'');}catch{return location.protocol.startsWith('http')?location.origin:'';}})(),
   ws: null,
   connected: false,
   onlinePlayers: {},
@@ -2383,7 +2383,7 @@ function syncPlayerHeartbeat(){
   mpState.onlinePlayers[mpState.uid]=me;
   if(mpState.ws&&mpState.ws.readyState===1){
     mpState.ws.send(JSON.stringify({type:'sync_player',player:me}));
-  }else if(mpState.serverUrl&&mpState.serverUrl.startsWith('https://')){
+  }else if(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl)){
     fetch(mpState.serverUrl+'/api/player/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(me)})
       .then(r=>r.ok?r.json():null).then(d=>{if(d?.rankings){mpState.globalRankings=d.rankings;if(state.activeModal==='ranking')renderModalContent();}}).catch(()=>{});
   }
@@ -2394,7 +2394,7 @@ function syncPlayerHeartbeat(){
 function connectMultiplayer(){
   if(mpState.ws){try{mpState.ws.close();}catch{}mpState.ws=null;mpState.connected=false;}
   const url=mpState.serverUrl;
-  if(!url||!url.startsWith('https://'))return;
+  if(!url||!/^https?:\/\//i.test(url))return;
   try{
     const wsUrl=url.replace(/^http/i,'ws')+'/ws';
     const ws=new WebSocket(wsUrl);
@@ -2424,7 +2424,7 @@ function connectMultiplayer(){
         }
       }catch{}
     };
-    ws.onclose=()=>{mpState.connected=false;};
+    ws.onclose=()=>{mpState.connected=false;clearTimeout(mpState._reconn);mpState._reconn=setTimeout(()=>{if(mpState.serverUrl&&!mpState.connected)connectMultiplayer();},5000);};
   }catch{}
 }
 
@@ -5059,7 +5059,7 @@ function renderModalContent() {
             <span class="mono text-xs font-black w-7 text-center ${rankNum <= 3 ? 'text-amber-300' : 'text-slate-400'}">${rankBadge}</span>
             <div class="min-w-0">
               <div class="text-xs font-black ${item.isMe ? 'text-amber-300' : 'text-white'} truncate">${safeName(item.name)} ${item.isReal?(item.isMe||(Date.now()-(mpState.onlinePlayers[item.uid]?.lastSeen||0)<40000)?'<span class="online-dot">🟢 온라인</span>':'<span class="offline-dot">⚪ 오프라인</span>'):''}</div>
-              <div class="text-[10px] text-slate-400 truncate">${item.isMe ? getCurrentEra().title : item.title}</div>
+              <div class="text-[10px] text-slate-400 truncate">${item.isMe ? getCurrentEra().title : (item.title || '2010년 · 비트코인 & 도지 태동기')}</div>
             </div>
           </div>
           <div class="mono text-xs font-extrabold ${item.isMe ? 'text-emerald-300' : 'text-slate-200'} shrink-0">
