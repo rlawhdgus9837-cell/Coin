@@ -49,6 +49,13 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '512kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => {
+  const pubIdx = path.join(__dirname, 'public', 'index.html');
+  const rootIdx = path.join(__dirname, 'index.html');
+  if (fs.existsSync(pubIdx)) return res.sendFile(pubIdx);
+  if (fs.existsSync(rootIdx)) return res.sendFile(rootIdx);
+  res.status(404).send('index.html not found');
+});
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, online: Object.keys(getOnlineSnapshot()).length, totalPlayers: Object.keys(db.players).length });
