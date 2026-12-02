@@ -617,7 +617,132 @@ body{background:#121722!important;color:#e2e8f0!important;font-size:13.5px}
 .chat-input-row button{background:#0ea5e9;color:#fff;font-weight:900;padding:4px 9px;font-size:11px;white-space:nowrap}
 .online-dot{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:900;color:#34d399;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45);padding:1px 6px;border-radius:999px}
 .offline-dot{font-size:10px;color:#94a3b8}
+
+#bottom-dock{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;padding:5px 8px calc(6px + env(safe-area-inset-bottom))!important;background:#0d1422;z-index:25!important}
+#left-events{display:grid!important;grid-template-columns:repeat(2,52px)!important;gap:5px!important;top:8px!important;left:8px!important}
+.left-evt-btn{width:52px!important;padding:4px 2px!important}
+.mine-callout{bottom:10px!important}
+@media(max-width:480px){
+  #dashboard{padding:6px 8px 6px!important}
+  #live-chat-dock{margin-bottom:4px!important;padding:3px 6px!important}
+  #target-coin-bar{padding:2px 0 4px!important}
+  .quote-panel{padding:6px 8px!important}
+  #sparklineCanvas{height:40px!important}
+  .nav-tile{padding:6px 2px!important}
+  .nav-tile .tile-ico img{width:24px!important;height:24px!important}
+  .nav-tile .tile-lbl{font-size:10px!important}
+}
+
+#news-event-card{position:fixed!important;left:12px!important;right:12px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;max-width:560px;margin:0 auto;max-height:76dvh!important;overflow-y:auto!important;z-index:48!important}
+#news-ticker-pill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px!important;padding:3px 10px!important}
+@media(max-width:520px),(max-height:780px){
+  #dashboard{padding:5px 8px 5px!important}
+  #dashboard .text-\[9px\],#dashboard .text-\[10px\]{font-size:clamp(9.5px,2.5vw,11px)!important;line-height:1.25!important}
+  #hud-target-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86px}
+  #hud-coin-bal,#hud-usd{font-size:clamp(13px,3.9vw,16px)!important}
+  #hud-coin-price{font-size:clamp(12px,3.6vw,14px)!important}
+  #sparklineCanvas{height:34px!important}
+  .quote-panel{padding:5px 7px!important}
+  .trade-row button{padding:3px 6px!important;font-size:10px!important}
+  #left-events{display:flex!important;flex-direction:row!important;justify-content:space-between!important;left:8px!important;right:8px!important;top:6px!important;gap:4px!important}
+  .left-evt-btn{flex:1!important;width:auto!important;padding:4px 2px!important}
+  .left-evt-btn img{width:18px!important;height:18px!important}
+  .left-evt-btn span.evt-lbl{font-size:9.5px!important;margin-top:2px!important}
+  .mine-callout{bottom:8px!important;padding:4px 10px!important;font-size:11px!important}
+  .nav-tile{padding:5px 2px!important}
+  .nav-tile .tile-ico img{width:22px!important;height:22px!important}
+  .nav-tile .tile-lbl{font-size:9.5px!important;margin-top:2px!important}
+}
+
+@media(max-width:520px){
+  .glass-modal{height:84%!important;border-radius:12px!important}
+  .glass-modal h2,#modal-title{font-size:14px!important}
+  #modal-subtitle{font-size:11px!important}
+  #modal-body{font-size:12px!important;line-height:1.42!important;padding:10px!important}
+  #modal-body h3{font-size:13px!important;margin-bottom:4px!important}
+  #modal-body p,#modal-body .shop-line small,#modal-body .item-card-info small{font-size:11px!important;line-height:1.35!important}
+  #modal-body .shop-line b,#modal-body .item-card-info b,#modal-body .poly-q{font-size:12px!important}
+  #modal-body button{font-size:11px!important;padding:5px 8px!important}
+  #modal-body .shop-row,#modal-body .poly-card,#modal-body .chapter-card,#modal-body .war-panel section,#modal-body .item-card,#modal-body .mkt-card{padding:8px!important;gap:6px!important}
+  .px-thumb,.px-vip{width:34px!important;height:34px!important}
+  .px-evt{width:16px!important;height:16px!important}
+  .vip-story-portrait{width:84px!important;height:84px!important}
+  .guild-rig-box img{width:36px!important;height:36px!important}
+  .guild-core-center img{width:48px!important;height:48px!important}
+  .era-banner-card img{max-height:105px!important}
+  .arena-hero-shield{width:48px!important;height:48px!important;font-size:22px!important}
+  .arena-hero-lobby h2{font-size:20px!important}
+  .friendly-steps{gap:4px!important}
+  .friendly-step{padding:6px!important;font-size:10px!important}
+  .tele-box{padding:8px!important;gap:6px!important}
+  .tele-head{font-size:10.5px!important}
+}
+
+@media(max-width:520px),(max-height:800px){
+  #dashboard{padding:4px 7px 4px!important}
+  #live-chat-dock{margin-bottom:3px!important;padding:2px 6px!important;font-size:10px!important}
+  #dashboard .mb-1\.5{margin-bottom:3px!important}
+  #target-coin-bar{padding:1px 0 3px!important;gap:4px!important}
+  #target-coin-bar button{padding:2px 6px!important;font-size:10.5px!important}
+  #dashboard .p-2{padding:4px 6px!important}
+  #hud-coin-bal,#hud-usd{font-size:13px!important}
+  #hud-target-name,#hud-coin-rate,#hud-total-wealth{font-size:9.5px!important}
+  .quote-panel{padding:4px 7px!important}
+  .quote-top{margin-bottom:2px!important}
+  #hud-coin-price{font-size:12.5px!important}
+  #sparklineCanvas{height:26px!important}
+  .trade-row{margin-top:2px!important}
+  .trade-row button{padding:2px 5px!important;font-size:10px!important}
+  #sell-all{padding:3px 7px!important}
+  #dashboard .mt-1\.5{margin-top:3px!important}
+  #pill-power,#pill-temp,#hud-hash-mini{font-size:9.5px!important}
+}
+
+#dashboard{padding:3px 7px 3px!important}
+#dashboard .settings-gear{font-size:13px!important;padding:1px 4px!important;line-height:1!important;min-height:0!important}
+#dashboard .mb-1\.5{margin-bottom:2px!important}
+#live-chat-dock{margin-bottom:2px!important;padding:2px 6px!important}
+#target-coin-bar{padding:1px 0 2px!important;gap:4px!important;margin-bottom:2px!important}
+#target-coin-bar button{padding:2px 7px!important;font-size:10.5px!important}
+#target-coin-bar .px-evt{width:14px!important;height:14px!important;margin-right:3px!important}
+.px-box-gold,.px-box-slate,.px-box-mint{padding:3px 6px!important}
+.px-box-gold .mt-0\.5,.px-box-slate .mt-0\.5{margin-top:1px!important}
+#hud-coin-bal,#hud-usd{font-size:13.5px!important;line-height:1.1!important}
+#hud-target-symbol{font-size:13px!important}
+.quote-panel{padding:3px 7px!important}
+.quote-top{margin-bottom:2px!important;gap:6px!important}
+#sparklineCanvas{height:22px!important}
+.trade-row{margin-top:2px!important}
+#dashboard .mt-1\.5{margin-top:2px!important}
+
+#news-event-card{max-width:310px!important;padding:7px 9px!important;border-radius:10px!important}
+#news-event-card[data-result]{max-width:240px!important;padding:6px 9px!important}
+#news-event-card h3{font-size:11.5px!important}
+#news-event-card p{font-size:10.5px!important}
+#news-event-card button{padding:5px 7px!important;font-size:11px!important}
+#hud-price-label{display:none!important}
+#hud-coin-price{font-size:clamp(20px,5.5vw,28px)!important;line-height:1.05!important}
+
+#live-chat-dock{position:relative;z-index:50}
+#live-chat-panel{position:fixed!important;left:8px!important;right:8px!important;top:36px!important;max-width:604px!important;margin:0 auto!important;height:48dvh!important;z-index:75!important;background:rgba(5,9,18,.88)!important;backdrop-filter:blur(8px)!important;border:2px solid #475569!important;padding:10px!important;display:none!important;flex-direction:column!important;box-shadow:0 14px 36px rgba(0,0,0,.65)!important}
+#live-chat-panel.open{display:flex!important}
+#live-chat-msgs{flex:1!important;max-height:none!important;overflow-y:auto!important;margin-bottom:8px!important;font-size:12px!important;gap:5px!important}
+
+@keyframes vipStageFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes vipTypeFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.vip-anim-stage{position:relative;overflow:hidden;padding:14px 12px;border-radius:12px;background:radial-gradient(circle at 50% 30%,rgba(56,189,248,.22),rgba(10,16,30,.96));border:2px solid #38bdf8;text-align:center}
+.vip-anim-stage img{animation:vipStageFloat 2.4s ease-in-out infinite;margin:0 auto}
+.vip-anim-badge{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:10.5px;font-weight:900}
+.vip-story-box{animation:vipTypeFade .35s ease-out}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -677,6 +802,17 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
 <body><input type="file" id="progress-file" hidden accept=".json,application/json" onchange="readProgress(this)"><dialog id="restore-dialog"><h2>이 진행 상황을 불러올까?</h2><p id="restore-info"></p><p>현재 개인 진행 상황을 파일 내용으로 교체해.</p><button onclick="this.closest('dialog').close()">취소</button><button onclick="restoreProgress()">불러오기</button></dialog><dialog id="guild-dialog"><form onsubmit="event.preventDefault();createGuild()"><h2>길드 만들기</h2><label>길드 이름<input id="guild-name" minlength="2" maxlength="16" required autocomplete="off"></label><fieldset id="badge-picker"><legend>길드 문장</legend></fieldset><p id="guild-name-error" role="status"></p><footer><button type="button" onclick="this.closest('dialog').close()">취소</button><button>창설</button></footer></form></dialog><dialog id="leap-dialog" aria-labelledby="leap-title"><h2 id="leap-title">다음 시대로 도약할까?</h2><p id="leap-values"></p><p><strong>보유 코인과 채굴 실적 초기화</strong><br>도약 후에는 BTC 채굴 난이도가 올라가.</p><p id="leap-cost"></p><footer><button onclick="this.closest('dialog').close()">더 준비하기</button><button onclick="this.closest('dialog').close();advanceEra()">확인하고 도약</button></footer></dialog><dialog id="prologue" aria-label="비트코인의 시초"><div class="story-shot"><div class="panel-art"></div><small class="scene-time"></small><strong class="comic-sound" aria-hidden="true"></strong></div><div id="story-copy" aria-live="polite"></div><footer><button id="story-skip">건너뛰기</button><button id="story-pause" type="button">일시정지</button><button id="story-next"></button></footer></dialog><dialog id="welcome" aria-labelledby="welcome-title"><img class="cat-portrait" src="data:image/webp;base64,UklGRnQfAABXRUJQVlA4IGgfAACQdQCdASq2AL4APj0aikOiIaEWOSaUIAPEsgBf1zCtf0g/VebHW/7b/ef0v/af2+53avPL+81/b/+Z/d/zR+F/7De8z9O/9j3Bv05/5/9w/vnZ88yf7d/t57sP/M9ff9e9Sb+kf87ri/Q8827/xe0b+3P7i3ItyX/MfkB+5fr7+O/VP3/+4ftb/cv+r0Q+tf+b6Jfy373/j/7x+1X5i/L3+l/LL0f+PP9L+Wf9S+QX8j/nH+P/Lf8yOWp1/zCPXf6l/tP8X+83+M9Rj/M9FPsV/0/cA/l39M/23rv/1PHp/Df9f2A/5n/e//D/mvdk/uf/L/o/TT+e/6b/q/6D8nfsO/nH9j/5v53n0uu8fifvAQlYSsvj9zvo5Z50/93cUlPNDIBblK5/t/00PoSytEr9jl1/q/j1NdNJQdCG0ZduR4CK25iHKIqV/4zJAFKtHimxOtyaYqlDB14fZZ7nTuGOY/1fia8aGC2H51os8HcWM2iQIbuGFoNFJc5fIce/G3Fa5q92jQI9fx21YYx2lW7y7L2sK31bnM8WoUgQ2p6PvYpDvBQ2Z0TbyhjqFLDvb27oKMWZrzj74Dic/OyR07QZY3DwHB0g9bfABulDHt02UZUu/oLrhFvogIJgxbwqsr6Boo0NBx9MZ/YVsYCsrazt/9j4uJcI1NIdLdW2fRAcF/on3phlvoyBw+7jAgKcoEl9Ch89F+6HIShIgusyRtSYH3+cxcTRmV622dowB/o9HvBs4YObQ+fjM3HOvVPF0NkagRmsiTyV62gBV0aPXu6foeVz5gHxhnx5SJ3jPbEh1roIs978RB65gPMyJzokJGCR8FG8oH+LLGiDB3wtSoPM2mjZIDuifvMV4p9ekN7PinJQQFZlRNCNB/8YwvhhRKbbUVAjT/PxfTKPtJPK/VX3ns2dm2OGdlYGmqI/TCAHUmKCi3N2bNFR//OgJTQ0LS+df4hAwSzNpC5rocWWOwrw4Yy4zj4BFJ4/iYmZHYkFNETzdD6RiTqw6Bdvn+K5U6yTKxswlh1lDquywVCk7te/EnJWsm/5Nm3tS50cYXmTfJgfwRwALt5EP24DXIJ3yWZ3vAnu98KDrQpDTjCnPAMCFHixPTo4+FZgw61+fcnSI1QgDTB0yfth7STemFyNDF7SUSCU2UVUAZzCGRPHsdylTjCpFx4v/DyNBmnKrSFmjUdDaH0NUW+jQoM5f2IaUCIvuweclwiel/QnkMSAWYxpmnygXJShv8SYBW4+iDnl5u+HzKCAAP7+0DbawQPiYW2liCIbCVTsw3Hi7kLpykzas+TWafc54Y05qulJgAdQ3iCBX/joZPaLOXRn2fscBDbhbR4l2jnFIwIwMK3uXhTfinh163y4JEFReirXKnbljDWwoXCbZpIe6k/1f61jnDh2mZH3bdFeOPobpmqH/UpeKA/h8eg0ByjBeBdObuF1NH4S0LQ7O3OYJ8VicePvmQoFwvvymAtHC7+J7fZUWd2JYc58ZkmTv9IHkxzwrmkA7iVlk8k7dNCZD6Uw31rmWlEhp9YZBAdvp0yZWUXPAdFDcYBCZLDrzCNnioCnWIfLx6Jr4gQO3hEJhRa7QmJumAoDVz7ON8+C58xnuunX5OUsEf2VcAL4H4EpW7j3ZUv2Ym/ScfS986jrH3+6eHQmDxX8n7YapwX0eyIj29L+YPCNgeR0goIdYGM0n4OfaBOgWRMguHY/CcWEoRuMcmrLjN+4ApXa3RwPUK8pMntFa86tF0W10bF7kjmcA588irlFRvZeQPxOFWaaw2n/tMYkrucSes8gVmdXuhtMtpXr6uVWLt6jPVb68gFrb0EXU1Z18YbNKu21zzzM4uKUjCc1qMvSx9jWKTDO8rLc9eR4bf92FVGPSZROnYOS4rxPpnIx//kvHAuBlLrzgsXQw9UaJP06HUR/r0YD5q4Xnm2ctx7npIWQJQhbpj+G/bvP4p7RHic3I1hKKRHgne3N/Ac21ZH7ncVf1UfacrPp2TXCa+yD0IzvapRm/pyZ1u4IguhuWhLxL+gDp5q+TrQ3r74+k1mmQ8VPNGmbpTreFWb7WsP99Nt7I/cCDRD1IVPB0tdQ5mrTO0JMt8tBSDwBy5GcY3Li2V97+u9ITBmbd/0jvqwDX70MCi7xUOS/ngOfweMmgXMssZ4DGntnVvZE82E+MbP/aBhlEoeA/04ljUXFDEeJgRhpBraEireWZqqUFXIgiZmaArGvhFuvrvg/J6xB8FxpRH7Ieo2XZFxtM8dsHYlrtnWGo6o8af8RLz9Ph/cPNuWlTAQ1yv6z0kYlnQ1G0NrnlHuj/pZ3tvt5XgK9QHUw4BDEo9nYnOn4TTxBTs6qfgKlE5PuyG/pycvB9fD4Silsp+98aOdgOXcd08BbSU0455yNDSQMt6C61HJx+rcEbDyhr+2PShdYkg7UNJGGF8UaAvNCWKbh15YdIELf4CH7IkfH7JwL8qi7EpJKhCN4Cqlqd//6+Xxp1CWxFJH7gAwy/IBFvSm7R7cqZrEKTV8XI58YTBu1/l+DtolBQPNS9c4lgUGVQ9jzo7Kb+OtZP10Zobk5yTyM3bm933WghtpaD3qf9kvrI6tLeFJnAYcl5uAe0EZhFqEwM/80CuSu42ftGJGK96ckci3wC/L/UGAnZZpvHO1mBqb9J6JmZaPDSs87Ts/DzNmJbE2Qr5uy8RVeRLOQs4wbkPJ1aQ0co9j6MsuZYyxhqLEhPCqFcuaTQIJbKtLQSAbxaX4e5T/CDKeAibdpIS24czZDIbq31GfJhy18OTT/y9Yzj7QyAnZEvf1sctOyZXrkugiqAZoz987JOF9Osw805j5txvtMPbeTByQafEggzhs5XF+3sSisA3OsQgdYwO5pXQly/VZKiDeVPbeVSfc3QV0cqjqEUdapO27jqZ64FDSa1+EUcVBHxg/cselsimCwSqjiFM7g0tWH1ixHgTPs+dDbLL5LI8JXZ/plniUFT0nuEAjqxUPoL9qZUtlWsoDZJAAXvMcD6/hTJ1ezTmMny79Q8VQgTCRD/RTIO82eQRWsoWmCJaph8WdbJyzLaz4GbDcYcaU99DiNw/HOZ3Wf4MZW4rP6IpIZhVa4tly21r2N7dUAP/rY29sEFFYZXeubut5ky1UX1Vj3qSB7AJmtzZoATShhE8qHgA7ewHDj86SWC6XnXVA0H9I6DEp/wpWCedVm+cutdRcBq3hjMyFSLYTi09YTLvtan2nsoukxK9up1Jqaw81LLkERGpOH2OpUhfdctFH8s4BLvojc4Saale98zHvnIQlCB74hQ8/uPhoRacsz8UMVtXvH0eLuiu5rEGN7xfmdLvBhb7Z+dAKDqFN/V37NrtL2WwGrVMSdCMSwrq5+IhL8QKDdtqucSYQV0aEMt985uxyMxIVylNJ0c84d3MVSHWNmqPvN/mj8SISk5Z0QzojKKHTcDhZs/xZWowmNjGDvdSJxwS0X7W2lEDya/5S32IzUPMlAAebAq5Xlf98HJHINPAcgJKEQZSAaHA1/lpIeG2Oi+s8A5UXs+Hh3mkMz8MaFfzDhqSWqvoou8JWHis3RanV2HzGcrTAxLAp5E0wZnOWpVo6d5PgRthfuIF53h48g+pz6p14PXtGae/yO9eIh8ToE6HXE3y79A8H2ybd5mcEQIUpgJbb5642//jeMitkNHTb4z9yl4UEC7B45dLOwA5U1ma+aR5K/hy6B1cFQxLkLCW/9bEfB/aa/gINPcXhx+3Q/XvUEFpwAJAog01kYAewN+MsjEygK8S8A7TYcl3rZOjBkGLY796yjAQEUyR4ofWrEkRikibG8NUU5yLuW0H61csiS93yq5D/q0TqCQad8jixdsATaXCvt3prQpPT/Ou/VF83u3jP3TJcWh4AlGnF8LiRuYXnjAQF/X/FRDCzjzN/Ew4O1caNjqU2QDbO8SviAl4mLSoH44Btyxn37MF0T9muLj83CRA+7+z0KAzHo1FMR1DDb8dhn5Sg/2zU3lf5JZds8Jt4tP55jpIwZ05z0YlgZXsZqvaWjnecKvgEN/fRC5rX/oPjNNW7U/6woYci6vrcO93iWD5SJqtyjPN3nc5ygqf2yxXdLraRDO/YgR7dah+CgXQqLmEzoUnNOxEvgrgIFQ4A6zp3VyJqGorlWEJd5X5S0OEGefOZK5DS8zA+3e2HfTsh6QMggRJvUuMMsc0mC52ClYd/h9eISR/mPjHbh8SfGsASCo7f9Nl9411X3vTCzT7XWi5wNqtjaFxGNr3NOTEkLIzgq2KnYvlaNvzPDMleS5WYjFfk580qZ96p4vd/n3aUyO+jv06XpYZd4Vor8nyeIOUHpDjvDL1A25fP+ua0Af8vIdh34wZWmQNTu3TXG2EzjHTdO1Yl2TuuhkHoaL1Sz5drLj/lyU60qc+uMLufwFHbiKPY7Pty5j2xBWqryUjD3K0x5d4Hp/uA1LeE/tURHyw6oPueX2j55Php+UrO8V1mNUAwioz4QSbRKdfjBVDQBtXZ6uCVcHA07oFedq4T4M/KetwtbQT6hx2XBa+ea6Vh5/sDtaCGVk2CJphEwo8OaozsOrQ5XEEMvkFzmCFPYTJYH9DEo/ZVemMeHpHUQ2bSTiPjbN4VkDCzFzFPGilHJOxvcYUSUFJGslGFchZixhRD1hw/f19lPlso6GLQFrhjwFIs9jltosL1y3f/YZmYP/8aLBUNLsJt5L0kO2JKabSUAz28aBrQn+4W05txWUkowqiRxDpw73++8uoiae0VFs6eAPTrGk3x9zqOazdUdJYxTrCGY9JvbrcE7zT0ibV5+itQDeFmRyl9T8kswrJv1jsGSJ6NTrbLSGdHxVvrbFIT6LSse9/3urtZdsi4OWSNmVmrZgFm1JXfi2uH0hATj7Axmr+g0RWUSTrKjIBSrOz3HTmUQ1YaoK/wQ+KiselR21/bsyBo4ALkwJBXvolp4hMmuq7uLUb4H0ZSzAt7iyM1NV8RHqnLeXfAswGRz3OF+P/BM2erxw/J/kapW/QUrBF/fynDLI6V6Z+S0jrBZ5Y2OpogfY8+qXc0bLawPtUWJF4y+FAy0ZFQmt9RNQjOD5V8ejFMP6nKxbhe44iF7J0W2e4h21k4/anmufkTnUhe/piDjthUkLzg6E3HNsVy9H8L1sDOd7DOU8VDLsaQkLw1xR3ysr+flQNvZixR31tqkBlZnkCAuNsd0BNJvTMDcg9FevB7rvIYQShPntKbLCFO3QAVKx4N/u7j/EPp93wR8qUlLhHb/rIy63Chuq3ebn4KZoFN0pEvbA9b8WmycSCiuEhpOTUJToYOZtagjPKfmUiM+DZVc/oYvNXfpm7rY+h6BHkN/F6c7uIg0oE1e6C79nEZ+mgeIqu75xg9/3xBW/nRP4/apVRapAmj36QmafuZrxFTcPCX1aoxzN+J411sixtE3bLKSglRjdL/qHbkxcJXOL5AuY2Z7pWl/KleyYFhSRwjw0TrBwhCZmkjs32nmVJGE22JZz91L9gU13oMJBBNsRB9FBlw9ciA78lzegF0fc4HyAwkzaCJOLitoectzpkn540vEhAfNUY22a/RDKG7+6Xk9qE0RGPHjpeM+0ueq3almXwWVWcI3DND32t82paXyCfUlBUfMojmGZ4ZxdtQhecyt0foacShprjVqtK5A7ZPBA9aMyqD0sFAsGL5Esn5RHV+BQn7rNIqiDEb0mnVQ5X8jFB/Rq5GqtDVvm5ncKD+SbCVeE60bUzmXLttUqb6GuCXhUqjtiifo0n4TrONhUOveiE47Xccw2RLPRAyJEgWn6j+qFbW8whY3FDOMoMmesQSUKFrVFEF9Qurv3QtBYhyzWNbjhxJE2LT1yianGIed7CVf49hQFZkSJmabTw08ibCOgY2sBa6wJfK8N8iORciDsMkmfDbQkUwLv/Bb8dGJT9N2hQkgf+OrBAdFl8TUMBg5HNfjjn3o2b/fo8zAypQsOn2lo1QGYzDQwRcjfsG1v822dgzLrezV5NaHbG/56YHfdL/ds0/kCCukrOpNLZam46aw1tXB8OqObFzhlncJrRoYFChTrM/N0VpI1pP2ZcrHJTx2RI1vudfzAhRUWTpBJ29gp8XKnZ/+ess+kc5WENu4/ZHJENFe1BO9UtbMjeh+51ZnjGQuV4C9ksD9mDdGR1WZoVnU9Ewm8whNxYFbJupO3LdZecklekol2DStOB0T+4HqpBMK+d3wLpeAojP4TqSwanh6Bg8Mf1GrErWqpHH57o8QkE2iBsH5yysXfq+fp+dVX61d0ysaja/oQzco9sys8YmHGAQVR6FUghPFmSZdjBbLxvEnYMl2t/FxftyIclgjZKWX4zN4QCNYcR53NUiyNe317id+Xa6wayY68qqaznJPnarZxB+HQQSkpfcsNXh3lWxr+GWV6UFy0w8lcMSy978lmaIWr6QCp24poEKHrgAxy2urrKbF4XxT/d8lbS/YFvYTrxZFSbOAg73qSSsxLJ9Bjvwhcy4ErH0Iv3qOTqXNgd4BkMj9ByGMy32FZ/HuWQqXUfgx3j47SvgJ5+mbI5eB8QlH+Q097cuVkZPQB0uG/aZGuHIy2L58MNr85QY4RAviAO/TkFasz2WjKo6uOrLm8dOHcQAQ1Sd6+tqBDFiVzHRonbbi896YeMklaoinLjXEEq4lR/59oxdXlmfuWZL2kHYvVQKO92shOSh7/PfS5uP55LmJwHSvn/rGB3C+nYbUPIcL0dzt96m/GUlZ685JKGn/ZYxXLWYazpkZQrhiJh2ICxll3rlXic+0mtha6Yy/0EjVcFVMY9FDivEF9R/5UxbrJyPnx12k0fU3QjASfpSDefo1bTqSs+mQdrkc0xH67tdeGHUkx51Krpsh3/v8t+gZPcrTO6TspOQpcukC8JiPTPwUxB/grqL3bqDKXXYBrBSoR3S8yWlRrDFbtqG9/TWrCZ2F3I4ond0HVRkrBO8PF5wuKZhD5UQ3c/m802LQhVnhZdXuAJENY2EtdhAdfEwaCkGPDaxRozmiIT9+DZRTmqLtHG5JU37a8YkmG0cDBhaSRBmObf8olP0n8kcgR9+UvtPsu7AqhslKv/PgHZ4V3vTrque1Vtz1y0M0EQ0dkD5bSjyrNo4UqfxqrIoHkDOnSyerCMyx3lCVkSJgsMYivNVAO/9j/MuklWiHielivK+O0B4jwnUVRHNXYFptu0Z2opiXIh7PwtYNhD//xQQV//FDFektN59V/hqFoBkMUl8UgWLj97lEr5EF6hhG1PpBDLICmAefhnLcR8pfzjCjvTZVuo9ZTHpWD6NEqqNhitn+/gG1lZgwxq4NOXy9ndhfOIZZRTR4C4O5dUC5f8hU2XaEOz0MWiJi2zxsx9GofkUuNmo2NHfOAPR8225trcF7jJzyNqy5oYX7Ae44Ly+ZmUolqKVYcQ0rnulfFyzotH7yvLzNN9MdxoQlTNCTQRguQ9dwJehCu5XNDImthFrzyxpTEBI14C/DdFrQXwWSgA2p+vJ8SqLZ+U0w+EDdDWhfagEm5ehLoKg+O1yS6KV1eFQGCbjbg5AcUnC3/g+ChR8rjbgkCgnKSxYLFhLG2ZDo9BfWKGh7bhjeRtZFEsBQ6SjoCa6cvPF/9nun/v9+fisVHyOJHWT1qteBIAt1hYSTYz7ozA2LFBGxDtNRdgvLOxgbdMgkGSFtOugiH+GAbq0X7Vu09FwA43JXNz0DuoTggOOLBC7P5O+KtWGxqoK7TCTgwP0/jiRqQVT2ZdXq/Bb7UPMtP/dFdyPWtj7iEDQv+fnrI0Y3pxJMX2Q+/MMoPS3C7VpAa+oBh4Chb2DE7LcrfBfjxFm7BgyBlRbWAzMiqASLhADS0F4crTkrvBxMIOrlIn7yy0gd4XpTqLEjyedBT/OC/nv7wE8OT+HcimqktQf6kH3jekPEmP5RcakJfwa3M7NqHq/d29NBKxhx8ftWpogQmarTGIrppcFyHEX3X0DoPyAZ/wNW7HI8CG2m0EyA/PbXJWoKvfMZ1H98p751yZvOHWqiiiAe+oWF7Z5Yvsy8g/WfL6qXAW/WiH1TaU9Qtz1AFC0YjrW8QJqnse8kXzzQhSAnQ8PKEk7vfJXWw8YiBwaFtJh+1xo5AOwYA4gn34+ICuD9qCmqa4lHhjKcPxrcJRvFo7lKlU2c5zbx48HYJ1A9n+PJddP94dZxcdZ4oBbdFRziOy0WIFVwVBmlQ03xtJ2FkY3IufR1p/5v3brtr7SmMX4uhpsvgzuoZvV43X5gynNiGvHrqGLqDREwmiz19oC5gnxkStQoMPQakmL9Z0CGgsgL6Q/8ytzoYwgfDKgESytlnNdt8peTNjnkofmat6C4FZKcZ1nV3/ekdc/eMlzFcwqGf/CxC2anST+D06N8tmTc++E/wYq6hfAOeR2e83KqGiREfpokYZBIMPnD9Jf8+nmco8zq4V7uhrKAAI/0B0s4q9dhb/C7Te84dZmmOf1AkiMOFPojk4d2hCNNwaXGsCbZJTxjQQ0XLY/RnEA2LPdV/b7AsBJB+WKDOScjCW4HRVc221vZBAfNZ8W5SDnpkj7FicVxEi3ZH5R1mO1bLPcVE1fm8Zn6/aSVHIM//wErJOBt5nJygxNjbKujO+HCjdCPS2JWJJlqc914iez2EaN7ueR3L6itEcqgwKXvd6HEnz+CX0S0R2RCzklA00x93HHNxSFn+oQX4wdCLZ+dCTvSZ7UA7lgH9OXySurgJReivH9AL7hkg+gRCXMpqJTtywfuhuJ0hunOWTTBbuiHuKdxFIgSU1rhpHHbvZl9MOxZvkKI30iAVTh+K6imGiWdpJDeWx0w+1IRuINHawbEPyneF54rkl2jAG8ucK5G6xH+qE1uZG7EECkkNhuHftdJkuLYLPBKuTJXS4PiMY8B6IiXnKwugHC3auFrZWJSl7zfxtYF9uXZcAqUrVdB1vM60enfYl/h2IpzmcD8IrSUfXKnC9iLFCHyWbJNXFbYn9+vAOg055T2ct3Q3Z4muWU6QbAaiv/uxseKcaZQTyLLMxRB8RcyXo5TFt8yYI8+Opd3saUFwF/hHGA6tI19MKAJ2M6Mm7VWRBklk1j4y8wHB4DKF6+fHoJ6+XiCIu1W7EpY62pn5gN6/+bVjOTi8uF+Tmosqvkf+m6KsbRj8+HyioKOwkHbdOBFfjRUBeKyKOKwhndaYP9AjLFthYRTLfCt9e974WVo1wzfJsXikxvL0VXRGKC5xKzuqrPH0VG1Yln+LTBEw26YQf2jR0kP3xtFrWQZsFVkgzIklrinwOLnrk9CjcLQAAN2cxWefM1HH4T4CRStG75/gyKnkQG5oDxa/21fR5HflA71r+UGMjtyjyma9irrXNpoh/5oBkgA24Es/hpna0Je13MUqp6AG3K5D9WZCcqIVXKknQbIYi/MyZjsUGU3K/S7tBh5/XzsZz2zAjtu5/I91DXMmerbEwmCR2ZuogNws8OO7lyRzGujYIxZwHM/qAXjJ/nPqR9u45IOsKsZ9HoaLlLS8lEXvgPzGaFscn8+emeTU24wnHUZxWtjmasIjtrNzLaN13L7CnGNGOMpzzfzppYPIjnKZSlAF3imkrlFQkllSL39jyrBr2y6qJlHxRfdDrIg6bDLno02Vev4qqdljki9X/BCBuxCSTvOno2PeVU3CUN1rR+a/PQ5MSXmaTGSI38PwJvqogFWfvXQxe1ZeiP0xIvrFCJtNfAEnah4xOdKj1Jd1earilLvtCW9XtMlB8yqf02LZ8yhEu4mbF+UQe+o/7ZbxSo5D1dxy9UjMWdoydHlNiuT8JRSXhpBQlpZeRs3+8wPZUjjyKiFhnH8Cfn5EIzGOXBkygonhMmJD4qUzXxgKDMFP+x7aEgXr3mRJIiH+373x/LGanu/vok4kKbeK/wRb4OL0O4j6qbHdnSHDP3C27iNsm/EtD1q416vls0ifq9Tl0H8/yj67lOwQZBgueZ36InxtZUtNmkPwjckMgETm7EJ67nXL7hqnIwXf+FpCd+N9EKHFQzL7FgzDyYONDyhHp0193Q6eHaEp6Wp04ESq/YcVWTz7h9h/VGJfRWcRWOadn2/zOltFwMz3E2HG3Ulk8lH6CW0HsJVuvqopxssnGzOi24uH2x2zFUPKwjloVoRs7UrXUJTicxJRWjt/GqIIRFfCJJN6EsD3380JsVI1fMW7n+ebV34Scm4VMxc4bIS2BJG2Zly0MX7KQBjNdFyCeUHAwRCJiDa+3fm2W6YRjRY520F0AVqOe95tr5wfgeKzTJsTkDYKVdzcRbuGLzlAvjSyLKvYly9tce8NK2ZwJXyqJfPIVjZZgrBnU/HyfbIBH4Qi+s4bmBIwBztkzu7FNvBuLFXucaqljcJqVspK6eG6EZYaGe/pEZ39eQcYI0SgnorVuy3wwiyoX05FnlAZdbIZ1DcwEgs/ygP1W2XRDtV485UZ78YT6/mhEi9Ql0toGiq5VsXf2L4LOLr8b7S9fbWQrVCcdNm234QvGxcBKkN0H6kE7xEUhp074sNgh28iNG5JZLv5+21SowG+l67XyCjVc5FJLTZWvB6gGLAcQXKAPCvQ+PTiUKDx67ohqTGMx9C77X4eTYWsZ9fjdaxbMnBrioxdbv0Rt7ofDQat1SxRejGAOJZcj5hYiKEPAqgySBbV1THNkHzQUnYvDQH3ZQUIzophnFHK8MzHOiRhXKKF0AR6R3qE2pa64Uy44SyzvrFJ9i6Mo1N/S+8B/YnsszTxQPzWIAAAAA=" alt="정비견 비트"><h2 id="welcome-title">난 비트야. 넌 뭐라고 부를까?</h2><p>쉿, 도지코인 후원 소식 들었어? 가격이 크게 뛸지도 몰라. 우선 빈 작업대에서 손으로 첫 USB 값부터 벌자!</p><label>센터장 닉네임<input id="nick" maxlength="12" placeholder="생략하면 초보 센터장" autocomplete="off"></label><button type="button" id="start-mining">채굴장 들어가기</button><details style="margin-top:10px;text-align:left"><summary style="cursor:pointer;font-size:12px;color:#93c5fd;font-weight:800">📋 이전 세이브 코드로 바로 이어하기</summary><div style="margin-top:6px"><textarea id="welcome-save-code" rows="2" class="save-code-box" placeholder="복사해 둔 세이브 코드를 붙여넣으세요"></textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px"><button type="button" onclick="pasteSaveCode('welcome-save-code')" style="padding:8px;border-radius:8px;background:#334155;color:#fff;font-weight:800">📋 붙여넣기</button><button type="button" onclick="importWelcomeSaveCode()" style="padding:8px;border-radius:8px;background:#0ea5e9;color:#fff;font-weight:800">불러와서 시작</button></div></div></details></dialog><div id="guide-hand" hidden aria-hidden="true"></div><aside id="coach" hidden><img class="cat-portrait" src="data:image/webp;base64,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" alt=""><div aria-live="polite"><button onclick="endGuide()" aria-label="튜토리얼 건너뛰기">건너뛰기</button><small></small><b></b><p></p></div></aside>
 
 <div id="app-container">
+      <div id="live-chat-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #334155">
+          <b style="font-size:12px;color:#fde68a">💬 실시간 전체 채팅</b>
+          <button onclick="toggleLiveChat()" style="font-size:11px;padding:2px 8px;background:#1e293b;border:1px solid #475569;color:#93c5fd;font-weight:900">접기 ▴</button>
+        </div>
+        <div id="live-chat-msgs"></div>
+        <div class="chat-input-row">
+          <input id="live-chat-input" maxlength="80" placeholder="전체 채팅 입력 (Enter 전송)" onkeydown="if(event.key==='Enter'){event.preventDefault();sendLiveChat();}">
+          <button onclick="sendLiveChat()">전송</button>
+        </div>
+      </div>
   <!-- 1. 풀스크린 데이터 센터 캔버스 -->
 
 
@@ -693,13 +829,7 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
         <div id="live-chat-preview" onclick="toggleLiveChat()">💬 실시간 채팅: 서버 또는 탭을 열면 바로 대화할 수 있어요</div>
         <button onclick="toggleLiveChat()" style="font-size:10px;padding:2px 6px;background:#1e293b;border:1px solid #475569;color:#93c5fd;font-weight:900">채팅 ▾</button>
       </div>
-      <div id="live-chat-panel">
-        <div id="live-chat-msgs"></div>
-        <div class="chat-input-row">
-          <input id="live-chat-input" maxlength="80" placeholder="전체 채팅 입력 (Enter 전송)" onkeydown="if(event.key==='Enter'){event.preventDefault();sendLiveChat();}">
-          <button onclick="sendLiveChat()">전송</button>
-        </div>
-      </div>
+
     </div>
     <!-- 시대 연도 배지, 트로피, 랭킹, 해시부스트, 초기화 -->
     <div class="flex items-center justify-between mb-1.5 pointer-events-auto">
@@ -709,7 +839,7 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
         </button>
 
         <span id="event-pill" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 animate-pulse">⚡ 부스트!</span>
-        <button onclick="exportSaveCode()" title="세이브 코드 복사" aria-label="세이브 코드 복사" class="settings-gear">💾</button><button onclick="openModal('settings')" class="settings-gear" aria-label="설정">⚙</button>        <button onclick="openModal('ranking')" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-500/20 border border-yellow-400/60 text-yellow-300 hover:bg-yellow-500/30 transition">
+        <button onclick="openModal('profile')" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/60 text-sky-300 hover:bg-sky-500/30 transition">👤 <span id="hud-nick-pill">내정보</span></button><button onclick="exportSaveCode()" title="세이브 코드 복사" aria-label="세이브 코드 복사" class="settings-gear">💾</button><button onclick="openModal('settings')" class="settings-gear" aria-label="설정">⚙</button>        <button onclick="openModal('ranking')" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-500/20 border border-yellow-400/60 text-yellow-300 hover:bg-yellow-500/30 transition">
           랭킹 <span id="hud-rank-val">11위</span>
         </button>
       </div>
@@ -719,7 +849,7 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
     <div id="target-coin-bar" class="flex items-center gap-1 overflow-x-auto pb-1.5 mb-1.5 pointer-events-auto"></div>
 
     <!-- 핵심 2대 재화 + 우측 거래소 버튼 -->
-    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px;pointer-events:auto;align-items:stretch">
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:5px;margin-bottom:3px;pointer-events:auto;align-items:stretch">
       <div class="px-box px-box-gold p-2">
         <div class="flex items-center justify-between text-[10px] font-bold text-amber-300">
           <span id="hud-target-name">집중: 비트코인</span>
@@ -736,7 +866,7 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
 
       <div class="px-box px-box-slate p-2">
         <div class="flex items-center justify-between text-[10px] font-bold text-emerald-400">
-          <span>운영 자금 (USD)</span>
+          <span style="white-space:nowrap">자금 (USD)</span>
           <span id="hud-total-wealth" class="mono text-[9px] text-cyan-300">총자산 $0</span>
         </div>
         <div class="flex items-baseline gap-1 mt-0.5">
@@ -745,13 +875,13 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
         </div>
       </div>
 
-      <button onclick="openModal('wallet')" class="px-box px-box-mint px-2.5 flex flex-col items-center justify-center text-emerald-300 font-bold hover:brightness-110 transition">
-        <span class="text-base leading-none">💰</span>
-        <span class="text-[11px] mt-1 whitespace-nowrap">거래소</span>
+      <button onclick="openModal('wallet')" class="px-box px-box-mint px-2 flex items-center justify-center gap-1 text-emerald-300 font-bold hover:brightness-110 transition">
+        <span class="text-xs leading-none">💰</span>
+        <span class="text-[11px] whitespace-nowrap">거래소</span>
       </button>
     </div>
 
-<section class="quote-panel"><div class="quote-top"><div><span id="hud-price-label">BTC 시세</span><strong id="hud-coin-price">$1.00</strong><span id="price-change-badge">0%</span></div><canvas id="sparklineCanvas" width="480" height="120" aria-label="선택한 코인의 최근 게임 시세"></canvas></div>
+<section class="quote-panel"><div class="quote-top"><div><span id="hud-price-label">BTC 시세</span><span id="hud-price-icon" style="display:inline-flex;align-items:center;margin-right:4px"></span><strong id="hud-coin-price">$1.00</strong><span id="price-change-badge">0%</span></div><canvas id="sparklineCanvas" width="480" height="120" aria-label="선택한 코인의 최근 게임 시세"></canvas></div>
 <div class="trade-row">        <!-- 2단계 안전 매수 UI -->
         <div class="flex items-center bg-slate-950/90 border border-emerald-500/40 rounded-lg p-0.5 gap-0.5">
           <button id="buy-pct-30" onclick="selectQuickBuyPct(0.3)" class="mono text-[9px] font-black px-1.5 py-1 rounded bg-emerald-500 text-slate-950">30%</button>
@@ -766,8 +896,8 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
           전량 매도 <span id="sell-preview-usd" class="mono text-[9px] font-extrabold block leading-tight">+$0</span>
         </button>
 </div></section>
-    <!-- 전력 & 온도 & 해시파워 알약 -->
-    <div class="flex items-center justify-between mt-1.5 px-0.5">
+    <!-- 전력 & 온도 & 해시파워 알약 (숨김 처리로 채굴장 공간 확보) -->
+    <div style="display:none" class="flex items-center justify-between mt-1.5 px-0.5">
       <div class="flex items-center gap-1.5 bg-slate-950/85 border border-slate-700/80 rounded-full px-2.5 py-0.5 text-[10px] font-bold">
         <span id="pill-power" class="text-indigo-300">🔌 2 / 25 W</span>
         <span class="text-slate-600">|</span>
@@ -777,14 +907,14 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
         <span id="hud-hash-mini" class="mono text-cyan-300">0.25 H/s</span> · 👆터치채굴
       </div>
     </div>
-    <button id="news-ticker-pill" onclick="openModal('wallet')" class="hidden w-full mt-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200 text-[11px] font-black flex items-center justify-between pointer-events-auto animate-pulse"><span></span><span>거래소 · 폴리마켓 연동 ▸</span></button>
+    <button id="news-ticker-pill" style="display:none!important" onclick="openModal('wallet')" class="hidden w-full mt-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200 text-[11px] font-black flex items-center justify-between pointer-events-auto animate-pulse"><span></span><span>거래소 · 폴리마켓 연동 ▸</span></button>
   </header><div id="rig-stage"><div id="left-events" aria-label="이벤트 메뉴">
       <button class="left-evt-btn" onclick="openModal('mine')"><span class="evt-ico" data-evt-icon="evt_mainnet">⛏</span><span class="evt-lbl">메인넷</span></button>
       <button class="left-evt-btn" onclick="openDuelHub()"><span class="evt-ico" data-evt-icon="evt_arena">⚔</span><span class="evt-lbl">아레나</span></button>
       <button class="left-evt-btn" onclick="openModal('prediction')"><span class="evt-ico" data-evt-icon="evt_poly">◈</span><span class="evt-lbl">폴리마켓</span></button>
       <button class="left-evt-btn" onclick="openModal('war')"><span class="evt-ico" data-evt-icon="evt_core">⚑</span><span class="evt-lbl">길드전</span></button>
       <button class="left-evt-btn" onclick="openModal('leverage')"><span class="evt-ico" data-evt-icon="evt_leverage">📈</span><span class="evt-lbl">선물·옵션</span></button>
-    </div><aside id="companions" aria-label="채굴장 동료" hidden></aside><div class="mine-callout">⛏ 터치해서 채굴 (MINE)</div><canvas id="dcCanvas" class="absolute inset-0 w-full h-full block cursor-pointer z-0"></canvas>
+    </div><aside id="companions" aria-label="채굴장 동료" hidden></aside><canvas id="dcCanvas" class="absolute inset-0 w-full h-full block cursor-pointer z-0"></canvas>
 
   <!-- 과열 경고 배너 -->
   <div id="overheat-banner" class="hidden pointer-events-none absolute top-48 left-1/2 -translate-x-1/2 bg-rose-600/95 border border-rose-200 text-white text-[11px] font-black px-3.5 py-1 rounded-full shadow-xl animate-bounce whitespace-nowrap z-20">
@@ -2154,7 +2284,7 @@ function getMpUid(){
 }
 const mpState = {
   uid: getMpUid(),
-  serverUrl: (()=>{try{return localStorage.getItem(MP_SRV_KEY)||(location.protocol.startsWith('http')&&!location.hostname.includes('chatgpt')?location.origin:'');}catch{return '';}})(),
+  serverUrl: (()=>{try{return localStorage.getItem(MP_SRV_KEY)||'';}catch{return '';}})(),
   ws: null,
   connected: false,
   onlinePlayers: {},
@@ -2186,7 +2316,7 @@ function appendChatMessage(msg){
 
 function toggleLiveChat(){
   const p=document.getElementById('live-chat-panel');
-  if(p){p.classList.toggle('open');renderLiveChat();}
+  if(p){const on=p.classList.toggle('open');if(on&&typeof closeNewsEvent==='function')closeNewsEvent();const b=document.querySelector('#live-chat-row button');if(b)b.textContent=on?'접기 ▴':'채팅 ▾';renderLiveChat();}
 }
 
 function renderLiveChat(){
@@ -2237,6 +2367,17 @@ function mySyncPayload(){
   };
 }
 
+async function fetchGlobalRankings(){
+  if(!mpState.serverUrl||!/^https?:\/\//i.test(mpState.serverUrl))return;
+  try{
+    const r=await fetch(mpState.serverUrl+'/api/ranking',{cache:'no-store'});
+    if(!r.ok)return;
+    const d=await r.json();
+    if(Array.isArray(d.rankings))mpState.globalRankings=d.rankings;
+    if(d.online)mpState.onlinePlayers=d.online;
+    if(state.activeModal==='ranking')renderModalContent();
+  }catch{}
+}
 function syncPlayerHeartbeat(){
   const me=mySyncPayload();
   mpState.onlinePlayers[mpState.uid]=me;
@@ -2863,14 +3004,30 @@ function talkToVip(id){openVipStory(id);return;
   showToast(`💬 ${p.name}와(과) 대화 완료! (친밀 교류 ${state.vipTalks[id]}회)`);
 }
 function vipUpgradeCost(p,lv){const talks=state.vipTalks?.[p.id]||0;const disc=Math.max(0.8,1-Math.min(4,Math.floor(talks/2))*0.05);return Math.floor(p.baseCost*Math.pow(p.costMult,lv)*disc);}
+function vipMatReq(id,lv){
+  const n=lv+1;
+  if(id==='satoshi')return {type:'coin',key:'btc',amt:Number((0.5*n).toFixed(1)),label:`BTC ${(0.5*n).toFixed(1)}`};
+  if(id==='song')return {type:'poly',key:'polyCoins',amt:n,label:`POLY ${n}`};
+  if(id==='vitalik')return {type:'coin',key:'eth',amt:Number((0.3*n).toFixed(1)),label:`ETH ${(0.3*n).toFixed(1)}`};
+  if(id==='cz')return {type:'chill',key:'chillCoins',amt:Math.ceil(n/2),label:`CHILL ${Math.ceil(n/2)}`};
+  if(id==='musk')return {type:'coin',key:'doge',amt:5*n,label:`DOGE ${5*n}`};
+  return {type:'coin',key:'btc',amt:Number((1.0*n).toFixed(1)),label:`BTC ${(1.0*n).toFixed(1)}`};
+}
+function hasVipMat(req){
+  if(req.type==='coin')return (state.coins[req.key]||0)>=req.amt;
+  return (state[req.key]||0)>=req.amt;
+}
 function upgradeVip(id){
   const p=VIP_CONTACTS.find(x=>x.id===id);if(!p)return;
   if(state.eraIndex<(p.unlockEra||0)){showToast(`${ERAS[p.unlockEra].year}년 시대 도약 후 영입할 수 있어요.`);return;}
   const lv=state.vips[id]||0;
   if(lv>=10){showToast(`${p.name} 친밀도가 이미 최고(Lv.10)입니다!`);return;}
-  const cost=vipUpgradeCost(p,lv);
+  const cost=vipUpgradeCost(p,lv),req=vipMatReq(id,lv);
   if(state.usd<cost){showToast(`자금 부족! ($${formatUsd(cost)} 필요)`);return;}
-  state.usd-=cost;state.vips[id]=lv+1;
+  if(!hasVipMat(req)){showToast(`재료 부족! (${req.label} 필요)`);return;}
+  state.usd-=cost;
+  if(req.type==='coin')state.coins[req.key]-=req.amt;else state[req.key]-=req.amt;
+  state.vips[id]=lv+1;
   saveGame();renderCompanions();renderModalContent();
   showToast(`🤝 ${p.name} 친밀도 Lv.${lv+1} 달성!`);
 }
@@ -2881,7 +3038,7 @@ function bondCard(id){
  const lock=bondLock(id,stage),e=episodes[id][Math.min(stage,2)],open=shopDetail===id;
  const saved=state.bondTasks?.[id],t=saved?.version===2?saved:null;
  const meter=`<div class="vip-lv-bar">${Array.from({length:10},(_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div>`;
- const lvBtn=eraLocked?`<button disabled>🔒 ${ERAS[p.unlockEra].year}년 해금</button>`:lv>=10?`<button disabled>👑 Lv.10 초월 완료</button>`:`<button onclick="upgradeVip('${id}')" ${state.usd<cost?'disabled':''}>🤝 친밀도 Lv.${lv+1} 올리기 · $${formatUsd(cost)}</button>`;
+ const req=vipMatReq(id,lv),matOk=hasVipMat(req);const lvBtn=eraLocked?`<button disabled>🔒 ${ERAS[p.unlockEra].year}년 해금</button>`:lv>=10?`<button disabled>👑 Lv.10 초월 완료</button>`:`<button onclick="upgradeVip('${id}')" ${state.usd<cost||!matOk?'disabled':''}>🤝 Lv.${lv+1} · $${formatUsd(cost)} + ${req.label}</button>`;
  let body='';
  if(open){
    let play='';
@@ -3452,7 +3609,7 @@ function empireOpsTick(){
   }
   if(changed&&state.activeModal==='empire')renderModalContent();
 }
-setInterval(empireOpsTick,6000);
+// empireOpsTick paused while Empire M&A crisis system is under renewal
 function acqStageCost(item, stg){
   const weights=[0.20, 0.35, 0.45];
   return Math.floor(item.cost * (weights[stg] ?? 1));
@@ -3914,6 +4071,7 @@ function pickWeightedShock(unlockedShocks) {
 }
 
 function triggerRandomNewsEvent() {
+  if(state.activeModal||document.getElementById('live-chat-panel')?.classList.contains('open')||!document.getElementById('whale-fullscreen')?.classList.contains('hidden'))return;
   const availableQuizzes = CRYPTO_QUIZ_POOL.filter(
     q => state.eraIndex >= q.minEra && !state.usedQuizIds.includes(q.id)
   );
@@ -4121,7 +4279,7 @@ function pressSyncNode(num) {
 function missionHint(message){document.getElementById('news-desc').textContent=message;}
 function missionResult(won,message){
   const card=document.getElementById('news-event-card');
-  activeNews=null;nextNewsCooldown=10;missionResultTime=2.5;
+  activeNews=null;nextNewsCooldown=10;missionResultTime=1.1;
   card.dataset.result=won?'win':'loss';
   document.getElementById('news-icon').textContent=won?'✓':'×';
   document.getElementById('news-title').textContent=won?'미션 성공!':'미션 실패';
@@ -4238,6 +4396,7 @@ let demoRound=false,demoSold=false;
 
 let orderCoin=null;
 function openModal(type) {
+  if(typeof closeNewsEvent==='function')closeNewsEvent();
   if(type==='guild'){visitId=0;visitInfo=null;}
   
   orderCoin=null;
@@ -4245,6 +4404,7 @@ function openModal(type) {
   lessonStep=featureLessons[type]&&!state.featureLessons?.[type]&&!(type==='arena'&&trophyShopOpen)?0:null;
   if(lessonStep===0&&(type==='vip'||type==='empire'))shopDetail='';
   if(type==='era')eraNotes=false;
+  if(type==='ranking')fetchGlobalRankings();
   document.getElementById('overlay-backdrop').classList.remove('hidden');
   renderModalContent();if(type==='upgrade')guideDone(2);
 }
@@ -4411,7 +4571,7 @@ function guildHall(){
   const nowTs=Date.now();
   const extraOnline=Object.values(mpState.onlinePlayers).filter(p=>p.uid!==mpState.uid&&p.guildId===guildData.guild&&nowTs-(p.lastSeen||0)<35000);
   const fullRoster=[...roster,...extraOnline.map(p=>({nickname:p.name,leader:false,me:false,online:true}))];
-  return `<section><b>길드원 · ${fullRoster.length}명</b>${fullRoster.map(r=>{const isOn=r.me||r.online;return `<div class="roster-line"><span>${r.leader?'👑 길드장':'길드원'}　${safeName(r.nickname)}${r.me?' (나)':''}</span><span style="display:flex;align-items:center;gap:6px">${isOn?'<span class="online-dot">🟢 접속 중</span>':'<small class="offline-dot">오프라인</small>'}<small>${r.present?'출석':''}</small></span></div>`;}).join('')}</section>
+  return `<section><b>길드원 · ${fullRoster.length} / 20명</b>${fullRoster.map(r=>{const isOn=r.me||r.online;return `<div class="roster-line"><span>${r.leader?'👑 길드장':'길드원'}　${safeName(r.nickname)}${r.me?' (나)':''}</span><span style="display:flex;align-items:center;gap:6px">${isOn?'<span class="online-dot">🟢 접속 중</span>':'<small class="offline-dot">오프라인</small>'}<small>${r.present?'출석':''}</small></span></div>`;}).join('')}</section>
   <section><b>오늘의 출석</b><p>출석하면 한국 시간 자정까지 내 채굴 해시 +10%</p><button onclick="guildSync('checkin')" ${checked||blocked?'disabled':''}>${checked?'출석 완료':'출석하고 보상 받기'}</button></section>
   <section><b>❄ 길드 냉각 비석 · Lv.${level}</b><p>길드 전체 냉각 +${level*10}% · 누적 ${stone} CHILL</p><p>${level===5?'최고 레벨':('다음 단계까지 '+((level+1)*20-stone)+' CHILL')} · 내 잔고 ${state.chillCoins||0}</p>${[1,5,10].map(q=>`<button onclick="donateChill(${q})" ${blocked||stone+q>100||!(state.chillCoins>=q)?'disabled':''}>${q}개 기부</button>`).join('')}</section>`;
 }
@@ -4456,17 +4616,17 @@ function guildHashTick(){
   if(state.guildCoreProgress>=1){
     const whole=Math.min(available,Math.floor(state.guildCoreProgress));
     state.guildCoreProgress-=whole;
-    const key='crypto_file_guild_v1';
-    try{
-      const s=JSON.parse(localStorage.getItem(key)||'null');
-      const team=s?.guilds?.find(g=>g.id===s.membership);
-      if(team){
-        team.mine=(team.mine||0)+whole;
-        team.total=(team.total||0)+whole;
-        localStorage.setItem(key,JSON.stringify(s));
-        guildLast=0;guildSync();
-      }
-    }catch{}
+    if(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl)){
+      guildFetch('/api/war',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'mine_hash',qty:whole,id:_safeUuid()})})
+        .then(()=>{guildLast=0;guildSync();}).catch(()=>{});
+    }else{
+      const key='crypto_file_guild_v1';
+      try{
+        const s=JSON.parse(localStorage.getItem(key)||'null');
+        const team=s?.guilds?.find(g=>g.id===s.membership);
+        if(team){team.mine=(team.mine||0)+whole;team.total=(team.total||0)+whole;localStorage.setItem(key,JSON.stringify(s));guildLast=0;guildSync();}
+      }catch{}
+    }
   }
 }
 setInterval(()=>{guildHashTick();if(state.activeModal==='war')renderModalContent();},2000);
@@ -4557,6 +4717,18 @@ function openBuddy(id,person){
   if(person){shopDetail=id;openModal('vip');}
   else{shopDetail=id;openModal('empire');}
 }
+function updateNickname(){
+  const NICK_COST=50;
+  const inp=document.getElementById('profile-nick-input');
+  const next=(inp?.value||'').trim().slice(0,12);
+  if(!next){showToast('닉네임을 1자 이상 입력해 주세요.');return;}
+  if(next===state.nickname){showToast('현재 닉네임과 동일합니다.');return;}
+  if((state.gems||0)<NICK_COST){showToast(`💎 닉네임 변경에는 보석 ${NICK_COST}개가 필요합니다! (현재 ${state.gems||0}개)`);return;}
+  state.gems-=NICK_COST;
+  state.nickname=next;
+  saveGame();updateHUD();syncPlayerHeartbeat();renderModalContent();
+  showToast(`💎 보석 ${NICK_COST}개 사용 · 닉네임이 [${next}](으)로 변경되었습니다!`);
+}
 function toggleBuddies(){
   state.hideCompanions=!state.hideCompanions;
   saveGame();renderCompanions();renderModalContent();
@@ -4626,6 +4798,33 @@ function renderModalContent() {
     subEl.textContent='실시간 청산 차트(선물) & 콜/풋 옵션';
     bodyEl.innerHTML=leverageContent();return;
   }
+  if(state.activeModal==='profile'){
+    iconEl.textContent='👤';titleEl.textContent='내 정보 · 프로필';
+    subEl.textContent=safeName(state.nickname||'초보 센터장')+' · '+m.era.year+'년';
+    const rankInfo=getMyRankInfo();
+    const myGuild=guildData?.guilds?.find(g=>g.id===guildData?.guild);
+    bodyEl.innerHTML=`<div class="war-panel">
+      <section>
+        <h3>✏️ 닉네임 변경 (💎 50 보석)</h3>
+        <p style="font-size:12px;color:#cbd5e1">보유 보석: <b>💎 ${state.gems||0}개</b> · 변경 즉시 실시간 채팅·랭킹·길드에 반영됩니다.</p>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <input id="profile-nick-input" maxlength="12" value="${safeName(state.nickname||'')}" placeholder="새 닉네임 (최대 12자)" class="save-code-box" style="margin:0;flex:1">
+          <button onclick="updateNickname()" ${(state.gems||0)<50?'disabled':''} style="background:#0ea5e9;color:#fff;font-weight:900;white-space:nowrap">💎 50 변경</button>
+        </div>
+      </section>
+      <section>
+        <h3>📊 내 센터장 기록</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin-top:6px">
+          <div style="padding:8px;background:#0b1120;border-radius:8px"><small style="color:#94a3b8">총 자산</small><br><b style="color:#6ee7b7">$${formatUsd(rankInfo.myWealth)} (${rankInfo.rank}위)</b></div>
+          <div style="padding:8px;background:#0b1120;border-radius:8px"><small style="color:#94a3b8">현재 해시</small><br><b style="color:#67e8f9">${formatHash(m.effectiveHash)}</b></div>
+          <div style="padding:8px;background:#0b1120;border-radius:8px"><small style="color:#94a3b8">아레나 레이팅</small><br><b style="color:#fde68a">${state.arena.rating.toLocaleString()}점 (${state.arena.wins}승 ${state.arena.losses}패)</b></div>
+          <div style="padding:8px;background:#0b1120;border-radius:8px"><small style="color:#94a3b8">소속 길드</small><br><b style="color:#c4b5fd">${myGuild?safeName(myGuild.name):'미가입'}</b></div>
+        </div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:8px">고유 식별 ID: ${mpState.uid}</div>
+      </section>
+    </div>`;
+    return;
+  }
   if(state.activeModal==='shop'){
     iconEl.innerHTML=pixelEvt('tab_shop','🛒');titleEl.textContent='통합 상점';
     subEl.textContent=`💎 ${state.gems||0} · USD $${formatUsd(state.usd)} · 🏆 ${state.trophies||0} · POLY ${state.polyCoins||0}`;
@@ -4676,7 +4875,7 @@ function renderModalContent() {
   if (state.activeModal === 'upgrade') {
     iconEl.textContent = '⚙️';
     titleEl.textContent = '데이터 센터 통합 설비 강화';
-    subEl.textContent = `해시: ${formatHash(m.effectiveHash)} · 온도: ${state.temp.toFixed(1)}°C`;
+    subEl.textContent = '실시간 가동 현황 · 설비 증설';
 
     const sub = state.upgradeSubTab || 'miners';
     const subTabsHtml = `
@@ -4702,14 +4901,7 @@ function renderModalContent() {
       <div class="tele-row"><div class="tele-head"><span>🔌 전력 부하</span><span id="tele-pwr-val" style="color:${pwrPct>85?'#fda4af':'#a5b4fc'}">${formatWatts(m.usedPowerW)} / ${formatWatts(m.maxPowerW)} (${pwrPct}%)</span></div><div class="tele-track"><div id="tele-pwr-bar" class="tele-fill tele-pwr ${pwrPct>85?'warn':''}" style="width:${pwrPct}%"></div></div></div>
       <div class="tele-row"><div class="tele-head"><span>🌡️ 코어 온도 · 냉각 ${needed>0?'부족 '+needed.toFixed(1)+'°C/s':'충분'}</span><span id="tele-temp-val" style="color:${state.temp>=85?'#fda4af':'#6ee7b7'}">${state.temp.toFixed(1)}°C</span></div><div class="tele-track"><div id="tele-temp-bar" class="tele-fill tele-temp ${state.temp>=85?'hot':''}" style="width:${tempPct}%"></div></div></div>
     </div>`;
-    const ocBar=`<div class="poly-card" style="margin-bottom:8px;padding:8px 10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <b style="font-size:11.5px;color:#fde68a">⚡ 채굴기 오버클럭 튜닝</b>
-        <span style="font-size:10.5px;font-weight:900;color:${m.hasSynergy?'#6ee7b7':'#94a3b8'}">${m.hasSynergy?'⚖️ 균형 시너지 (+15% 해시)':'전력·냉각 균형 시 +15%'}</span>
-      </div>
-      <div class="forecast-actions">${[[0,'1.0x 정상'],[1,'1.3x 터보'],[2,'1.7x 극한']].map(([v,l])=>`<button aria-pressed="${(m.ocMode||0)===v}" onclick="setOverclockMode(${v})">${l}</button>`).join('')}</div>
-    </div>`;
-    bodyEl.innerHTML=systems+ocBar+subTabsHtml+equipmentRows(sub,m)+(chapterComplete()?chapterCard():'')+growthCard();if(guided())paintGuide();
+    bodyEl.innerHTML=systems+subTabsHtml+equipmentRows(sub,m)+(chapterComplete()?chapterCard():'')+growthCard();if(guided())paintGuide();
 
   } else if (state.activeModal === 'vault') {
     const myBtc=state.coins.btc||0;
@@ -4781,9 +4973,10 @@ function renderModalContent() {
       subEl.textContent=`${p.name} · 심층 스토리 대화 (${epIdx+1}/3)`;
       bodyEl.innerHTML=`<div class="vip-story-wrap">
         <button onclick="storyVipId=null;storyReplyText='';renderModalContent()" style="justify-self:start">‹ VIP 목록으로 돌아가기</button>
-        <div class="vip-story-hero">
+        <div class="vip-anim-stage">
           <img src="${PIXEL_ART[p.id]}" class="vip-story-portrait" alt="${p.name}">
-          <h3 style="margin:8px 0 2px;font-size:16px;font-weight:900;color:#fde68a">${p.name}</h3>
+          <div class="vip-anim-badge">🎬 ${ep.title}</div>
+          <h3 style="margin:6px 0 2px;font-size:16px;font-weight:900;color:#fde68a">${p.name}</h3>
           <small style="color:#93c5fd;font-weight:700">${p.role}</small>
         </div>
         <div class="vip-story-box">
@@ -4798,12 +4991,12 @@ function renderModalContent() {
       </div>`;
       return;
     }
-    subEl.textContent = `총 친밀도 ${vip.totalVipLevels} · 대화로 서사를 열고 친밀도를 키워보세요`;
-    bodyEl.innerHTML=`<div class="chapter-card"><b>인맥 교류 & 친밀도</b><p>VIP와 깊은 대화를 나누면 비용이 최대 20% 할인됩니다.</p></div>`+bondOrder.map(bondCard).join('');
+    subEl.textContent = `총 친밀도 ${vip.totalVipLevels} · 5레벨 & 10레벨 각성`;
+    bodyEl.innerHTML=bondOrder.map(bondCard).join('');
   } else if (state.activeModal === 'empire') {
     iconEl.innerHTML=pixelEvt('tab_empire','🏛️'); titleEl.textContent='기업 인수';
     const ownedCount=EMPIRE_ACQUISITIONS.filter(item=>state.acquisitions[item.id]).length;
-    subEl.textContent=`보유 ${ownedCount} / ${EMPIRE_ACQUISITIONS.length}곳 · 초당 배당 $${formatUsd(m.emp.dividendPerSec)}`;
+    subEl.textContent=`보유 ${ownedCount} / ${EMPIRE_ACQUISITIONS.length}곳 · 리뉴얼 준비 중 (안정 배당 모드)`;
     const stageNames=['1단계 지분 매입 (20%)','2단계 실사·협상 (60%)','3단계 최종 인수 (100%)'];
     bodyEl.innerHTML=EMPIRE_ACQUISITIONS.map(item=>{
       const owned=!!state.acquisitions[item.id];
@@ -4848,7 +5041,7 @@ function renderModalContent() {
       return `<div class="era-banner-card ${current?'active':''} ${unlocked?'':'locked'}"><img src="${PIXEL_ART['era_'+e.index]}" alt="${e.title}"><div class="era-banner-meta"><div><b>${e.title}</b><div style="color:#94a3b8;font-size:10px">${e.unlockText}</div></div>${badge}</div></div>`;
     }).join('')}</div>`;
     bodyEl.innerHTML=(next?`<div class="war-panel"><h3>${era.year} → ${next.year} · ${coins} 해금</h3><section class="leap-funds"><div><b>도약 자금</b><strong>${pct}%</strong></div><progress aria-label="도약 자금 달성률" max="100" value="${pct}"></progress><p>현재 $${formatUsd(state.usd)} / 목표 $${formatUsd(era.nextCostUsd)}</p><h3>${left?'앞으로 $'+formatUsd(Math.ceil(left))+' 더 모으면 돼':'목표 달성 · 도약할 수 있어'}</h3></section><p>도약 시 보유 코인과 채굴 실적이 초기화돼.</p><button onclick="previewLeap()" ${left?'disabled':''}>다음 시대로 도약</button></div>`:'<div class="war-panel"><h3>2024 · 마지막 시대</h3><p>BTC 금고에서 최종 결산을 완료해.</p><button onclick="openModal(&quot;vault&quot;)">👑 최종 결산 금고 열기</button></div>')+gallery;
-    bodyEl.innerHTML+=`<button class="era-preview" onclick="eraNotes=!eraNotes;renderModalContent()">${eraNotes?'도약 수첩 접기':'도약 수첩 펼치기'}</button>${eraNotes?`<section class="chapter-card"><b>${next?next.year+'년 · '+(coins||'새 시대'):'마지막 시대에 도착했어'}</b><p>${next?'보유 코인과 채굴 실적은 도약할 때 초기화돼. 필요한 코인은 먼저 매도하고 위의 목표 자금을 확인해.':'BTC 금고에서 마지막 수집 목표를 살펴봐.'}</p></section>`:''}`;
+    
   } else if(state.activeModal==='ranking'){
     const rankInfo=getMyRankInfo();
     iconEl.textContent='👑';titleEl.textContent='랭킹';subEl.textContent=rankTab==='funds'?'게임 속 라이벌 · 현금과 보유 코인의 합계':'이번 시즌 · 길드별 CORE 보유량';
@@ -4865,7 +5058,7 @@ function renderModalContent() {
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="mono text-xs font-black w-7 text-center ${rankNum <= 3 ? 'text-amber-300' : 'text-slate-400'}">${rankBadge}</span>
             <div class="min-w-0">
-              <div class="text-xs font-black ${item.isMe ? 'text-amber-300' : 'text-white'} truncate">${safeName(item.name)}</div>
+              <div class="text-xs font-black ${item.isMe ? 'text-amber-300' : 'text-white'} truncate">${safeName(item.name)} ${item.isReal?(item.isMe||(Date.now()-(mpState.onlinePlayers[item.uid]?.lastSeen||0)<40000)?'<span class="online-dot">🟢 온라인</span>':'<span class="offline-dot">⚪ 오프라인</span>'):''}</div>
               <div class="text-[10px] text-slate-400 truncate">${item.isMe ? getCurrentEra().title : item.title}</div>
             </div>
           </div>
@@ -5022,13 +5215,7 @@ function drawEraRoom(w,h,m,theme){
   dcCtx.imageSmoothingEnabled=false;
   dcCtx.drawImage(room,(w-width)*center,(h-height)*.49,width,height);
   const accent=m.isOverheated?'#ffac80':theme.accent;
-  const sw=Math.min(135,w*.44),sh=42,x=(w-sw)*.53,y=h*.60-sh/2;
-  dcCtx.fillStyle='#0a222ad9';dcCtx.fillRect(x,y,sw,sh);
-  dcCtx.strokeStyle=accent;dcCtx.lineWidth=1.5;dcCtx.strokeRect(x,y,sw,sh);
-  dcCtx.textAlign='center';dcCtx.fillStyle='#e9fff6';dcCtx.font='bold 15px sans-serif';
-  dcCtx.fillText('⛏ 터치 채굴',x+sw/2,y+18);
-  dcCtx.fillStyle=accent;dcCtx.font='bold 10px monospace';
-  dcCtx.fillText(getTargetCoin().ticker+' · '+formatHash(m.effectiveHash),x+sw/2,y+33,sw-6);
+  // Center touch-mine label removed for unobstructed mining room view
   if(state.orbitBuilt){
     dcCtx.font='bold 11px sans-serif';const tag=state.lunarBuilt?'☾ 달 기지 연결':'◉ 궤도 센터 연결';
     const tagWidth=dcCtx.measureText(tag).width+16;
@@ -5194,6 +5381,7 @@ function updateHUD() {
   document.getElementById('hud-total-wealth').textContent = `총자산 $${formatUsd(rankInfo.myWealth)}`;
 
   document.getElementById('hud-price-label').textContent = `${targetCoin.ticker} 시세`;
+  const pi=document.getElementById('hud-price-icon');if(pi&&typeof pixelEvt==='function')pi.innerHTML=pixelEvt('coin_'+targetCoin.id,targetCoin.symbol);
   document.getElementById('hud-coin-price').textContent = formatPriceSmart(targetPrice);
   const chgBadge = document.getElementById('price-change-badge');
   chgBadge.textContent = `${targetChg >= 0 ? '▲' : '▼'}${Math.abs(targetChg).toFixed(1)}%`;
@@ -5215,6 +5403,7 @@ function updateHUD() {
       tv.textContent=`${state.temp.toFixed(1)}°C`;tb.style.width=tp+'%';tb.className='tele-fill tele-temp'+(state.temp>=85?' hot':'');
     }
   }
+  const np=document.getElementById('hud-nick-pill');if(np)np.textContent=state.nickname||'내정보';
   const nPill=document.getElementById('news-ticker-pill');
   if(nPill){
     const nl=state.activeNewsLink;
@@ -5339,7 +5528,7 @@ function mainLoop(now) {
 
   if (state.activeModal && !(state.activeModal==='mine'&&(netPage==='market'||netPage==='whale'))) {
     uiSyncTimer += dt;
-    if (!guided() && (lessonStep===null||state.activeModal==='arena'&&state.chartDuel?.phase==='running') && uiSyncTimer >= 0.35) {
+    const _focusTag=document.activeElement?.tagName; if (!guided() && !['INPUT','TEXTAREA','SELECT'].includes(_focusTag) && !['profile','settings','vip','era','guild'].includes(state.activeModal) && (lessonStep===null||state.activeModal==='arena'&&state.chartDuel?.phase==='running') && uiSyncTimer >= 0.35) {
       uiSyncTimer = 0;
       renderModalContent();
     }
@@ -5533,10 +5722,10 @@ function hiddenDeal(deal,id){
 // Self-contained practice of the guild rules when the HTML is opened without a site server.
 function fileGuildResponse(url,options={}){
  const key='crypto_file_guild_v1',now=Math.floor(Date.now()/1000),round=Math.floor(now/259200),day=Math.floor((now+32400)/86400);
- const s=JSON.parse(localStorage.getItem(key)||'null')||{guilds:[{id:1,name:'달빛 채굴단',badge:'moon'},{id:2,name:'비트 원정대',badge:'btc'}],membership:0,round,receipts:{},medals:[],winners:{},stone:0};
+ const s=JSON.parse(localStorage.getItem(key)||'null')||{guilds:[],membership:0,round,receipts:{},medals:[],winners:{},stone:0};
  if(s.round!==round){const winners=s.guilds.filter(g=>g.total>=150).map(g=>g.id);s.winners[s.round]=winners;if(winners.includes(s.membership)&&s.guilds.find(g=>g.id===s.membership)?.mine>0)s.medals.unshift(s.round);for(const g of s.guilds){g.mine=0;g.total=0;}s.round=round;}
  const data=options.body?JSON.parse(options.body):{},q=new URL(url,'https://practice.invalid').searchParams;
- const roster=g=>[...(g.id<=2?[{nickname:g.id===1?'달빛 AI':'비트 AI',leader:true}]:[]),...(s.membership===g.id?[{nickname:state.nickname||'센터장',leader:g.id>2,me:true,present:s.check===day}]:[])];
+ const roster=g=>[...(s.membership===g.id?[{nickname:state.nickname||'센터장',leader:true,me:true,present:s.check===day}]:[])];
  const resp=v=>Promise.resolve(Response.json(v));
  if(q.has('profile')){const guild=s.guilds.find(g=>g.id===+q.get('profile'));return resp({guild,members:guild?roster(guild).map(r=>({name:r.nickname,leader:r.leader})):[]});}
  let notice='',filled=null,donated=null;
@@ -5550,7 +5739,13 @@ function fileGuildResponse(url,options={}){
  if(team&&data.action==='buy'){filled=!!s.receipts[data.id]||(data.round===round&&data.quote===cost(data.qty)&&total()+data.qty<=300);if(filled&&!s.receipts[data.id]){team.total=(team.total||0)+data.qty;team.mine=(team.mine||0)+data.qty;s.receipts[data.id]=true;}}
  localStorage.setItem(key,JSON.stringify(s));return resp({round,finishedRound:q.has('results')?+q.get('results'):null,winners:s.winners[q.get('results')]||[],quotes:{1:cost(1),5:cost(5),25:cost(25)},end:(round+1)*259200,day,stock:300,guild:s.membership,medals:s.medals,checked:s.check===day,roster:team?roster(team):[],stone:s.stone,donated,filled,notice,guilds:s.guilds.map(g=>({...g,members:roster(g).length,total:g.total||0,mine:g.mine||0})).sort((a,b)=>b.total-a.total)});
 }
-function guildFetch(url,opts){return window.GAME_FILE||location.protocol==='file:'?fileGuildResponse(url,opts):fetch(url,opts);}
+function guildFetch(url,opts={}){
+  if(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl)){
+    const hdrs={'X-Guild-Device':mpState.uid,'X-Guild-Nickname':encodeURIComponent(state.nickname||'센터장'),...(opts.headers||{})};
+    return fetch(mpState.serverUrl+url,{...opts,headers:hdrs});
+  }
+  return window.GAME_FILE||location.protocol==='file:'?fileGuildResponse(url,opts):fetch(url,opts);
+}
 
 // All balances are fictional game units. CORE uses milli-units; burned CORE never returns to circulation.
 const netKey='crypto_core_mainnet_v1', netCap=21000000000, netBlockMs=600000;
@@ -6103,7 +6298,7 @@ function initializeGame() {
   window.addEventListener("pagehide",saveGame);
 }
 document.querySelectorAll('[data-evt-icon]').forEach(el=>{const src=PIXEL_ART[el.dataset.evtIcon];if(src)el.innerHTML=`<img src="${src}" alt="">`;});
-initializeGame();connectMultiplayer();syncPlayerHeartbeat();setInterval(syncPlayerHeartbeat,12000);
+initializeGame();connectMultiplayer();syncPlayerHeartbeat();fetchGlobalRankings();setInterval(syncPlayerHeartbeat,12000);
 </script>
 <output id="install-note" hidden role="status"></output><div id="whale-fullscreen" class="hidden" aria-label="고래 선물대결 전체화면"></div></body>
 </html>

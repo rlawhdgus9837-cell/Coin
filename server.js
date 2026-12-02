@@ -6,28 +6,132 @@ const cors = require('cors');
 const { WebSocketServer } = require('ws');
 
 const PORT = process.env.PORT || 3000;
+const FIREBASE_DB_URL = (process.env.FIREBASE_DB_URL || '').replace(/\/$/, '');
+const DATABASE_URL = process.env.DATABASE_URL || '';
+
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
-
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
-let db = { players: {}, chat: [] };
-try {
-  if (fs.existsSync(DB_FILE)) {
-    db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-    db.players = db.players || {};
-    db.chat = db.chat || [];
+function freshGuildState() {
+  const now = Math.floor(Date.now() / 1000);
+  return {
+    round: Math.floor(now / 259200),
+    guilds: [],
+    memberships: {},
+    memberMine: {},
+    checkins: {},
+    medals: {},
+    winners: {},
+    stone: {},
+    receipts: {}
+  };
+}
+
+let db = { players: {}, chat: [], guildState: freshGuildState() };
+let pgPool = null;
+let saveQueued = null;
+
+async function initPersistence() {
+  if (DATABASE_URL) {
+    try {
+      const { Pool } = require('pg');
+      pgPool = new Pool({
+        connectionString: DATABASE_URL,
+        ssl: DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false }
+      });
+      await pgPool.query('CREATE TABLE IF NOT EXISTS cct_store (id TEXT PRIMARY KEY, data JSONB NOT NULL)');
+      const res = await pgPool.query("SELECT data FROM cct_store WHERE id = 'main'");
+      if (res.rows[0]?.data) {
+        const d = res.rows[0].data;
+        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState() };
+      }
+      console.log('Loaded persistent state from PostgreSQL');
+      return;
+    } catch (e) {
+      console.error('PostgreSQL init error:', e.message);
+    }
   }
-} catch (e) {
-  console.error('Failed to load db.json:', e.message);
+
+  if (FIREBASE_DB_URL) {
+    try {
+      const r = await fetch(`${FIREBASE_DB_URL}/cct_store.json`);
+      if (r.ok) {
+        const remote = await r.json();
+        if (remote && typeof remote === 'object') {
+          db = {
+            players: remote.players || {},
+            chat: Array.isArray(remote.chat) ? remote.chat : Object.values(remote.chat || {}),
+            guildState: remote.guildState || freshGuildState()
+          };
+        }
+        console.log('Loaded persistent state from Firebase RTDB');
+        return;
+      }
+    } catch (e) {
+      console.error('Firebase RTDB init error:', e.message);
+    }
+  }
+
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState() };
+    }
+  } catch (e) {
+    console.error('Local db.json load error:', e.message);
+  }
+}
+
+async function flushDb() {
+  try {
+    fs.writeFileSync(DB_FILE, JSON.stringify(db), 'utf8');
+  } catch {}
+  if (pgPool) {
+    try {
+      await pgPool.query(
+        "INSERT INTO cct_store (id, data) VALUES ('main', $1::jsonb) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data",
+        [JSON.stringify(db)]
+      );
+    } catch (e) {
+      console.error('PostgreSQL save error:', e.message);
+    }
+  }
+  if (FIREBASE_DB_URL) {
+    try {
+      await fetch(`${FIREBASE_DB_URL}/cct_store.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(db)
+      });
+    } catch (e) {
+      console.error('Firebase RTDB save error:', e.message);
+    }
+  }
+}
+
+function sanitizeLegacyAiGuilds() {
+  const gs = db.guildState;
+  if (!gs || !Array.isArray(gs.guilds)) return;
+  const legacyIds = new Set(
+    gs.guilds
+      .filter(g => (g.id === 1 && g.name === '달빛 채굴단') || (g.id === 2 && g.name === '비트 원정대'))
+      .map(g => g.id)
+  );
+  if (legacyIds.size === 0) return;
+  gs.guilds = gs.guilds.filter(g => !legacyIds.has(g.id));
+  for (const [uid, gid] of Object.entries(gs.memberships || {})) {
+    if (legacyIds.has(gid)) delete gs.memberships[uid];
+  }
+  saveDb();
 }
 
 function saveDb() {
-  try {
-    fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
-  } catch (e) {
-    console.error('Failed to save db.json:', e.message);
-  }
+  if (saveQueued) return;
+  saveQueued = setTimeout(() => {
+    saveQueued = null;
+    flushDb();
+  }, 1000);
 }
 
 function getRankings() {
@@ -45,10 +149,147 @@ function getOnlineSnapshot() {
   return out;
 }
 
+function guildRoster(gs, guildId, myUid, day) {
+  const g = gs.guilds.find(x => x.id === guildId);
+  if (!g) return [];
+  const list = [];
+  for (const [uid, gid] of Object.entries(gs.memberships || {})) {
+    if (gid !== guildId) continue;
+    const p = db.players[uid];
+    const isOnline = (Date.now() - (p?.lastSeen || 0)) < 40000;
+    list.push({
+      uid,
+      nickname: p?.name || '센터장',
+      leader: g.leaderUid ? g.leaderUid === uid : list.length === 0,
+      me: uid === myUid,
+      online: isOnline,
+      present: gs.checkins?.[uid] === day
+    });
+  }
+  return list;
+}
+
+function handleGuildApi(req, res) {
+  const gs = (db.guildState ||= freshGuildState());
+  const now = Math.floor(Date.now() / 1000);
+  const round = Math.floor(now / 259200);
+  const day = Math.floor((now + 32400) / 86400);
+
+  if (gs.round !== round) {
+    const winners = gs.guilds.filter(g => (g.total || 0) >= 150).map(g => g.id);
+    gs.winners[gs.round] = winners;
+    for (const [uid, gid] of Object.entries(gs.memberships || {})) {
+      if (winners.includes(gid) && (gs.memberMine?.[uid] || 0) > 0) {
+        (gs.medals[uid] ||= []).unshift(gs.round);
+      }
+    }
+    gs.memberMine = {};
+    for (const g of gs.guilds) g.total = 0;
+    gs.round = round;
+    saveDb();
+  }
+
+  const uid = String(req.headers['x-guild-device'] || req.body?.uid || 'anon');
+  const nick = decodeURIComponent(String(req.headers['x-guild-nickname'] || '')).trim().slice(0, 12);
+  if (nick && uid !== 'anon') {
+    db.players[uid] = { ...(db.players[uid] || { uid, wealth: 0 }), name: nick };
+  }
+
+  if (req.query.profile) {
+    const gid = Number(req.query.profile);
+    const guild = gs.guilds.find(g => g.id === gid);
+    const members = guild ? guildRoster(gs, gid, uid, day).map(r => ({ name: r.nickname, leader: r.leader, online: r.online })) : [];
+    return res.json({
+      guild: guild ? { ...guild, members: members.length } : null,
+      members
+    });
+  }
+
+  const data = req.body || {};
+  let notice = '', filled = null, donated = null;
+  const totalAll = () => gs.guilds.reduce((a, g) => a + (g.total || 0), 0);
+  const cost = n => Array.from({ length: n }, (_, i) => Math.ceil(100 * 1.21 ** Math.min(totalAll() + i, 150) * 1.01 ** Math.max(totalAll() + i - 150, 0))).reduce((a, v) => a + v, 0);
+
+  if (data.action === 'create' && !gs.memberships[uid] && data.name && !gs.guilds.some(g => g.name === data.name)) {
+    const newId = gs.guilds.reduce((m, g) => Math.max(m, g.id || 0), 0) + 1;
+    gs.guilds.push({ id: newId, name: String(data.name).slice(0, 14), badge: data.badge || 'btc', leaderUid: uid, total: 0 });
+    gs.memberships[uid] = newId;
+    notice = '새 길드를 창설했습니다!';
+    saveDb();
+  } else if (data.action === 'join' && !gs.memberships[uid] && gs.guilds.some(g => g.id === Number(data.guild))) {
+    const gid = Number(data.guild);
+    const curCount = Object.values(gs.memberships || {}).filter(id => id === gid).length;
+    if (curCount >= 20) {
+      notice = '길드 정원(20명)이 가득 찼습니다!';
+    } else {
+      gs.memberships[uid] = gid;
+      notice = '길드에 가입했습니다!';
+      saveDb();
+    }
+  }
+
+  const myGid = gs.memberships[uid] || 0;
+  const team = gs.guilds.find(g => g.id === myGid);
+
+  if (team && data.action === 'checkin') {
+    gs.checkins[uid] = day;
+    saveDb();
+  }
+  if (team && data.action === 'donate') {
+    const curStone = gs.stone[myGid] || 0;
+    donated = !!gs.receipts[data.id] || curStone + data.qty <= 100;
+    if (donated && !gs.receipts[data.id]) {
+      gs.stone[myGid] = curStone + data.qty;
+      gs.receipts[data.id] = true;
+      saveDb();
+    }
+  }
+  if (team && (data.action === 'buy' || data.action === 'mine_hash')) {
+    const qty = Math.max(1, Number(data.qty) || 1);
+    filled = !!gs.receipts[data.id] || totalAll() + qty <= 300;
+    if (filled && !gs.receipts[data.id]) {
+      team.total = (team.total || 0) + qty;
+      gs.memberMine[uid] = (gs.memberMine[uid] || 0) + qty;
+      gs.receipts[data.id] = true;
+      saveDb();
+    }
+  }
+
+  const resGuilds = gs.guilds.map(g => {
+    const mCount = Object.values(gs.memberships || {}).filter(id => id === g.id).length;
+    return {
+      ...g,
+      members: mCount,
+      mine: g.id === myGid ? (gs.memberMine[uid] || 0) : 0,
+      total: g.total || 0
+    };
+  });
+
+  res.json({
+    round,
+    finishedRound: req.query.results ? Number(req.query.results) : null,
+    winners: gs.winners[req.query.results] || [],
+    quotes: { 1: cost(1), 5: cost(5), 25: cost(25) },
+    end: (round + 1) * 259200,
+    stock: 300,
+    guild: myGid,
+    guilds: resGuilds,
+    roster: myGid ? guildRoster(gs, myGid, uid, day) : [],
+    day,
+    checked: gs.checkins[uid] === day,
+    stone: myGid ? (gs.stone[myGid] || 0) : 0,
+    medals: gs.medals[uid] || [],
+    filled,
+    donated,
+    notice
+  });
+}
+
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '512kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+
 app.get('/', (req, res) => {
   const pubIdx = path.join(__dirname, 'public', 'index.html');
   const rootIdx = path.join(__dirname, 'index.html');
@@ -58,7 +299,13 @@ app.get('/', (req, res) => {
 });
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, online: Object.keys(getOnlineSnapshot()).length, totalPlayers: Object.keys(db.players).length });
+  res.json({
+    ok: true,
+    persistentDb: pgPool ? 'postgres' : FIREBASE_DB_URL ? 'firebase' : 'local_file',
+    online: Object.keys(getOnlineSnapshot()).length,
+    totalPlayers: Object.keys(db.players).length,
+    totalGuilds: (db.guildState?.guilds || []).length
+  });
 });
 
 app.get('/api/ranking', (req, res) => {
@@ -73,9 +320,10 @@ app.post('/api/player/sync', (req, res) => {
   res.json({ ok: true, rankings: getRankings(), online: getOnlineSnapshot() });
 });
 
+app.all('/api/war', handleGuildApi);
+
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
-
 let pvpWaiter = null;
 
 function broadcast(obj) {
@@ -124,7 +372,6 @@ wss.on('connection', (ws) => {
       if (pvpWaiter && pvpWaiter.uid !== s.uid && Date.now() - pvpWaiter.ts < 30000) {
         const opp = pvpWaiter;
         pvpWaiter = null;
-        // Generate shared 35-tick duel path on the server
         const paths = [0, 1, 2].map(() => {
           let m = (Math.random() - 0.5) * 2;
           const arr = [100];
@@ -153,6 +400,9 @@ setInterval(() => {
   broadcast({ type: 'presence', online: getOnlineSnapshot(), rankings: getRankings() });
 }, 15000);
 
-server.listen(PORT, () => {
-  console.log(`Crypto Core Tycoon Multiplayer Server listening on http://localhost:${PORT}`);
+initPersistence().then(() => {
+  sanitizeLegacyAiGuilds();
+  server.listen(PORT, () => {
+    console.log(`Crypto Core Tycoon Server running on port ${PORT}`);
+  });
 });
