@@ -1,4 +1,5 @@
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const http = require('http');
 const express = require('express');
@@ -28,7 +29,7 @@ function freshGuildState() {
   };
 }
 
-let db = { players: {}, chat: [], guildState: freshGuildState() };
+let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '' };
 let pgPool = null;
 let saveQueued = null;
 
@@ -44,7 +45,7 @@ async function initPersistence() {
       const res = await pgPool.query("SELECT data FROM cct_store WHERE id = 'main'");
       if (res.rows[0]?.data) {
         const d = res.rows[0].data;
-        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState() };
+        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '' };
       }
       console.log('Loaded persistent state from PostgreSQL');
       return;
@@ -62,7 +63,9 @@ async function initPersistence() {
           db = {
             players: remote.players || {},
             chat: Array.isArray(remote.chat) ? remote.chat : Object.values(remote.chat || {}),
-            guildState: remote.guildState || freshGuildState()
+            guildState: remote.guildState || freshGuildState(),
+            accounts: remote.accounts || {},
+            authSecret: remote.authSecret || ''
           };
         }
         console.log('Loaded persistent state from Firebase RTDB');
@@ -76,7 +79,7 @@ async function initPersistence() {
   try {
     if (fs.existsSync(DB_FILE)) {
       const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState() };
+      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '' };
     }
   } catch (e) {
     console.error('Local db.json load error:', e.message);
@@ -330,6 +333,119 @@ app.post('/api/player/sync', (req, res) => {
   db.players[p.uid] = { ...db.players[p.uid], ...p, lastSeen: Date.now() };
   saveDb();
   res.json({ ok: true, rankings: getRankings(), online: getOnlineSnapshot() });
+});
+
+
+function getAuthSecret() {
+  if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
+  if (!db.authSecret) {
+    db.authSecret = crypto.randomBytes(32).toString('hex');
+    saveDb();
+  }
+  return db.authSecret;
+}
+
+function hashPassword(pw, salt) {
+  const s = salt || crypto.randomBytes(16).toString('hex');
+  const h = crypto.scryptSync(String(pw), s, 64).toString('hex');
+  return { salt: s, hash: h };
+}
+
+function verifyPassword(pw, salt, expectedHex) {
+  try {
+    const h = crypto.scryptSync(String(pw), salt, 64);
+    const e = Buffer.from(expectedHex, 'hex');
+    return h.length === e.length && crypto.timingSafeEqual(h, e);
+  } catch {
+    return false;
+  }
+}
+
+function signToken(unameLower, uid) {
+  const payload = Buffer.from(JSON.stringify({ u: unameLower, uid, iat: Date.now() })).toString('base64url');
+  const sig = crypto.createHmac('sha256', getAuthSecret()).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyToken(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const [payload, sig] = token.split('.');
+  const expected = crypto.createHmac('sha256', getAuthSecret()).update(payload).digest('base64url');
+  try {
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
+app.post('/api/auth/register', (req, res) => {
+  const { username, password, guestUid, saveData } = req.body || {};
+  const cleanName = String(username || '').trim();
+  const unameLower = cleanName.toLowerCase();
+  if (!/^[a-zA-Z0-9가-힣_]{2,16}$/.test(cleanName)) {
+    return res.status(400).json({ error: '아이디는 2~16자의 영문, 숫자, 한글, _ 만 사용할 수 있습니다.' });
+  }
+  if (!password || String(password).length < 4) {
+    return res.status(400).json({ error: '비밀번호는 4자 이상으로 설정해 주세요.' });
+  }
+  db.accounts = db.accounts || {};
+  if (db.accounts[unameLower]) {
+    return res.status(409).json({ error: '이미 사용 중인 아이디입니다.' });
+  }
+  // Link existing guestUid if present so existing player ranking/guild records are preserved!
+  const uid = (guestUid && typeof guestUid === 'string' && guestUid.startsWith('u_') && !Object.values(db.accounts).some(a => a.uid === guestUid))
+    ? guestUid
+    : 'u_' + crypto.randomBytes(6).toString('hex');
+  const { salt, hash } = hashPassword(password);
+  db.accounts[unameLower] = {
+    username: cleanName,
+    salt,
+    hash,
+    uid,
+    saveData: saveData || null,
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  };
+  saveDb();
+  const token = signToken(unameLower, uid);
+  res.json({ ok: true, username: cleanName, uid, token, saveData: db.accounts[unameLower].saveData });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { username, password } = req.body || {};
+  const unameLower = String(username || '').trim().toLowerCase();
+  const acct = (db.accounts || {})[unameLower];
+  if (!acct || !verifyPassword(password || '', acct.salt, acct.hash)) {
+    return res.status(401).json({ error: '아이디 또는 비밀번호가 올바르지 않습니다.' });
+  }
+  const token = signToken(unameLower, acct.uid);
+  res.json({ ok: true, username: acct.username, uid: acct.uid, token, saveData: acct.saveData || null });
+});
+
+app.post('/api/auth/save', (req, res) => {
+  const { token, saveData } = req.body || {};
+  const decoded = verifyToken(token);
+  if (!decoded) return res.status(401).json({ error: '로그인이 만료되었습니다.' });
+  const acct = (db.accounts || {})[decoded.u];
+  if (!acct) return res.status(404).json({ error: '계정을 찾을 수 없습니다.' });
+  if (saveData && typeof saveData === 'object') {
+    acct.saveData = saveData;
+    acct.updatedAt = Date.now();
+    saveDb();
+  }
+  res.json({ ok: true, updatedAt: acct.updatedAt });
+});
+
+app.get('/api/auth/session', (req, res) => {
+  const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const decoded = verifyToken(token);
+  if (!decoded) return res.status(401).json({ ok: false });
+  const acct = (db.accounts || {})[decoded.u];
+  if (!acct) return res.status(401).json({ ok: false });
+  res.json({ ok: true, username: acct.username, uid: acct.uid, saveData: acct.saveData || null });
 });
 
 app.all('/api/war', handleGuildApi);
