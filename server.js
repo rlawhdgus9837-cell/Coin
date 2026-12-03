@@ -136,7 +136,7 @@ async function flushDb() {
 function sanitizeLegacyPlayers() {
   let changed = false;
   for (const [uid, p] of Object.entries(db.players || {})) {
-    if (!p || (!p.title && !(p.wealth > 0))) {
+    if (!p || !p.uid || (!p.name && !p.title && !(p.wealth > 0))) {
       delete db.players[uid];
       changed = true;
     }
@@ -170,9 +170,40 @@ function saveDb() {
 
 function getRankings() {
   return Object.values(db.players)
-    .filter(p => p && (p.title || (p.wealth || 0) > 0))
-    .sort((a, b) => (b.wealth || 0) - (a.wealth || 0))
-    .slice(0, 100);
+    .filter(p => p && p.uid && (p.name || p.title || (p.wealth || 0) >= 0))
+    .sort((a, b) => (b.wealth || 0) - (a.wealth || 0) || (b.lastSeen || 0) - (a.lastSeen || 0))
+    .slice(0, 500);
+}
+
+function backfillPlayersFromAccounts() {
+  let changed = false;
+  for (const acct of Object.values(db.accounts || {})) {
+    if (!acct || !acct.uid) continue;
+    const sd = acct.saveData || {};
+    const existing = db.players[acct.uid];
+    const sdWealth = Math.floor(Number(sd.usd || 0));
+    const nick = sd.nickname || acct.username || existing?.name || '초보 센터장';
+    if (!existing) {
+      db.players[acct.uid] = {
+        uid: acct.uid,
+        name: nick,
+        wealth: Math.max(0, sdWealth),
+        eraIndex: sd.eraIndex || 0,
+        title: existing?.title || '2010년 · 비트코인 & 도지 태동기',
+        titleId: sd.equippedTitle || 'genesis',
+        equippedTitle: existing?.equippedTitle || '제네시스 블록',
+        hash: 0,
+        arenaRating: sd.arena?.rating || 1000,
+        guildId: 0,
+        lastSeen: acct.updatedAt || acct.createdAt || Date.now()
+      };
+      changed = true;
+    } else if (!existing.name || existing.name === '센터장') {
+      existing.name = nick;
+      changed = true;
+    }
+  }
+  if (changed) saveDb();
 }
 
 function getOnlineSnapshot() {
@@ -589,10 +620,19 @@ app.get('/api/ranking', (req, res) => {
   res.json({ rankings: getRankings(), online: getOnlineSnapshot() });
 });
 
-app.post('/api/player/sync', (req, res) => {
-  const p = req.body;
+app.post('/api/player/sync', express.text({ type: 'text/plain', limit: '256kb' }), (req, res) => {
+  let p = req.body;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch { p = null; } }
   if (!p || !p.uid) return res.status(400).json({ error: 'uid required' });
-  db.players[p.uid] = { ...db.players[p.uid], ...p, lastSeen: Date.now() };
+  const prev = db.players[p.uid] || {};
+  const isClosing = !!p.offline;
+  db.players[p.uid] = {
+    ...prev,
+    ...p,
+    offline: undefined,
+    wealth: Math.max(0, Number(p.wealth ?? prev.wealth ?? 0)),
+    lastSeen: isClosing ? (Date.now() - 45000) : Date.now()
+  };
   saveDb();
   res.json({ ok: true, rankings: getRankings(), online: getOnlineSnapshot() });
 });
@@ -848,6 +888,16 @@ app.post('/api/auth/save', (req, res) => {
   if (saveData && typeof saveData === 'object') {
     acct.saveData = saveData;
     acct.updatedAt = Date.now();
+    const prevP = db.players[acct.uid] || {};
+    db.players[acct.uid] = {
+      ...prevP,
+      uid: acct.uid,
+      name: saveData.nickname || prevP.name || acct.username,
+      wealth: Math.max(Number(prevP.wealth || 0), Math.floor(Number(saveData.usd || 0))),
+      eraIndex: saveData.eraIndex ?? prevP.eraIndex ?? 0,
+      titleId: saveData.equippedTitle || prevP.titleId || 'genesis',
+      lastSeen: Date.now()
+    };
     saveDb();
   }
   res.json({ ok: true, updatedAt: acct.updatedAt });
@@ -945,7 +995,14 @@ setInterval(() => {
 initPersistence().then(() => {
   sanitizeLegacyAiGuilds();
   sanitizeLegacyPlayers();
+  backfillPlayersFromAccounts();
   server.listen(PORT, () => {
-    console.log(`Crypto Core Tycoon Server running on port ${PORT}`);
+    console.log(`Crypto Core Tycoon Server running on port ${PORT} (players: ${Object.keys(db.players).length})`);
   });
 });
+for (const sig of ['SIGTERM', 'SIGINT']) {
+  process.on(sig, async () => {
+    try { await flushDb(); } catch {}
+    process.exit(0);
+  });
+}
