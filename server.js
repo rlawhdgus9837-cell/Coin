@@ -21,6 +21,11 @@ function freshGuildState() {
     guilds: [],
     memberships: {},
     memberMine: {},
+    officers: {},
+    guildVault: {},
+    memberContrib: {},
+    guildRatings: {},
+    guildWar: null,
     checkins: {},
     medals: {},
     winners: {},
@@ -29,7 +34,20 @@ function freshGuildState() {
   };
 }
 
-let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '' };
+const ADMIN_KEY = process.env.ADMIN_KEY || 'coin-admin-2026';
+function freshPolymarket() {
+  return {
+    markets: [
+      { id: 'btc_100k', tag: '크립토 거시', question: '1월 안에 비트코인(BTC)이 $100,000을 돌파할까요?', deadline: '2027-01-31 마감', status: 'open', outcome: null, yesPool: 14, noPool: 16, bets: {} },
+      { id: 'fed_rate', tag: '미국 연준', question: '다음 FOMC에서 미국 기준금리를 인하할까요?', deadline: '2026-12-20 마감', status: 'open', outcome: null, yesPool: 10, noPool: 20, bets: {} },
+      { id: 'eth_etf', tag: '월스트리트', question: '이더리움 현물 ETF 이번 주 순유입이 플러스를 기록할까요?', deadline: '2026-12-15 마감', status: 'open', outcome: null, yesPool: 15, noPool: 10, bets: {} },
+      { id: 'kr_etf', tag: '국내 정책', question: '한국 시장에서도 비트코인 현물 ETF 거래가 허용될까요?', deadline: '2027-03-31 마감', status: 'open', outcome: null, yesPool: 8, noPool: 22, bets: {} },
+      { id: 'x_doge', tag: '빅테크', question: '일론 머스크의 X(트위터)가 도지코인 결제를 정식 도입할까요?', deadline: '2027-02-28 마감', status: 'open', outcome: null, yesPool: 7, noPool: 23, bets: {} },
+      { id: 'nvda_earn', tag: '글로벌 증시', question: '엔비디아 다음 분기 실적이 시장 예상치를 상회할까요?', deadline: '2027-01-25 마감', status: 'open', outcome: null, yesPool: 18, noPool: 12, bets: {} }
+    ]
+  };
+}
+let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '', polymarket: freshPolymarket(), customCoins: [] };
 let pgPool = null;
 let saveQueued = null;
 
@@ -45,7 +63,7 @@ async function initPersistence() {
       const res = await pgPool.query("SELECT data FROM cct_store WHERE id = 'main'");
       if (res.rows[0]?.data) {
         const d = res.rows[0].data;
-        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '' };
+        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '', polymarket: d.polymarket?.markets ? d.polymarket : freshPolymarket(), customCoins: Array.isArray(d.customCoins) ? d.customCoins : [] };
       }
       console.log('Loaded persistent state from PostgreSQL');
       return;
@@ -65,7 +83,9 @@ async function initPersistence() {
             chat: Array.isArray(remote.chat) ? remote.chat : Object.values(remote.chat || {}),
             guildState: remote.guildState || freshGuildState(),
             accounts: remote.accounts || {},
-            authSecret: remote.authSecret || ''
+            authSecret: remote.authSecret || '',
+            polymarket: remote.polymarket?.markets ? remote.polymarket : freshPolymarket(),
+            customCoins: Array.isArray(remote.customCoins) ? remote.customCoins : []
           };
         }
         console.log('Loaded persistent state from Firebase RTDB');
@@ -79,7 +99,7 @@ async function initPersistence() {
   try {
     if (fs.existsSync(DB_FILE)) {
       const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '' };
+      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '', polymarket: local.polymarket?.markets ? local.polymarket : freshPolymarket(), customCoins: Array.isArray(local.customCoins) ? local.customCoins : [] };
     }
   } catch (e) {
     console.error('Local db.json load error:', e.message);
@@ -167,21 +187,131 @@ function getOnlineSnapshot() {
 function guildRoster(gs, guildId, myUid, day) {
   const g = gs.guilds.find(x => x.id === guildId);
   if (!g) return [];
+  const offList = Array.isArray(gs.officers?.[guildId]) ? gs.officers[guildId] : [];
   const list = [];
   for (const [uid, gid] of Object.entries(gs.memberships || {})) {
     if (gid !== guildId) continue;
     const p = db.players[uid];
+    const acc = Object.values(db.accounts || {}).find(a => a.uid === uid);
+    const realName = (p?.name && p.name !== '센터장') ? p.name : (gs.memberNames?.[uid] || acc?.nickname || p?.name || '센터장');
     const isOnline = (Date.now() - (p?.lastSeen || 0)) < 40000;
+    const isLeader = g.leaderUid ? g.leaderUid === uid : list.length === 0;
+    const isOfficer = !isLeader && offList.includes(uid);
     list.push({
       uid,
-      nickname: p?.name || '센터장',
-      leader: g.leaderUid ? g.leaderUid === uid : list.length === 0,
+      nickname: realName,
+      leader: isLeader,
+      officer: isOfficer,
+      role: isLeader ? 'leader' : isOfficer ? 'officer' : 'member',
+      hash: Number(p?.hash) || 0,
+      contrib: Number(gs.memberContrib?.[uid]) || 0,
       me: uid === myUid,
       online: isOnline,
       present: gs.checkins?.[uid] === day
     });
   }
-  return list;
+  return list.sort((a, b) => (b.leader - a.leader) || (b.officer - a.officer) || (b.hash - a.hash));
+}
+
+const WAR_DAY_WEIGHTS = [0, 1, 2, 2, 3, 3, 4]; // Day 1..6
+
+function getWarCalendar() {
+  const kstDay = Math.floor((Math.floor(Date.now() / 1000) + 32400) / 86400);
+  const weekId = Math.floor((kstDay + 3) / 7);
+  const dayIndex = ((kstDay + 3) % 7) + 1; // 1..6 = battle days, 7 = settlement day
+  return { kstDay, weekId, dayIndex };
+}
+
+function ensureGuildRating(gs, gid) {
+  gs.guildRatings ||= {};
+  return (gs.guildRatings[gid] ||= { rating: 1000, wins: 0, losses: 0 });
+}
+
+function syncWeeklyWar(gs) {
+  const { weekId, dayIndex } = getWarCalendar();
+  gs.guildRatings ||= {};
+  if (!gs.guildWar || gs.guildWar.weekId !== weekId) {
+    if (gs.guildWar && !gs.guildWar.settled) {
+      settleWarWeek(gs, gs.guildWar);
+    }
+    const sorted = [...(gs.guilds || [])].sort((a, b) => ensureGuildRating(gs, b.id).rating - ensureGuildRating(gs, a.id).rating);
+    const matches = [];
+    for (let i = 0; i < sorted.length; i += 2) {
+      const gA = sorted[i];
+      const gB = sorted[i + 1] || null;
+      matches.push({
+        id: 'w_' + weekId + '_' + gA.id,
+        gA: gA.id,
+        gB: gB ? gB.id : 'npc_' + gA.id,
+        gBName: gB ? gB.name : '크립토 섀도우단 (AI)',
+        gBBadge: gB ? gB.badge : 'core',
+        dailyScores: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {} },
+        dayWinners: {},
+        ptsA: 0,
+        ptsB: 0,
+        claimed: {},
+        winnerGid: null
+      });
+    }
+    gs.guildWar = { weekId, matches, settled: false, lastScoredDay: 0 };
+    saveDb();
+  }
+  const w = gs.guildWar;
+  const completedUpTo = Math.min(6, dayIndex - 1);
+  if (completedUpTo > (w.lastScoredDay || 0)) {
+    for (let d = (w.lastScoredDay || 0) + 1; d <= completedUpTo; d++) {
+      for (const m of w.matches) {
+        const sA = Number(m.dailyScores?.[d]?.[m.gA] || 0);
+        const isNpc = String(m.gB).startsWith('npc_');
+        const sB = isNpc ? Math.max(40, Math.floor(sA * 0.75) + d * 25) : Number(m.dailyScores?.[d]?.[m.gB] || 0);
+        if (isNpc) (m.dailyScores[d] ||= {})[m.gB] = sB;
+        const wt = WAR_DAY_WEIGHTS[d] || 1;
+        if (sA > sB) { m.dayWinners[d] = m.gA; m.ptsA += wt; }
+        else if (sB > sA) { m.dayWinners[d] = m.gB; m.ptsB += wt; }
+        else { m.dayWinners[d] = 'draw'; }
+      }
+    }
+    w.lastScoredDay = completedUpTo;
+    saveDb();
+  }
+  if (dayIndex === 7 && !w.settled) {
+    settleWarWeek(gs, w);
+    saveDb();
+  }
+  return { weekId, dayIndex, war: w };
+}
+
+function settleWarWeek(gs, w) {
+  if (!w || w.settled) return;
+  for (const m of w.matches) {
+    if (!m.dayWinners[6]) {
+      const sA = Number(m.dailyScores?.[6]?.[m.gA] || 0);
+      const isNpc = String(m.gB).startsWith('npc_');
+      const sB = isNpc ? Math.max(40, Math.floor(sA * 0.75) + 6 * 25) : Number(m.dailyScores?.[6]?.[m.gB] || 0);
+      if (isNpc) (m.dailyScores[6] ||= {})[m.gB] = sB;
+      if (sA > sB) { m.dayWinners[6] = m.gA; m.ptsA += WAR_DAY_WEIGHTS[6]; }
+      else if (sB > sA) { m.dayWinners[6] = m.gB; m.ptsB += WAR_DAY_WEIGHTS[6]; }
+      else m.dayWinners[6] = 'draw';
+    }
+    const isNpc = String(m.gB).startsWith('npc_');
+    const rA = ensureGuildRating(gs, m.gA);
+    if (m.ptsA >= m.ptsB) {
+      m.winnerGid = m.gA;
+      rA.rating += 50; rA.wins += 1;
+      if (!isNpc) {
+        const rB = ensureGuildRating(gs, m.gB);
+        rB.rating = Math.max(800, rB.rating - 25); rB.losses += 1;
+      }
+    } else {
+      m.winnerGid = m.gB;
+      rA.rating = Math.max(800, rA.rating - 25); rA.losses += 1;
+      if (!isNpc) {
+        const rB = ensureGuildRating(gs, m.gB);
+        rB.rating += 50; rB.wins += 1;
+      }
+    }
+  }
+  w.settled = true;
 }
 
 function handleGuildApi(req, res) {
@@ -206,14 +336,16 @@ function handleGuildApi(req, res) {
 
   const uid = String(req.headers['x-guild-device'] || req.body?.uid || 'anon');
   const nick = decodeURIComponent(String(req.headers['x-guild-nickname'] || '')).trim().slice(0, 12);
-  if (nick && uid !== 'anon' && db.players[uid]) {
-    db.players[uid].name = nick;
+  if (nick && uid !== 'anon') {
+    gs.memberNames ||= {};
+    if (nick !== '센터장' || !gs.memberNames[uid]) gs.memberNames[uid] = nick;
+    if (db.players[uid] && (nick !== '센터장' || !db.players[uid].name)) db.players[uid].name = nick;
   }
 
   if (req.query.profile) {
     const gid = Number(req.query.profile);
     const guild = gs.guilds.find(g => g.id === gid);
-    const members = guild ? guildRoster(gs, gid, uid, day).map(r => ({ name: r.nickname, leader: r.leader, online: r.online })) : [];
+    const members = guild ? guildRoster(gs, gid, uid, day).map(r => ({ name: r.nickname, leader: r.leader, officer: r.officer, role: r.role, hash: r.hash, online: r.online })) : [];
     return res.json({
       guild: guild ? { ...guild, members: members.length } : null,
       members
@@ -250,14 +382,84 @@ function handleGuildApi(req, res) {
     gs.checkins[uid] = day;
     saveDb();
   }
-  if (team && data.action === 'donate') {
-    const curStone = gs.stone[myGid] || 0;
-    donated = !!gs.receipts[data.id] || curStone + data.qty <= 100;
-    if (donated && !gs.receipts[data.id]) {
-      gs.stone[myGid] = curStone + data.qty;
+  if (team && data.action === 'donate_vault') {
+    gs.guildVault ||= {};
+    gs.memberContrib ||= {};
+    const v = (gs.guildVault[myGid] ||= { level: 1, exp: 0, totalUsd: 0 });
+    const expAdd = Math.max(1, Math.min(200, Math.floor(Number(data.exp) || 10)));
+    const usdAdd = Math.max(0, Number(data.usd) || 0);
+    if (!gs.receipts[data.id]) {
+      v.exp = (v.exp || 0) + expAdd;
+      v.totalUsd = (v.totalUsd || 0) + usdAdd;
+      while (v.level < 10) {
+        const need = v.level >= 5 ? v.level * v.level * 300 : v.level * v.level * 150;
+        if (v.exp < need) break;
+        v.exp -= need;
+        v.level += 1;
+      }
+      if (v.level >= 10) v.exp = 0;
+      gs.memberContrib[uid] = (gs.memberContrib[uid] || 0) + expAdd;
       gs.receipts[data.id] = true;
+      donated = true;
+      notice = `🏦 길드 금고에 기부 완료! (+${expAdd} 공헌도)`;
+      saveDb();
+    } else {
+      donated = true;
+    }
+  }
+  if (team && data.action === 'promote' && team.leaderUid === uid) {
+    const target = String(data.targetUid || '');
+    gs.officers ||= {};
+    const offs = (gs.officers[myGid] ||= []);
+    if (target && target !== uid && gs.memberships[target] === myGid && !offs.includes(target)) {
+      if (offs.length >= 2) {
+        notice = '부길드장은 최대 2명까지 임명할 수 있습니다.';
+      } else {
+        offs.push(target);
+        notice = '⭐ 부길드장으로 임명했습니다!';
+        saveDb();
+      }
+    }
+  }
+  if (team && data.action === 'demote' && team.leaderUid === uid) {
+    const target = String(data.targetUid || '');
+    gs.officers ||= {};
+    if (gs.officers[myGid]) {
+      gs.officers[myGid] = gs.officers[myGid].filter(x => x !== target);
+      notice = '부길드장을 해임했습니다.';
       saveDb();
     }
+  }
+  if (team && data.action === 'kick') {
+    const target = String(data.targetUid || '');
+    const offs = gs.officers?.[myGid] || [];
+    const isLeader = team.leaderUid === uid;
+    const isOfficer = offs.includes(uid);
+    const targetIsLeader = team.leaderUid === target;
+    const targetIsOfficer = offs.includes(target);
+    if (target && target !== uid && gs.memberships[target] === myGid && !targetIsLeader && (isLeader || (isOfficer && !targetIsOfficer))) {
+      delete gs.memberships[target];
+      if (gs.officers?.[myGid]) gs.officers[myGid] = gs.officers[myGid].filter(x => x !== target);
+      notice = '해당 길드원을 추방했습니다.';
+      saveDb();
+    }
+  }
+  if (team && data.action === 'leave') {
+    const remaining = Object.entries(gs.memberships || {}).filter(([u, gid]) => gid === myGid && u !== uid).map(([u]) => u);
+    delete gs.memberships[uid];
+    if (gs.officers?.[myGid]) gs.officers[myGid] = gs.officers[myGid].filter(x => x !== uid);
+    if (remaining.length === 0) {
+      gs.guilds = gs.guilds.filter(g => g.id !== myGid);
+      notice = '길드원이 모두 떠나 길드가 해산되었습니다.';
+    } else {
+      if (team.leaderUid === uid) {
+        const nextOff = (gs.officers?.[myGid] || [])[0];
+        team.leaderUid = nextOff || remaining[0];
+        if (gs.officers?.[myGid]) gs.officers[myGid] = gs.officers[myGid].filter(x => x !== team.leaderUid);
+      }
+      notice = '길드에서 탈퇴했습니다.';
+    }
+    saveDb();
   }
   if (team && (data.action === 'buy' || data.action === 'mine_hash')) {
     const qty = Math.max(1, Number(data.qty) || 1);
@@ -270,16 +472,47 @@ function handleGuildApi(req, res) {
     }
   }
 
+  const warState = syncWeeklyWar(gs);
+  if (team && data.action === 'war_score' && warState.dayIndex <= 6) {
+    const pts = Math.max(1, Math.min(200, Math.floor(Number(data.pts) || 10)));
+    const match = warState.war.matches.find(m => m.gA === myGid || m.gB === myGid);
+    if (match && !gs.receipts[data.id]) {
+      const d = warState.dayIndex;
+      match.dailyScores[d] ||= {};
+      match.dailyScores[d][myGid] = (match.dailyScores[d][myGid] || 0) + pts;
+      gs.memberContrib ||= {};
+      gs.memberContrib[uid] = (gs.memberContrib[uid] || 0) + pts;
+      gs.receipts[data.id] = true;
+      notice = `⚔️ 길드전 점수 +${pts}점 기여 완료!`;
+      saveDb();
+    }
+  }
+  let warReward = null;
+  if (team && data.action === 'war_claim' && warState.dayIndex === 7) {
+    const match = warState.war.matches.find(m => m.gA === myGid || m.gB === myGid);
+    if (match && !match.claimed?.[uid]) {
+      match.claimed ||= {};
+      match.claimed[uid] = true;
+      const won = match.winnerGid === myGid;
+      warReward = won ? { won: true, poly: 25, trophies: 5, usd: 2500000 } : { won: false, poly: 2, trophies: 0, usd: 50000 };
+      notice = won ? '🏆 주간 길드전 승리 보상 수령 완료!' : '주간 길드전 참여 보상 수령 완료';
+      saveDb();
+    }
+  }
   const resGuilds = gs.guilds.map(g => {
     const mCount = Object.values(gs.memberships || {}).filter(id => id === g.id).length;
     return {
       ...g,
       members: mCount,
       mine: g.id === myGid ? (gs.memberMine[uid] || 0) : 0,
-      total: g.total || 0
+      total: g.total || 0,
+      rating: ensureGuildRating(gs, g.id).rating,
+      wins: ensureGuildRating(gs, g.id).wins,
+      losses: ensureGuildRating(gs, g.id).losses
     };
   });
 
+  const finalGid = gs.memberships[uid] || 0;
   res.json({
     round,
     finishedRound: req.query.results ? Number(req.query.results) : null,
@@ -287,12 +520,41 @@ function handleGuildApi(req, res) {
     quotes: { 1: cost(1), 5: cost(5), 25: cost(25) },
     end: (round + 1) * 259200,
     stock: 300,
-    guild: myGid,
+    guild: finalGid,
     guilds: resGuilds,
-    roster: myGid ? guildRoster(gs, myGid, uid, day) : [],
+    roster: finalGid ? guildRoster(gs, finalGid, uid, day) : [],
     day,
     checked: gs.checkins[uid] === day,
     stone: myGid ? (gs.stone[myGid] || 0) : 0,
+    vault: (finalGid && gs.guildVault?.[finalGid]) ? gs.guildVault[finalGid] : { level: 1, exp: 0, totalUsd: 0 },
+    war: (() => {
+      const m = warState.war.matches.find(x => x.gA === finalGid || x.gB === finalGid);
+      if (!m) return { weekId: warState.weekId, dayIndex: warState.dayIndex, weights: WAR_DAY_WEIGHTS, match: null };
+      const isA = m.gA === finalGid;
+      const oppId = isA ? m.gB : m.gA;
+      const oppGuild = gs.guilds.find(x => x.id === oppId);
+      const d = Math.min(6, warState.dayIndex);
+      const myToday = Number(m.dailyScores?.[d]?.[finalGid] || 0);
+      const isNpc = String(oppId).startsWith('npc_');
+      const oppToday = isNpc ? Math.max(20, Math.floor(myToday * 0.72) + d * 15) : Number(m.dailyScores?.[d]?.[oppId] || 0);
+      return {
+        weekId: warState.weekId,
+        dayIndex: warState.dayIndex,
+        dayWeight: WAR_DAY_WEIGHTS[warState.dayIndex] || 0,
+        weights: WAR_DAY_WEIGHTS,
+        myPts: isA ? m.ptsA : m.ptsB,
+        oppPts: isA ? m.ptsB : m.ptsA,
+        myToday,
+        oppToday,
+        oppName: oppGuild ? oppGuild.name : m.gBName,
+        oppBadge: oppGuild ? oppGuild.badge : m.gBBadge,
+        dayWinners: m.dayWinners,
+        settled: warState.war.settled,
+        won: m.winnerGid === finalGid,
+        claimed: !!m.claimed?.[uid],
+        warReward
+      };
+    })(),
     medals: gs.medals[uid] || [],
     filled,
     donated,
@@ -380,6 +642,158 @@ function verifyToken(token) {
     return null;
   }
 }
+
+
+function formatPolyMarket(m, uid) {
+  const yp = Math.max(1, Number(m.yesPool) || 1);
+  const np = Math.max(1, Number(m.noPool) || 1);
+  const total = yp + np;
+  const yesProb = Math.round((yp / total) * 100);
+  const noProb = 100 - yesProb;
+  const yesMult = Math.max(1.05, Math.min(10, Number((total / yp).toFixed(2))));
+  const noMult = Math.max(1.05, Math.min(10, Number((total / np).toFixed(2))));
+  const myBet = uid && m.bets?.[uid] ? m.bets[uid] : null;
+  return {
+    id: m.id,
+    tag: m.tag,
+    question: m.question,
+    deadline: m.deadline,
+    status: m.status,
+    outcome: m.outcome,
+    yesPool: yp,
+    noPool: np,
+    totalPool: total,
+    yesProb,
+    noProb,
+    yesMult,
+    noMult,
+    myBet
+  };
+}
+
+
+app.get('/api/core/coins', (req, res) => {
+  db.customCoins ||= [];
+  res.json({ ok: true, coins: db.customCoins });
+});
+
+app.post('/api/core/mint-coin', (req, res) => {
+  db.customCoins ||= [];
+  if (db.customCoins.length >= 10) {
+    return res.status(400).json({ ok: false, error: '서버 발행 한도(최대 10종)가 모두 찼습니다!' });
+  }
+  const { uid, ownerName, name, ticker, symbol } = req.body || {};
+  const cleanName = String(name || '').trim().slice(0, 8);
+  const cleanTicker = String(ticker || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  const cleanSym = String(symbol || '🪙').trim().slice(0, 4) || '🪙';
+  if (!/^[가-힣a-zA-Z0-9 ]{2,8}$/.test(cleanName) || cleanTicker.length < 2) {
+    return res.status(400).json({ ok: false, error: '코인 이름은 한글/영문 2~8자, 티커는 영문 2~5자로 입력해 주세요.' });
+  }
+  if (db.customCoins.some(c => c.ticker === cleanTicker)) {
+    return res.status(400).json({ ok: false, error: '이미 서버에 등록된 티커입니다!' });
+  }
+  const entry = {
+    id: 'cc_' + (db.customCoins.length + 1),
+    uid: String(uid || 'anon'),
+    ownerName: String(ownerName || '센터장').slice(0, 12),
+    name: cleanName,
+    ticker: cleanTicker,
+    symbol: cleanSym,
+    ts: Date.now()
+  };
+  db.customCoins.push(entry);
+  saveDb();
+  res.json({ ok: true, coin: entry, coins: db.customCoins });
+});
+
+app.get('/api/poly', (req, res) => {
+  db.polymarket ||= freshPolymarket();
+  const uid = String(req.query.uid || '');
+  res.json({ ok: true, markets: db.polymarket.markets.map(m => formatPolyMarket(m, uid)) });
+});
+
+app.post('/api/poly/bet', (req, res) => {
+  db.polymarket ||= freshPolymarket();
+  const { uid, marketId, side, amount } = req.body || {};
+  const m = db.polymarket.markets.find(x => x.id === marketId);
+  const amt = Math.max(1, Math.min(1000, Math.floor(Number(amount) || 0)));
+  if (!uid || !m || m.status !== 'open' || (side !== 'yes' && side !== 'no') || amt < 1) {
+    return res.status(400).json({ ok: false, error: '유효하지 않은 배팅 요청입니다.' });
+  }
+  m.bets ||= {};
+  const prev = m.bets[uid];
+  if (prev && prev.side !== side) {
+    return res.status(400).json({ ok: false, error: '이미 반대 포지션에 배팅하셨습니다.' });
+  }
+  if (side === 'yes') m.yesPool = (Number(m.yesPool) || 0) + amt;
+  else m.noPool = (Number(m.noPool) || 0) + amt;
+  m.bets[uid] = { side, amount: (prev?.amount || 0) + amt, claimed: false };
+  saveDb();
+  res.json({ ok: true, markets: db.polymarket.markets.map(x => formatPolyMarket(x, uid)) });
+});
+
+app.post('/api/poly/claim', (req, res) => {
+  db.polymarket ||= freshPolymarket();
+  const { uid, marketId } = req.body || {};
+  const m = db.polymarket.markets.find(x => x.id === marketId);
+  if (!uid || !m || m.status !== 'resolved') {
+    return res.status(400).json({ ok: false, error: '아직 정산되지 않은 시장입니다.' });
+  }
+  const bet = m.bets?.[uid];
+  if (!bet || bet.claimed) {
+    return res.status(400).json({ ok: false, error: '수령할 보상이 없습니다.' });
+  }
+  bet.claimed = true;
+  let rewardPoly = 0;
+  if (bet.side === m.outcome) {
+    const info = formatPolyMarket(m, uid);
+    const mult = m.outcome === 'yes' ? info.yesMult : info.noMult;
+    rewardPoly = Math.max(bet.amount + 1, Math.round(bet.amount * mult));
+  }
+  saveDb();
+  res.json({ ok: true, won: bet.side === m.outcome, rewardPoly, markets: db.polymarket.markets.map(x => formatPolyMarket(x, uid)) });
+});
+
+app.post('/api/poly/admin/create', (req, res) => {
+  db.polymarket ||= freshPolymarket();
+  const { adminKey, tag, question, deadline, seedYes, seedNo } = req.body || {};
+  if (String(adminKey || '') !== ADMIN_KEY) {
+    return res.status(403).json({ ok: false, error: '운영자 인증키가 올바르지 않습니다.' });
+  }
+  if (!question || !deadline) {
+    return res.status(400).json({ ok: false, error: '질문과 마감 기한을 입력해 주세요.' });
+  }
+  const id = 'pm_' + Date.now();
+  db.polymarket.markets.unshift({
+    id,
+    tag: String(tag || '현실 이슈').slice(0, 14),
+    question: String(question).slice(0, 100),
+    deadline: String(deadline).slice(0, 30),
+    status: 'open',
+    outcome: null,
+    yesPool: Math.max(5, Math.floor(Number(seedYes) || 10)),
+    noPool: Math.max(5, Math.floor(Number(seedNo) || 10)),
+    bets: {}
+  });
+  saveDb();
+  res.json({ ok: true, markets: db.polymarket.markets.map(x => formatPolyMarket(x, '')) });
+});
+
+app.post('/api/poly/admin/resolve', (req, res) => {
+  db.polymarket ||= freshPolymarket();
+  const { adminKey, marketId, outcome } = req.body || {};
+  if (String(adminKey || '') !== ADMIN_KEY) {
+    return res.status(403).json({ ok: false, error: '운영자 인증키가 올바르지 않습니다.' });
+  }
+  const m = db.polymarket.markets.find(x => x.id === marketId);
+  if (!m || (outcome !== 'yes' && outcome !== 'no')) {
+    return res.status(400).json({ ok: false, error: '시장 또는 결과 값이 잘못되었습니다.' });
+  }
+  m.status = 'resolved';
+  m.outcome = outcome;
+  saveDb();
+  res.json({ ok: true, markets: db.polymarket.markets.map(x => formatPolyMarket(x, '')) });
+});
 
 app.post('/api/auth/register', (req, res) => {
   const { username, password, guestUid, saveData } = req.body || {};
