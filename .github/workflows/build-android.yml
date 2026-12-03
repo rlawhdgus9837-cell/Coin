@@ -1,0 +1,121 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'public/index.html'
+      - 'mobile/**'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Capacitor config & latest web bundle
+        run: |
+          mkdir -p mobile/www
+          if [ -f "index.html" ]; then
+            cp index.html mobile/www/index.html
+          elif [ -f "public/index.html" ]; then
+            cp public/index.html mobile/www/index.html
+          else
+            echo "index.html not found!" && exit 1
+          fi
+
+          if [ ! -f "mobile/package.json" ]; then
+            cat << 'EOF' > mobile/package.json
+          {
+            "name": "crypto-core-tycoon-mobile",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/app": "^6.0.1",
+              "@capacitor/core": "^6.1.2",
+              "@capacitor/splash-screen": "^6.0.1",
+              "@capacitor/status-bar": "^6.0.1"
+            },
+            "devDependencies": {
+              "@capacitor/android": "^6.1.2",
+              "@capacitor/assets": "^3.0.5",
+              "@capacitor/cli": "^6.1.2",
+              "@capacitor/ios": "^6.1.2"
+            }
+          }
+          EOF
+          fi
+
+          if [ ! -f "mobile/capacitor.config.json" ]; then
+            cat << 'EOF' > mobile/capacitor.config.json
+          {
+            "appId": "com.cryptocore.tycoon",
+            "appName": "Crypto Core Tycoon",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https",
+              "cleartext": false
+            },
+            "plugins": {
+              "SplashScreen": {
+                "launchShowDuration": 1200,
+                "launchAutoHide": true,
+                "backgroundColor": "#050912",
+                "androidScaleType": "CENTER_CROP",
+                "showSpinner": false
+              },
+              "StatusBar": {
+                "style": "DARK",
+                "backgroundColor": "#030508"
+              }
+            }
+          }
+          EOF
+          fi
+
+      - name: Install Capacitor dependencies
+        working-directory: mobile
+        run: npm install
+
+      - name: Add and sync Android project
+        working-directory: mobile
+        run: |
+          if [ ! -d "android" ]; then
+            ./node_modules/.bin/cap add android
+          fi
+          ./node_modules/.bin/cap sync android
+
+      - name: Generate Android app icon & splash assets
+        working-directory: mobile
+        run: |
+          if [ -f "assets/icon.png" ]; then
+            ./node_modules/.bin/capacitor-assets generate --android --assetPath assets || true
+          fi
+
+      - name: Build Debug APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypto-core-tycoon-android-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
