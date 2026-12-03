@@ -1,0 +1,66 @@
+workflows:
+  ios-release:
+    name: Crypto Core Tycoon iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Copy latest index.html into Capacitor www
+        script: |
+          mkdir -p mobile/www
+          if [ -f "index.html" ]; then
+            cp index.html mobile/www/index.html
+          else
+            cp public/index.html mobile/www/index.html
+          fi
+      - name: Install & sync Capacitor iOS
+        script: |
+          cd mobile
+          npm install
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+          npx capacitor-assets generate --ios --assetPath assets || true
+      - name: Build iOS archive (configure App Store Connect signing in Codemagic UI)
+        script: |
+          cd mobile/ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+    artifacts:
+      - mobile/ios/App/build/**/*.ipa
+      - mobile/ios/App/build/**/*.app
+
+  android-release:
+    name: Crypto Core Tycoon Android
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      node: 20
+      java: 17
+    scripts:
+      - name: Copy latest index.html into Capacitor www
+        script: |
+          mkdir -p mobile/www
+          if [ -f "index.html" ]; then
+            cp index.html mobile/www/index.html
+          else
+            cp public/index.html mobile/www/index.html
+          fi
+      - name: Install, sync & build Android APK
+        script: |
+          cd mobile
+          npm install
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          npx capacitor-assets generate --android --assetPath assets || true
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - mobile/android/app/build/outputs/**/*.apk
+      - mobile/android/app/build/outputs/**/*.aab

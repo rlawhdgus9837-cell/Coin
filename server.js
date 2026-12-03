@@ -594,7 +594,13 @@ function handleGuildApi(req, res) {
 }
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: true,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+app.options('*', cors());
 app.use(express.json({ limit: '512kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -614,6 +620,49 @@ app.get('/api/health', (req, res) => {
     totalPlayers: Object.keys(db.players).length,
     totalGuilds: (db.guildState?.guilds || []).length
   });
+});
+
+app.get('/privacy', (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 · CRYPTO CORE TYCOON</title>
+  <style>
+    body{margin:0;padding:24px 16px;background:#060a14;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;line-height:1.7}
+    .wrap{max-width:680px;margin:0 auto;background:#0d1424;border:1px solid #26344d;border-radius:14px;padding:24px}
+    h1{font-size:20px;color:#fbbf24;margin:0 0 8px}
+    h2{font-size:15px;color:#38bdf8;margin:20px 0 8px}
+    p,li{font-size:13.5px;color:#cbd5e1}
+    ul{padding-left:20px;margin:6px 0}
+    .notice{background:#111c33;border:1px solid #334155;border-radius:10px;padding:12px 14px;margin-top:16px;font-size:13px;color:#fde68a}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CRYPTO CORE TYCOON 개인정보처리방침</h1>
+    <p>시행일: 2026년 12월 3일</p>
+    <div class="notice">본 게임은 실제 암호화폐 채굴·거래·현금화 기능이 전혀 없는 <b>가상 타이쿤 시뮬레이션 게임</b>입니다. 게임 내 재화(원화, 코인, 보석, $CORE 등)는 실제 금전적 가치가 없습니다.</div>
+    <h2>1. 수집하는 정보</h2>
+    <ul>
+      <li><b>계정 연동 시</b>: 사용자가 직접 입력한 아이디, 암호화(해시)된 비밀번호, 게임 닉네임</li>
+      <li><b>게임 진행 데이터</b>: 게임 세이브 데이터, 랭킹 점수, 길드 소속 및 실시간 채팅 기록</li>
+      <li>게스트 모드로 플레이할 경우 개인식별정보 없이 기기 내부(localStorage)에만 저장됩니다.</li>
+    </ul>
+    <h2>2. 정보의 이용 목적</h2>
+    <ul>
+      <li>기기 간 게임 진행 데이터 동기화 및 계정 로그인 유지</li>
+      <li>실시간 글로벌 랭킹, 주간 길드전, 유저 간 채팅 등 멀티플레이 기능 제공</li>
+    </ul>
+    <h2>3. 보관 기간 및 계정 삭제(탈퇴) 방법</h2>
+    <p>이용자는 언제든지 앱 또는 웹 게임 내 <b>[설정 &gt; 계정 탈퇴 및 데이터 삭제]</b> 메뉴에서 비밀번호 확인 후 계정과 모든 서버 저장 데이터(세이브·랭킹·길드 소속)를 즉시 영구 삭제할 수 있습니다.</p>
+    <h2>4. 제3자 제공</h2>
+    <p>수집된 정보는 법령상 요구가 있는 경우를 제외하고 외부 제3자에게 판매하거나 제공하지 않습니다.</p>
+  </div>
+</body>
+</html>`);
 });
 
 app.get('/api/ranking', (req, res) => {
@@ -910,6 +959,28 @@ app.get('/api/auth/session', (req, res) => {
   const acct = (db.accounts || {})[decoded.u];
   if (!acct) return res.status(401).json({ ok: false });
   res.json({ ok: true, username: acct.username, uid: acct.uid, saveData: acct.saveData || null });
+});
+
+app.post('/api/auth/delete', (req, res) => {
+  const token = String(req.body?.token || req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const password = String(req.body?.password || '');
+  const decoded = verifyToken(token);
+  if (!decoded) return res.status(401).json({ error: '로그인이 만료되었습니다. 다시 로그인해 주세요.' });
+  const acct = (db.accounts || {})[decoded.u];
+  if (!acct) return res.status(404).json({ error: '계정을 찾을 수 없습니다.' });
+  if (!verifyPassword(password, acct.salt, acct.hash)) {
+    return res.status(401).json({ error: '비밀번호가 올바르지 않습니다.' });
+  }
+  const uid = acct.uid;
+  delete db.accounts[decoded.u];
+  if (uid && db.players && db.players[uid]) delete db.players[uid];
+  if (uid && db.guildState && Array.isArray(db.guildState.guilds)) {
+    for (const g of db.guildState.guilds) {
+      if (Array.isArray(g.members)) g.members = g.members.filter(m => m && m.uid !== uid);
+    }
+  }
+  saveDb();
+  res.json({ ok: true, deleted: true });
 });
 
 app.all('/api/war', handleGuildApi);
