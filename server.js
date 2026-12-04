@@ -10,9 +10,17 @@ const PORT = process.env.PORT || 3000;
 const FIREBASE_DB_URL = (process.env.FIREBASE_DB_URL || '').replace(/\/$/, '');
 const DATABASE_URL = process.env.DATABASE_URL || '';
 
-const DATA_DIR = path.join(__dirname, 'data');
+const PERSISTENT_DISK_PATH = process.env.DATA_DIR || (fs.existsSync('/var/data') ? '/var/data' : '');
+const DATA_DIR = PERSISTENT_DISK_PATH || path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+let lastSavedAt = 0;
+function getStorageMode() {
+  if (pgPool) return 'postgres';
+  if (FIREBASE_DB_URL) return 'firebase';
+  if (PERSISTENT_DISK_PATH) return 'persistent_disk';
+  return 'ephemeral_local';
+}
 
 function freshGuildState() {
   const now = Math.floor(Date.now() / 1000);
@@ -108,8 +116,13 @@ async function initPersistence() {
 
 async function flushDb() {
   try {
-    fs.writeFileSync(DB_FILE, JSON.stringify(db), 'utf8');
-  } catch {}
+    const tmpFile = DB_FILE + '.tmp';
+    fs.writeFileSync(tmpFile, JSON.stringify(db), 'utf8');
+    fs.renameSync(tmpFile, DB_FILE);
+    lastSavedAt = Date.now();
+  } catch (e) {
+    console.error('Local/Disk db.json save error:', e.message);
+  }
   if (pgPool) {
     try {
       await pgPool.query(
@@ -366,7 +379,7 @@ function handleGuildApi(req, res) {
   }
 
   const uid = String(req.headers['x-guild-device'] || req.body?.uid || 'anon');
-  const nick = decodeURIComponent(String(req.headers['x-guild-nickname'] || '')).trim().slice(0, 12);
+  let nick = ''; try { nick = decodeURIComponent(String(req.headers['x-guild-nickname'] || req.headers['x-center-name'] || '')).trim().slice(0, 12); } catch { nick = String(req.headers['x-guild-nickname'] || '').trim().slice(0, 12); }
   if (nick && uid !== 'anon') {
     gs.memberNames ||= {};
     if (nick !== '센터장' || !gs.memberNames[uid]) gs.memberNames[uid] = nick;
@@ -594,13 +607,14 @@ function handleGuildApi(req, res) {
 }
 
 const app = express();
-app.use(cors({
+const corsOpts = {
   origin: true,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
-app.options('*', cors());
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Guild-Device', 'X-Guild-Nickname', 'X-Center-Name']
+};
+app.use(cors(corsOpts));
+app.options('*', cors(corsOpts));
 app.use(express.json({ limit: '512kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -618,7 +632,7 @@ app.get('/api/health', (req, res) => {
     persistentDb: pgPool ? 'postgres' : FIREBASE_DB_URL ? 'firebase' : 'local_file',
     online: Object.keys(getOnlineSnapshot()).length,
     totalPlayers: Object.keys(db.players).length,
-    totalGuilds: (db.guildState?.guilds || []).length
+    totalGuilds: (db.guildState?.guilds || []).length, storageMode: getStorageMode(), dataDir: DATA_DIR, totalAccounts: Object.keys(db.accounts || {}).length, lastSavedAt
   });
 });
 
@@ -943,6 +957,8 @@ app.post('/api/auth/save', (req, res) => {
       uid: acct.uid,
       name: saveData.nickname || prevP.name || acct.username,
       wealth: Math.max(Number(prevP.wealth || 0), Math.floor(Number(saveData.usd || 0))),
+      hash: Math.max(Number(prevP.hash || 0), Math.floor(Number(saveData._lastHash || 0))),
+      arenaRating: Number(saveData.arena?.rating ?? prevP.arenaRating ?? 1000),
       eraIndex: saveData.eraIndex ?? prevP.eraIndex ?? 0,
       titleId: saveData.equippedTitle || prevP.titleId || 'genesis',
       lastSeen: Date.now()
@@ -1067,8 +1083,9 @@ initPersistence().then(() => {
   sanitizeLegacyAiGuilds();
   sanitizeLegacyPlayers();
   backfillPlayersFromAccounts();
+  setInterval(() => { flushDb().catch(() => {}); }, 30000);
   server.listen(PORT, () => {
-    console.log(`Crypto Core Tycoon Server running on port ${PORT} (players: ${Object.keys(db.players).length})`);
+    console.log(`Crypto Core Tycoon Server running on port ${PORT} | storage=${getStorageMode()} | dataDir=${DATA_DIR} | players=${Object.keys(db.players).length} | accounts=${Object.keys(db.accounts).length}`);
   });
 });
 for (const sig of ['SIGTERM', 'SIGINT']) {
