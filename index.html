@@ -9269,17 +9269,15 @@ function fileGuildResponse(url,options={}){
 }
 async function guildFetch(url,opts={}){
   const hdrs={'X-Guild-Device':mpState.uid,'X-Guild-Nickname':encodeURIComponent(state.nickname||'센터장'),...(opts.headers||{})};
-  const isFileOnly = !!(window.GAME_FILE || location.protocol === 'file:');
-  const targetUrl = (mpState.serverUrl && /^https?:\/\//i.test(mpState.serverUrl)) ? (mpState.serverUrl + url) : url;
-  if(!isFileOnly && /^https?:\/\//i.test(targetUrl)){
-    try{
-      const res = await fetch(targetUrl, {...opts, credentials: 'omit', mode: 'cors', headers: hdrs});
-      const ct = res.headers.get('content-type') || '';
-      if(res.ok && ct.includes('application/json')) return res;
-      if(res.status >= 400 && res.status < 500 && ct.includes('application/json')) return res;
-    }catch(_err){}
-  }
-  // Seamless fallback to local guild engine when offline, in sandbox preview, or during Render cold-start
+  const baseSrv = (mpState.serverUrl && /^https?:\/\//i.test(mpState.serverUrl)) ? mpState.serverUrl : DEFAULT_PROD_SERVER;
+  const targetUrl = baseSrv.replace(/\/$/,'') + url;
+  try{
+    const res = await fetch(targetUrl, {...opts, credentials: 'omit', mode: 'cors', headers: hdrs});
+    const ct = res.headers.get('content-type') || '';
+    if(res.ok && ct.includes('application/json')) return res;
+    if(res.status >= 400 && res.status < 500 && ct.includes('application/json')) return res;
+  }catch(_err){}
+  // Only fall back to local guild engine if truly offline / network unreachable
   return fileGuildResponse(url, opts);
 }
 
