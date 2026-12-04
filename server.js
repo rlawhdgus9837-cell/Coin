@@ -278,29 +278,44 @@ function syncWeeklyWar(gs) {
     if (gs.guildWar && !gs.guildWar.settled) {
       settleWarWeek(gs, gs.guildWar);
     }
-    const sorted = [...(gs.guilds || [])].sort((a, b) => ensureGuildRating(gs, b.id).rating - ensureGuildRating(gs, a.id).rating);
-    const matches = [];
-    for (let i = 0; i < sorted.length; i += 2) {
-      const gA = sorted[i];
-      const gB = sorted[i + 1] || null;
-      matches.push({
-        id: 'w_' + weekId + '_' + gA.id,
-        gA: gA.id,
-        gB: gB ? gB.id : 'npc_' + gA.id,
-        gBName: gB ? gB.name : '크립토 섀도우단 (AI)',
-        gBBadge: gB ? gB.badge : 'core',
-        dailyScores: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {} },
-        dayWinners: {},
-        ptsA: 0,
-        ptsB: 0,
-        claimed: {},
-        winnerGid: null
-      });
-    }
-    gs.guildWar = { weekId, matches, settled: false, lastScoredDay: 0 };
+    gs.guildWar = { weekId, matches: [], settled: false, lastScoredDay: 0 };
     saveDb();
   }
   const w = gs.guildWar;
+  w.matches = Array.isArray(w.matches) ? w.matches : [];
+  // Remove legacy NPC matches or matches with disbanded guilds
+  const liveIds = new Set((gs.guilds || []).map(g => g.id));
+  const beforeLen = w.matches.length;
+  w.matches = w.matches.filter(m => liveIds.has(m.gA) && liveIds.has(m.gB) && !String(m.gB).startsWith('npc_'));
+  let changed = w.matches.length !== beforeLen;
+
+  // Dynamic even-pair matching: whenever 2+ unmatched real guilds exist, pair them into a live 1v1 Guild War immediately!
+  const matchedIds = new Set();
+  for (const m of w.matches) { matchedIds.add(m.gA); matchedIds.add(m.gB); }
+  const unmatched = (gs.guilds || [])
+    .filter(g => !matchedIds.has(g.id))
+    .sort((a, b) => ensureGuildRating(gs, b.id).rating - ensureGuildRating(gs, a.id).rating);
+  while (unmatched.length >= 2) {
+    const gA = unmatched.shift();
+    const gB = unmatched.shift();
+    w.matches.push({
+      id: 'w_' + weekId + '_' + gA.id + '_' + gB.id,
+      gA: gA.id,
+      gB: gB.id,
+      gAName: gA.name,
+      gABadge: gA.badge || 'btc',
+      gBName: gB.name,
+      gBBadge: gB.badge || 'core',
+      dailyScores: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {} },
+      dayWinners: {},
+      ptsA: 0,
+      ptsB: 0,
+      claimed: {},
+      winnerGid: null
+    });
+    changed = true;
+  }
+  if (changed) saveDb();
   const completedUpTo = Math.min(6, dayIndex - 1);
   if (completedUpTo > (w.lastScoredDay || 0)) {
     for (let d = (w.lastScoredDay || 0) + 1; d <= completedUpTo; d++) {
@@ -406,7 +421,9 @@ function handleGuildApi(req, res) {
     gs.guilds.push({ id: newId, name: String(data.name).slice(0, 14), badge: data.badge || 'btc', leaderUid: uid, total: 0 });
     gs.memberships[uid] = newId;
     notice = '새 길드를 창설했습니다!';
-    saveDb();
+    syncWeeklyWar(gs);
+    flushDb().catch(() => {});
+    try { broadcast({ type: 'guild_updated' }); } catch {}
   } else if (data.action === 'join' && !gs.memberships[uid] && gs.guilds.some(g => g.id === Number(data.guild))) {
     const gid = Number(data.guild);
     const curCount = Object.values(gs.memberships || {}).filter(id => id === gid).length;
@@ -415,7 +432,8 @@ function handleGuildApi(req, res) {
     } else {
       gs.memberships[uid] = gid;
       notice = '길드에 가입했습니다!';
-      saveDb();
+      flushDb().catch(() => {});
+      try { broadcast({ type: 'guild_updated' }); } catch {}
     }
   }
 
@@ -558,6 +576,7 @@ function handleGuildApi(req, res) {
 
   const finalGid = gs.memberships[uid] || 0;
   res.json({
+    _source: 'server',
     round,
     finishedRound: req.query.results ? Number(req.query.results) : null,
     winners: gs.winners[req.query.results] || [],

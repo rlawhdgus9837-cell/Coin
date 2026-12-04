@@ -4064,7 +4064,8 @@ function connectMultiplayer(){
           if(Array.isArray(d.rankings))mpState.globalRankings=d.rankings;
           renderLiveChat();
           if(['guild','war','ranking'].includes(state.activeModal))renderModalContent();
-        }else if(d.type==='pvp_matched'&&d.match){
+        }else if(d.type==='guild_updated'){ if(['guild','war','ranking'].includes(state.activeModal)) guildSync(); }
+        if(d.type==='pvp_matched'&&d.match){
           handlePvpMatchEvent(d.match);
         }
       }catch{}
@@ -7144,11 +7145,13 @@ async function runGuildRequest(action,values){
   guildBusy=true;
   try{
     const options=action?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...values})}:{};
-    let device='';
-    try{
-      device=localStorage.getItem('guildDevice')||_safeUuid();
-      localStorage.setItem('guildDevice',device);
-    }catch{}
+    let device=(mpState && mpState.uid) ? mpState.uid : '';
+    if(!device){
+      try{
+        device=localStorage.getItem('guildDevice')||_safeUuid();
+        localStorage.setItem('guildDevice',device);
+      }catch{}
+    }
     options.headers={...options.headers,'X-Center-Name':encodeURIComponent(state.nickname||'센터장')};
     if(device)options.headers={...options.headers,'X-Guild-Device':device};
     const controller=new AbortController();
@@ -8309,7 +8312,17 @@ function renderModalContent(expectedModal) {
       </details>
     </div>`;return;
   }
-  if(['war','guild'].includes(state.activeModal)){iconEl.innerHTML=pixelEvt(state.activeModal==='war'?'evt_core':'tab_guild','');titleEl.textContent=state.activeModal==='war'?'주간 길드전':'길드';subEl.textContent=state.activeModal==='war'?'6일 1:1 미션 대결 · 7일차 정산':'';const wBan=(state.activeModal==='war'&&PIXEL_ART.banner_war)?`<img class="modal-banner-art" src="${PIXEL_ART.banner_war}" alt="주간 길드전">`:'';bodyEl.innerHTML=wBan+guildContent(state.activeModal);showLesson(bodyEl);return;}
+  if(['war','guild'].includes(state.activeModal)){
+    iconEl.innerHTML=pixelEvt(state.activeModal==='war'?'evt_core':'tab_guild','');
+    titleEl.textContent=state.activeModal==='war'?'주간 길드전':'길드';
+    subEl.textContent=state.activeModal==='war'?'짝수 길드 매칭 즉시 시작 · 6일 대결':'';
+    const wBan=(state.activeModal==='war'&&PIXEL_ART.banner_war)?`<img class="modal-banner-art" src="${PIXEL_ART.banner_war}" alt="주간 길드전">`:'';
+    const srcBar=guildData?(guildData._source==='server'
+      ?`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 9px;margin-bottom:6px;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.35);font-size:10.5px;color:#6ee7b7;font-weight:800"><span>실시간 서버 동기화 완료 (전체 길드 ${(guildData.guilds||[]).length}개)</span><button onclick="guildSync()" style="padding:2px 7px;font-size:10px;border-radius:6px">새로고침</button></div>`
+      :`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 9px;margin-bottom:6px;border-radius:8px;background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.4);font-size:10.5px;color:#fde68a;font-weight:800"><span>로컬 임시 모드 (서버 연결 대기 중)</span><button onclick="guildSync()" style="padding:2px 7px;font-size:10px;border-radius:6px">서버 재연결</button></div>`):'';
+    bodyEl.innerHTML=wBan+srcBar+guildContent(state.activeModal);
+    showLesson(bodyEl);return;
+  }
   if(state.activeModal==="prediction"){
     iconEl.innerHTML=pixelEvt("evt_poly","◈");titleEl.textContent="폴리마켓 · 가상 예측 시뮬레이터";
     subEl.textContent="게임 속 질문을 맞히고 POLY 모으기";bodyEl.innerHTML=predictionContent();showLesson(bodyEl);return;
@@ -9252,7 +9265,7 @@ function fileGuildResponse(url,options={}){
  }
  localStorage.setItem(key,JSON.stringify(s));
  const kstDay=Math.floor((now+32400)/86400),dayIdx=((kstDay+3)%7)+1,wt=[0,1,2,2,3,3,4];
- return resp({round,end:(round+1)*259200,stock:300,day,guild:s.membership,medals:s.medals,checked:s.check===day,roster:team?roster(team):[],vault:s.vault,donated,notice,war:{dayIndex:dayIdx,dayWeight:wt[dayIdx]||0,weights:wt,myPts:0,oppPts:0,myToday:s.warToday||0,oppToday:Math.max(20,Math.floor((s.warToday||0)*0.7)+15),oppName:'크립토 섀도우단 (AI)',dayWinners:{}},guilds:s.guilds.map(g=>({...g,members:roster(g).length||1}))});
+ return resp({_source:'local',round,end:(round+1)*259200,stock:300,day,guild:s.membership,medals:s.medals,checked:s.check===day,roster:team?roster(team):[],vault:s.vault,donated,notice,war:{dayIndex:dayIdx,dayWeight:wt[dayIdx]||0,weights:wt,myPts:0,oppPts:0,myToday:s.warToday||0,oppToday:Math.max(20,Math.floor((s.warToday||0)*0.7)+15),oppName:'크립토 섀도우단 (AI)',dayWinners:{}},guilds:s.guilds.map(g=>({...g,members:roster(g).length||1}))});
 }
 async function guildFetch(url,opts={}){
   const hdrs={'X-Guild-Device':mpState.uid,'X-Guild-Nickname':encodeURIComponent(state.nickname||'센터장'),...(opts.headers||{})};
