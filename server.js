@@ -207,6 +207,7 @@ function backfillPlayersFromAccounts() {
         equippedTitle: existing?.equippedTitle || '제네시스 블록',
         hash: 0,
         arenaRating: sd.arena?.rating || 1000,
+        defenseStage: Number(sd.defenseStage ?? ((sd.eraIndex || 0) * 2)) || 0,
         guildId: 0,
         lastSeen: acct.updatedAt || acct.createdAt || Date.now()
       };
@@ -978,6 +979,7 @@ app.post('/api/auth/save', (req, res) => {
       wealth: Math.max(Number(prevP.wealth || 0), Math.floor(Number(saveData.usd || 0))),
       hash: Math.max(Number(prevP.hash || 0), Math.floor(Number(saveData._lastHash || 0))),
       arenaRating: Number(saveData.arena?.rating ?? prevP.arenaRating ?? 1000),
+      defenseStage: Number(saveData.defenseStage ?? prevP.defenseStage ?? ((saveData.eraIndex || 0) * 2)) || 0,
       eraIndex: saveData.eraIndex ?? prevP.eraIndex ?? 0,
       titleId: saveData.equippedTitle || prevP.titleId || 'genesis',
       lastSeen: Date.now()
