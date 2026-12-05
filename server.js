@@ -417,21 +417,52 @@ function handleGuildApi(req, res) {
   const totalAll = () => gs.guilds.reduce((a, g) => a + (g.total || 0), 0);
   const cost = n => Array.from({ length: n }, (_, i) => Math.ceil(100 * 1.21 ** Math.min(totalAll() + i, 150) * 1.01 ** Math.max(totalAll() + i - 150, 0))).reduce((a, v) => a + v, 0);
 
+  gs.leaveCooldowns ||= {};
+  gs.applicants ||= {};
+  const cdUntil = Number(gs.leaveCooldowns[uid] || 0);
+  const cdRemMs = Math.max(0, cdUntil - Date.now());
+  const fmtCd = (ms) => {
+    const h = Math.floor(ms / 3600000);
+    const m = Math.ceil((ms % 3600000) / 60000);
+    return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
+  };
+
   if (data.action === 'create' && !gs.memberships[uid] && data.name && !gs.guilds.some(g => g.name === data.name)) {
-    const newId = gs.guilds.reduce((m, g) => Math.max(m, g.id || 0), 0) + 1;
-    gs.guilds.push({ id: newId, name: String(data.name).slice(0, 14), badge: data.badge || 'btc', leaderUid: uid, total: 0 });
-    gs.memberships[uid] = newId;
-    notice = '새 길드를 창설했습니다!';
-    syncWeeklyWar(gs);
-    flushDb().catch(() => {});
-    try { broadcast({ type: 'guild_updated' }); } catch {}
-  } else if (data.action === 'join' && !gs.memberships[uid] && gs.guilds.some(g => g.id === Number(data.guild))) {
+    if (cdRemMs > 0) {
+      notice = `길드 탈퇴 후 24시간 동안 창설·가입이 제한됩니다. (남은 시간: ${fmtCd(cdRemMs)})`;
+    } else {
+      const newId = gs.guilds.reduce((m, g) => Math.max(m, g.id || 0), 0) + 1;
+      gs.guilds.push({ id: newId, name: String(data.name).slice(0, 14), badge: data.badge || 'btc', leaderUid: uid, joinMode: 'open', total: 0 });
+      gs.memberships[uid] = newId;
+      notice = '새 길드를 창설했습니다!';
+      syncWeeklyWar(gs);
+      flushDb().catch(() => {});
+      try { broadcast({ type: 'guild_updated' }); } catch {}
+    }
+  } else if ((data.action === 'join' || data.action === 'apply') && !gs.memberships[uid] && gs.guilds.some(g => g.id === Number(data.guild))) {
     const gid = Number(data.guild);
+    const targetG = gs.guilds.find(g => g.id === gid);
     const curCount = Object.values(gs.memberships || {}).filter(id => id === gid).length;
-    if (curCount >= 20) {
+    if (cdRemMs > 0) {
+      notice = `길드 탈퇴 후 24시간 동안 재가입할 수 없습니다. (남은 시간: ${fmtCd(cdRemMs)})`;
+    } else if (curCount >= 20) {
       notice = '길드 정원(20명)이 가득 찼습니다!';
+    } else if (targetG && targetG.joinMode === 'approval') {
+      const list = (gs.applicants[gid] ||= []);
+      if (!list.some(a => a.uid === uid)) {
+        list.push({ uid, name: gs.memberNames?.[uid] || db.players[uid]?.name || nick || '센터장', hash: db.players[uid]?.hash || 0, ts: Date.now() });
+        notice = '가입 신청을 보냈습니다. 길드장 승인을 기다려 주세요.';
+        flushDb().catch(() => {});
+        try { broadcast({ type: 'guild_updated' }); } catch {}
+      } else {
+        notice = '이미 가입 신청 대기 중입니다.';
+      }
     } else {
       gs.memberships[uid] = gid;
+      for (const arr of Object.values(gs.applicants)) {
+        const idx = Array.isArray(arr) ? arr.findIndex(a => a.uid === uid) : -1;
+        if (idx !== -1) arr.splice(idx, 1);
+      }
       notice = '길드에 가입했습니다!';
       flushDb().catch(() => {});
       try { broadcast({ type: 'guild_updated' }); } catch {}
@@ -520,9 +551,48 @@ function handleGuildApi(req, res) {
         team.leaderUid = nextOff || remaining[0];
         if (gs.officers?.[myGid]) gs.officers[myGid] = gs.officers[myGid].filter(x => x !== team.leaderUid);
       }
-      notice = '길드에서 탈퇴했습니다.';
+      notice = '길드에서 탈퇴했습니다. (24시간 후 재가입 가능)';
     }
+    gs.leaveCooldowns[uid] = Date.now() + 24 * 3600 * 1000;
     saveDb();
+  }
+  if (team && data.action === 'set_join_mode' && team.leaderUid === uid) {
+    team.joinMode = data.mode === 'approval' ? 'approval' : 'open';
+    notice = team.joinMode === 'approval' ? '가입 방식을 [승인제]로 변경했습니다.' : '가입 방식을 [자유 가입]으로 변경했습니다.';
+    saveDb();
+    try { broadcast({ type: 'guild_updated' }); } catch {}
+  }
+  if (team && (data.action === 'approve_applicant' || data.action === 'reject_applicant')) {
+    const isAuth = team.leaderUid === uid || (gs.officers?.[myGid] || []).includes(uid);
+    const target = String(data.targetUid || '');
+    if (isAuth && target) {
+      const list = (gs.applicants[myGid] ||= []);
+      const idx = list.findIndex(a => a.uid === target);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        if (data.action === 'approve_applicant') {
+          const curCount = Object.values(gs.memberships || {}).filter(id => id === myGid).length;
+          if (curCount >= 20) {
+            notice = '길드 정원(20명)이 가득 찼습니다.';
+          } else if (gs.memberships[target]) {
+            notice = '해당 유저는 이미 다른 길드에 소속되어 있습니다.';
+          } else if (Number(gs.leaveCooldowns?.[target] || 0) > Date.now()) {
+            notice = '해당 유저는 24시간 재가입 제한 중입니다.';
+          } else {
+            gs.memberships[target] = myGid;
+            for (const arr of Object.values(gs.applicants)) {
+              const i2 = Array.isArray(arr) ? arr.findIndex(a => a.uid === target) : -1;
+              if (i2 !== -1) arr.splice(i2, 1);
+            }
+            notice = '가입 신청을 승인했습니다!';
+          }
+        } else {
+          notice = '가입 신청을 거절했습니다.';
+        }
+        saveDb();
+        try { broadcast({ type: 'guild_updated' }); } catch {}
+      }
+    }
   }
   if (team && (data.action === 'buy' || data.action === 'mine_hash')) {
     const qty = Math.max(1, Number(data.qty) || 1);
@@ -566,6 +636,7 @@ function handleGuildApi(req, res) {
     const mCount = Object.values(gs.memberships || {}).filter(id => id === g.id).length;
     return {
       ...g,
+      joinMode: g.joinMode || 'open',
       members: mCount,
       mine: g.id === myGid ? (gs.memberMine[uid] || 0) : 0,
       total: g.total || 0,
@@ -586,6 +657,9 @@ function handleGuildApi(req, res) {
     stock: 300,
     guild: finalGid,
     guilds: resGuilds,
+    leaveCooldownUntil: Number(gs.leaveCooldowns?.[uid] || 0),
+    myAppliedGids: Object.entries(gs.applicants || {}).filter(([, arr]) => Array.isArray(arr) && arr.some(a => a.uid === uid)).map(([gid]) => Number(gid)),
+    applicants: (finalGid && team && (team.leaderUid === uid || (gs.officers?.[finalGid] || []).includes(uid))) ? (gs.applicants?.[finalGid] || []) : [],
     roster: finalGid ? guildRoster(gs, finalGid, uid, day) : [],
     day,
     checked: gs.checkins[uid] === day,

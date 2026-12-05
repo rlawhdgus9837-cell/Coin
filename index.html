@@ -1083,6 +1083,71 @@ body{background:#121722!important;color:#e2e8f0!important;font-size:13.5px}
   padding:18px 12px;text-align:center;border-radius:11px;
   background:#0c1322;border:1px dashed #334155;font-size:12px;color:#94a3b8;
 }
+
+/* ─── Mobile / Native App Full-Screen Fit ─── */
+@media (max-width: 900px), (pointer: coarse) {
+  html, body {
+    width: 100vw !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #app-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  #overlay-backdrop {
+    padding: 6px !important;
+  }
+  #overlay-backdrop .glass-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 92dvh !important;
+    max-height: 92dvh !important;
+  }
+}
+.gld-mode-tag{
+  font-size:9.5px;font-weight:900;padding:1.5px 6px;border-radius:999px;
+  border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.8);color:#94a3b8;
+}
+.gld-mode-tag.open{border-color:rgba(16,185,129,.45);color:#34d399;background:rgba(6,78,59,.28)}
+.gld-mode-tag.approval{border-color:rgba(251,191,36,.5);color:#fde047;background:rgba(120,53,15,.3)}
+.gld-cd-banner{
+  padding:8px 11px;margin-bottom:8px;border-radius:10px;
+  background:rgba(225,29,72,.14);border:1px solid rgba(244,63,94,.45);
+  font-size:11.5px;font-weight:800;color:#fecdd3;
+}
+
+/* ─── 3-Pill Top-Right HUD Fit & Airy VIP Cards ─── */
+.hud-top-right{gap:4px!important}
+.hud-top-right .hud-cur-pill{
+  font-size:11.5px!important;padding:4px 7px!important;min-height:28px!important;gap:4px!important;
+}
+.hud-top-right .hud-cur-pill .hud-px-ico,
+.hud-top-right .hud-cur-pill .hud-px-ico img{
+  width:16px!important;height:16px!important;
+}
+#modal-body .vip-bond-list{display:grid;gap:10px!important}
+#modal-body .vip-bond-list .shop-row{
+  border-radius:12px!important;border:1.5px solid rgba(148,163,184,.24)!important;
+  background:#0c1322!important;margin:0!important;overflow:hidden;
+}
+#modal-body .vip-bond-list .shop-line{
+  padding:12px 13px!important;min-height:74px!important;gap:10px!important;
+}
+#modal-body .vip-bond-list .px-vip{
+  width:48px!important;height:48px!important;border-radius:10px!important;flex-shrink:0!important;
+}
+#modal-body .vip-bond-list .shop-line b{font-size:14.5px!important;display:block;margin-bottom:3px}
+#modal-body .vip-bond-list .shop-line small{font-size:11.5px!important;color:#94a3b8!important;display:block;line-height:1.35}
 </style>
 
 
@@ -2415,6 +2480,7 @@ body,#app-container{font-family:'Galmuri11','Galmuri9',monospace,sans-serif!impo
       <div class="hud-top-right flex items-center gap-1 shrink-0">
         <button onclick="shopTab='gems';openModal('shop')" title="보유 보석" class="hud-pill hud-cur-pill mono text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/55 text-cyan-200 hover:bg-cyan-500/25 transition"><span class="hud-px-ico" data-evt-icon="cur_gem"></span><span id="hud-gems-val">0</span></button>
         <button onclick="shopTab='gems';openModal('shop')" title="보유 USDT" class="hud-pill hud-cur-pill mono text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/55 text-emerald-200 hover:bg-emerald-500/25 transition"><span class="hud-px-ico" data-evt-icon="cur_usdt"></span><span id="hud-usdt-val">0</span></button>
+        <button onclick="openModal('mine')" title="보유 $CORE" class="hud-pill hud-cur-pill mono text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/55 text-amber-200 hover:bg-amber-500/25 transition"><span class="hud-px-ico" data-evt-icon="cur_core"></span><span id="hud-core-val">0</span></button>
         <button onclick="openModal('settings')" class="settings-gear shrink-0" aria-label="설정"><span class="hud-px-ico-lg" data-evt-icon="hud_settings"></span></button>
       </div>
     </div>
@@ -4146,16 +4212,24 @@ function calculateMetrics() {
 }
 
 function formatHash(h) {
-  if (h < 10) return `${h.toFixed(2)} H/s`;
-  if (h < 1000) return `${h.toFixed(1)} H/s`;
-  const units = ['H/s', 'KH/s', 'MH/s', 'GH/s', 'TH/s', 'PH/s', 'EH/s'];
-  const idx = Math.min(units.length - 1, Math.floor(Math.log10(h) / 3));
-  return `${(h / Math.pow(1000, idx)).toFixed(1)} ${units[idx]}`;
+  const n = Number(h) || 0;
+  if (n < 10) return `${n.toFixed(2)} 해시`;
+  if (n < 1000) return `${n.toFixed(1)} 해시`;
+  if (n < 10000) return `${(n / 1000).toFixed(2)}천 해시`;
+  const units = ['만', '억', '조', '경', '해'];
+  const idx = Math.min(units.length - 1, Math.floor((Math.log10(n) - 4) / 4));
+  const val = n / Math.pow(10000, idx + 1);
+  return `${val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2)}${units[idx]} 해시`;
 }
 
 function formatWatts(w) {
-  if (w < 1000) return `${Math.round(w)} W`;
-  return `${(w / 1000).toFixed(2)} kW`;
+  const n = Number(w) || 0;
+  if (n < 1000) return `${Math.round(n)} 와트`;
+  if (n < 10000) return `${(n / 1000).toFixed(2)}천 와트`;
+  const units = ['만', '억', '조', '경'];
+  const idx = Math.min(units.length - 1, Math.floor((Math.log10(n) - 4) / 4));
+  const val = n / Math.pow(10000, idx + 1);
+  return `${val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2)}${units[idx]} 와트`;
 }
 
 const KRW_RATE = 1400;
@@ -4734,10 +4808,7 @@ function getMyRankInfo() {
   for(const p of Object.values(mpState.onlinePlayers)){ if(p.uid) byUid.set(p.uid, { ...p, hash: Number(p.hash)||0, arenaRating: Number(p.arenaRating)||1000, defenseStage: Number(p.defenseStage ?? ((p.eraIndex||0)*2))||0, isMe: p.uid===mpState.uid, isReal: true }); }
   byUid.set(mpState.uid, { uid: mpState.uid, name: state.nickname || '내 데이터 센터', wealth: myWealth, hash: myHash, arenaRating: myArena, defenseStage: myDefense, title: getCurrentEra().title, titleId: state.equippedTitle || 'genesis', equippedTitle: getAchObj(state.equippedTitle || 'genesis').title, isMe: true, isReal: true });
   const realList = Array.from(byUid.values());
-  const combined = [
-    ...realList,
-    ...RIVAL_RANKERS.map((r, ri) => ({ ...r, hash: r.hash || Math.max(50, Math.floor(Math.pow(Math.max(1, r.wealth), 0.42) * 3)), arenaRating: r.arenaRating || (1050 + ((ri * 73) % 520)), defenseStage: r.defenseStage || Math.max(1, Math.min(12, Math.round((RIVAL_RANKERS.length - ri) * 0.9))), isMe: false, isReal: false }))
-  ].sort((a, b) => b.wealth - a.wealth);
+  const combined = realList.sort((a, b) => (b.wealth || 0) - (a.wealth || 0));
   const rank = combined.findIndex(x => x.isMe) + 1;
   return { rank, total: combined.length, myWealth, myHash, myArena, list: combined };
 }
@@ -7456,60 +7527,60 @@ function closeNewsEvent() {
  */
 const featureLessons={
  upgrade:[
-  ['.upg-tabs .upg-tab:nth-child(2)','발열 제어','연산량이 증가하면 필연적으로 열이 발생합니다. 85°C를 초과하면 채굴 효율이 60% 하락합니다.\n[냉각] 탭에서 온도를 안정적으로 유지하십시오.'],
-  ['.upg-tabs .upg-tab:nth-child(3)','전력 인프라','전력이 부족하면 모든 노드는 즉시 중단됩니다.\n[전력] 탭에서 가용 용량을 항상 여유 있게 확보해 두십시오.']
+  ['.upg-tabs .upg-tab:nth-child(2)','발열 제어','85°C 초과 시 채굴 효율이 60% 떨어집니다.\n[냉각] 탭에서 온도를 관리하십시오.'],
+  ['.upg-tabs .upg-tab:nth-child(3)','전력 확보','전력이 부족하면 노드가 중단됩니다.\n[전력] 탭에서 여유 용량을 유지하십시오.']
  ],
  wallet:[
-  ['.holding-line','실시간 시세와 평가액','각 코인 항목을 열면 실시간 시세와 수익률을 확인할 수 있습니다.\n시장의 흐름을 읽고 매수와 매도 시점을 판단하십시오.'],
-  ['.holding button, .holding-line','분할 매매 원칙','과열된 구간에서는 이익을 실현하고, 공포가 지배할 때 진입하십시오.\n속보에 따른 변동성을 활용하는 것이 핵심입니다.']
+  ['.holding-line','시세 확인','코인 카드를 눌러 실시간 차트와 수익률을 확인하십시오.'],
+  ['.holding button, .holding-line','매수 · 매도','호재 속보가 뜰 때 매도하면 더 큰 차익을 얻습니다.']
  ],
  vip:[
-  ['.shop-line','업계 주요 인물','네트워크의 확장은 기술만으로 완성되지 않습니다.\n주요 인물 카드를 열어 각자의 영향력과 영구 효과를 확인하십시오.'],
-  ['button[onclick*="openVipStory"], .shop-line','신뢰 구축과 미션','[대화하기]를 통해 요구 조건을 충족하면 신뢰가 쌓입니다.\n관계가 깊어질수록 더 강력한 영구 보너스가 개방됩니다.']
+  ['.shop-line','인물 선택','거물 카드를 눌러 보유 효과와 조건을 펼치십시오.'],
+  ['button[onclick*="openVipStory"], .shop-line','대화 및 미션','[대화하기]로 미션을 완수하면 영구 버프가 적용됩니다.']
  ],
  defense:[
-  ['.def-action-btn, .war-panel button','시대 돌파 방어전','인프라 구축, 지지선 방어, 블록 검증.\n역사적 위기를 직접 돌파해야만 다음 시대로 도약할 수 있습니다.'],
-  ['.def-upcoming, .war-panel','보상과 준비 조건','스테이지를 완료할 때마다 영구 해시 배율과 메인넷 $CORE가 지급됩니다.\n지지선 방어에는 충분한 자금, 블록 검증에는 권장 해시가 필수입니다.']
+  ['.def-action-btn, .war-panel button','방어전 도전','인프라·지지선·블록 검증을 돌파해야 다음 시대가 열립니다.'],
+  ['.def-upcoming, .war-panel','보상 확인','클리어 시 영구 해시 배율, 보석, $CORE가 지급됩니다.']
  ],
  daily:[
-  ['.forecast-actions button:first-child, .war-panel button','정기 출석 보상','매일 기록을 남기면 기초 운영에 필요한 보석과 자원이 지급됩니다.\n빠짐없이 수령하여 성장 기반을 다지십시오.'],
-  ['.forecast-actions button:nth-child(2), .war-panel','일일 퀘스트','채굴과 거래를 이어가는 것만으로 일일 과제가 달성됩니다.\n완료된 보상은 즉시 회수하는 습관을 들이십시오.']
+  ['.forecast-actions button:first-child, .war-panel button','일일 출석','매일 출석해 보석과 기초 자원을 수령하십시오.'],
+  ['.forecast-actions button:nth-child(2), .war-panel','일일 퀘스트','채굴과 거래로 달성한 미션 보상을 회수하십시오.']
  ],
  event:[
-  ['.ev-hub-card, .war-panel button','진행 중인 이벤트','코어 경품 응모, 출시 기념 7일 출석, 친구 초대, 주말 골든 반감기가 운영 중입니다.\n각 배너에서 세부 조건과 보상을 확인하십시오.']
+  ['.ev-hub-card, .war-panel button','이벤트 허브','배너를 눌러 경품 응모, 7일 출석, 반감기 혜택을 챙기십시오.']
  ],
  mine:[
-  ['.upg-tabs .upg-tab:nth-child(1)','2,100만 개 한정 $CORE','총 발행량이 고정된 한정판 $CORE를 채굴하는 메인넷입니다.\n연산력을 배정해 두면 10분 주기로 블록 보상이 분배됩니다.'],
-  ['.upg-tabs .upg-tab:nth-child(2)','메인넷 거래소','[거래소] 탭에서 확보한 $CORE를 다른 참여자와 USDT로 거래할 수 있습니다.\n수급의 균형을 면밀히 살피십시오.'],
-  ['.upg-tabs .upg-tab:nth-child(3)','코어 연구소','$CORE는 히든 인물과 최종 시대 해금, 그리고 경품 응모에 쓰이는 핵심 자산입니다.\n신중하게 운용하십시오.']
+  ['.upg-tabs .upg-tab:nth-child(1)','한정판 $CORE 채굴','해시를 배정하면 10분마다 $CORE 블록 보상이 지급됩니다.'],
+  ['.upg-tabs .upg-tab:nth-child(2)','메인넷 거래소','[거래소]에서 $CORE를 USDT로 거래할 수 있습니다.'],
+  ['.upg-tabs .upg-tab:nth-child(3)','코어 연구소','$CORE로 히든 VIP와 최종 시대를 해금하십시오.']
  ],
  prediction:[
-  ['.forecast-actions button:first-child, .poly-card button','예측 시장 참여','시장은 수많은 참여자의 판단이 집약되는 공간입니다.\n질문의 결과를 분석해 YES 또는 NO에 참여하십시오.'],
-  ['.forecast-actions button:nth-child(2), .poly-card','POLY 상점','예측 적중으로 확보한 POLY는 상점에서 영구 버프와 트로피로 교환할 수 있습니다.']
+  ['.forecast-actions button:first-child, .poly-card button','예측 베팅','이슈 결과를 판단해 YES 또는 NO에 참여하십시오.'],
+  ['.forecast-actions button:nth-child(2), .poly-card','POLY 상점','적중 보상 POLY로 영구 버프와 트로피를 교환하십시오.']
  ],
  leverage:[
-  ['.upg-tabs .upg-tab:first-child, .forecast-actions button:first-child','무기한 선물과 옵션','선물은 최대 50배 레버리지로 상승과 하락 양방향에 대응합니다.\n옵션은 강제청산 없이 만기 방향만 적중시키면 수익이 발생합니다.'],
-  ['button[onclick*="openLevPosition"], button[onclick*="buyOption"], .upg-tabs .upg-tab:nth-child(2)','엄격한 리스크 관리','과도한 레버리지는 단 한 번의 역행으로도 원금을 소멸시킵니다.\n익절·손절과 증거금 관리로 포지션을 통제하십시오.']
+  ['.upg-tabs .upg-tab:first-child, .forecast-actions button:first-child','선물 · 옵션','선물은 최대 50배 롱·숏, 옵션은 청산 없이 방향을 맞힙니다.'],
+  ['button[onclick*="openLevPosition"], button[onclick*="buyOption"], .upg-tabs .upg-tab:nth-child(2)','리스크 통제','선물은 역행 시 청산됩니다. 익절·손절을 꼭 설정하십시오.']
  ],
  arena:[
-  ['.arena-tools button:first-child, button[onclick*="startArena"]','과거 차트 대결','실제 과거 비트코인 차트를 바탕으로 방향성을 겨루는 아레나입니다.\n초기 캔들의 구조를 읽고 상승·횡보·하락을 판단하십시오.'],
-  ['.arena-tools button:nth-child(2), button[onclick*="trophyShopOpen"]','트로피 보상','승리를 통해 랭킹 점수와 트로피를 확보할 수 있습니다.\n트로피는 영구 버프와 특수 아이템으로 교환됩니다.']
+  ['.arena-tools button:first-child, button[onclick*="startArena"]','차트 대결','과거 비트코인 차트를 보고 상승·횡보·하락을 맞히십시오.'],
+  ['.arena-tools button:nth-child(2), button[onclick*="trophyShopOpen"]','트로피 상점','승리 시 얻는 트로피로 영구 버프와 스킨을 구매하십시오.']
  ],
  guild:[
-  ['.gld-create-bar, .gld-dir-card, .war-panel button','길드 합류 및 창설','최대 20명의 채굴자가 연산력을 결집하는 연합입니다.\n기존 길드에 합류하거나 직접 길드를 창설해 세력을 구축하십시오.'],
-  ['button[onclick*="checkin"], button[onclick*="donate"], .war-panel','출석과 길드 금고','꾸준한 출석과 기부는 길드 전체의 등급을 끌어올립니다.\n모든 구성원의 채굴 효율과 매도 단가가 함께 상승합니다.']
+  ['.gld-create-bar, .gld-dir-card, .war-panel button','길드 가입 · 창설','길드에 합류하거나 직접 창설해 동료와 해시를 모으십시오.'],
+  ['.gld-dir-card, .war-panel','길드 혜택','길드 레벨과 주간 길드전으로 전원 버프와 보상을 얻습니다.']
  ],
  war:[
-  ['.war-panel button, .war-panel','6일간의 길드 대항전','상대 길드와 6일간 총점을 겨루는 주간 대항전입니다.\n채굴, 거래, 설비 강화 등 모든 활동이 길드 점수로 집계됩니다.'],
-  ['.war-panel','후반부 가중치 전략','후반 일차일수록 승점 배율이 높아집니다.\n7일차 최종 정산까지 길드원들과 호흡을 맞추십시오.']
+  ['.war-panel button, .war-panel','주간 길드전','6일간 채굴·매도·강화 점수로 상대 길드와 겨룹니다.'],
+  ['.war-panel','후반 배율','후반 일차일수록 승점 배율이 높으니 끝까지 집중하십시오.']
  ],
  shop:[
-  ['.shop-buy-btn.mint, .shop-card button','데일리 무료 보급','가장 먼저 매일 제공되는 무료 보급 상자를 확인하십시오.\n기초 보석과 부스트를 안정적으로 확보할 수 있습니다.'],
-  ['.forecast-actions button:nth-child(2)','재화 교환','[보석·재화] 탭에서 보석을 USDT나 POLY로 전환할 수 있습니다.\n단, $CORE는 오직 메인넷 채굴로만 발행됩니다.'],
-  ['.forecast-actions button:nth-child(4)','특수 장비와 테마','[특수 아이템] 탭에서 영구 장비와 채굴장 테마를 확보하십시오.']
+  ['.shop-buy-btn.mint, .shop-card button','무료 보급','먼저 [데일리 무료 보급]부터 수령하십시오.'],
+  ['.forecast-actions button:nth-child(2)','보석 · 재화','보석을 USDT나 POLY로 교환할 수 있습니다.'],
+  ['.forecast-actions button:nth-child(3)','특수 아이템','트로피로 영구 특수 장비와 채굴장 테마를 구매하십시오.']
  ],
  profile:[
-  ['button[onclick*="equipTitle"], .growth, .war-panel button','업적과 칭호','자산 순위와 누적 기록을 점검하는 공간입니다.\n달성한 업적 보상을 수령하고 칭호를 장착하십시오.']
+  ['button[onclick*="equipTitle"], .growth, .war-panel button','업적 · 칭호','달성한 업적 보상을 수령하고 칭호를 장착하십시오.']
  ]
 };
 let lessonStep=null,lessonTarget=null;
@@ -8526,10 +8597,10 @@ let eventTab = 'hub'; // 'hub' | 'raffle' | 'checkin' | 'invite' | 'halving'
 const INVITE_DEVICE_KEY = 'cc_invite_device_claimed_v1';
 
 const EVENT_PRIZES = [
-  { id: 'cash10', rank: '1등', title: '현금 10만 원', sub: '계좌·기프트', cost: 10, winners: '1명 추첨', top: true },
-  { id: 'dept5',  rank: '2등', title: '신세계 5만 원', sub: '모바일 상품권', cost: 5, winners: '3명 추첨', top: true },
-  { id: 'npay1',  rank: '3등', title: '네이버페이 1만', sub: '포인트 쿠폰', cost: 2, winners: '10명 추첨', top: false },
-  { id: 'coffee', rank: '4등', title: '스타벅스 아메리카노', sub: 'Tall 기프티콘', cost: 1, winners: '30명 추첨', top: false }
+  { id: 'dept5',  rank: '1등', title: '신세계 상품권 5만 원', sub: '모바일 상품권', cost: 10, winners: '1명 추첨', top: true },
+  { id: 'npay1',  rank: '2등', title: '네이버페이 1만 원', sub: '포인트 쿠폰', cost: 5, winners: '5명 추첨', top: true },
+  { id: 'mega',   rank: '3등', title: '메가커피 아메리카노', sub: 'ICE 기프티콘', cost: 2, winners: '20명 추첨', top: false },
+  { id: 'gem1k',  rank: '4등', title: '보석 1,000개', sub: '인게임 재화', cost: 1, winners: '50명 추첨', top: false }
 ];
 
 const SPECIAL_CHECKIN_REWARDS = [
@@ -8905,7 +8976,7 @@ function openModal(type) {
   state.vips ??= {};
   if(typeof ensureVipMissionState==='function')ensureVipMissionState();
   state.activeModal = type;
-  const _inlineGuideModal=false;
+  const _inlineGuideModal=(typeof guided==='function'&&guided())&&['defense','vip','guild','shop'].includes(type);
   lessonStep=(!(typeof guided==='function'&&guided())||_inlineGuideModal)&&featureLessons[type]&&!state.featureLessons?.[type]&&!(type==='arena'&&trophyShopOpen)?0:null;
   if(lessonStep===0&&(type==='vip'||type==='empire'))shopDetail='';
   if(type==='era')eraNotes=false;
@@ -9054,11 +9125,23 @@ function guildDirectory(guilds,team){
     return `<button onclick="visitGuild(0)">‹ 길드 목록</button>${!g?'길드를 찾을 수 없어.':
       `<div class="gld-hero" style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:8px">${crest(g.badge)}<div><b style="font-size:15px">${safeName(g.name)}</b><div style="font-size:11px;color:#94a3b8">길드원 ${g.members}/20명 · 시즌 ${g.total} CORE</div></div></div></div><div class="gld-roster-list">${visitError?visitError+` <button onclick="visitGuild(${g.id})">다시 보기</button>`:!visitInfo?'명단을 불러오는 중…':visitInfo.members.map(r=>`<div class="gld-roster-row"><div style="display:flex;align-items:center;gap:6px"><span class="gld-role ${r.leader?'leader':r.officer?'officer':'member'}">${r.leader?'길드장':r.officer?'⭐ 부길드장':'길드원'}</span><b style="font-size:12px">${safeName(r.name)}</b></div><div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="color:#67e8f9;font-weight:800">${formatHash(r.hash||0)}</span>${r.online?'<span class="online-dot">●</span>':'<span class="offline-dot">오프</span>'}
             </div></div>`).join('')}
-        </div>${!team?`<button onclick="guildSync('join',{guild:${g.id}})" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;font-weight:900;padding:9px">이 길드 가입하기</button>`:''}
+        </div>${!team?(()=>{
+          const cdRem=Math.max(0,(guildData.leaveCooldownUntil||0)-Date.now());
+          const applied=(guildData.myAppliedGids||[]).includes(g.id);
+          const isApp=(g.joinMode==='approval');
+          if(cdRem>0){
+            const ch=Math.floor(cdRem/3600000), cm=Math.ceil((cdRem%3600000)/60000);
+            return `<div class="gld-cd-banner" style="margin:6px 0 0">길드 탈퇴 후 24시간 제한 중 (남은 시간: ${ch}시간 ${cm}분)</div>`;
+          }
+          if(applied) return `<button disabled style="background:#334155;color:#cbd5e1;font-weight:900;padding:9px;width:100%">가입 승인 대기 중</button>`;
+          return `<button onclick="guildSync('${isApp?'apply':'join'}',{guild:${g.id}})" style="background:linear-gradient(135deg,${isApp?'#f59e0b,#d97706':'#0ea5e9,#0284c7'});color:${isApp?'#1c1917':'#fff'};font-weight:900;padding:9px;width:100%">${isApp?'가입 신청하기 (승인제)':'이 길드 즉시 가입하기'}</button>`;
+        })():''}
       </div>`}`;
   }
   const sorted=[...(guilds||[])].sort((a,b)=>(b.total||0)-(a.total||0)||(b.members||0)-(a.members||0));
-  const head=`<div class="gld-dir-head">
+  const cdRem=Math.max(0,(guildData?.leaveCooldownUntil||0)-Date.now());
+  const cdBanner=(!team && cdRem>0)?`<div class="gld-cd-banner">길드 탈퇴 후 24시간 재가입 제한 중 · 남은 시간 ${Math.floor(cdRem/3600000)}시간 ${Math.ceil((cdRem%3600000)/60000)}분</div>`:'';
+  const head=cdBanner+`<div class="gld-dir-head">
     <span>서버 길드 목록 <b style="color:#38bdf8">${sorted.length}</b></span>
     <button type="button" class="gld-ref-btn" onclick="guildSync()">새로고침</button>
   </div>`;
@@ -9069,7 +9152,7 @@ function guildDirectory(guilds,team){
       <span class="gld-dir-rk ${rkCls}">#${i+1}</span>
       ${crest(g.badge)}
       <div class="gld-dir-info">
-        <div class="gld-dir-name">${safeName(g.name)}${isMine?'<span class="gld-mine-tag">내 길드</span>':''}</div>
+        <div class="gld-dir-name">${safeName(g.name)}${isMine?'<span class="gld-mine-tag">내 길드</span>':''}<span class="gld-mode-tag ${g.joinMode==='approval'?'approval':'open'}">${g.joinMode==='approval'?'승인제':'자유'}</span></div>
         <div class="gld-dir-meta"><span>인원 <b>${g.members}/20</b></span><span>시즌 <b style="color:#fde68a">${g.total} CORE</b></span></div>
       </div>
       <span class="gld-dir-go">상세 ▸</span>
@@ -9153,7 +9236,20 @@ function guildHall(){
         </div><div style="font-size:10.5px;color:#67e8f9;margin-top:2px;font-weight:800">${formatHash(r.hash||0)} <span style="color:#94a3b8;font-weight:600">· 공헌도 ${r.contrib||0}</span></div></div><div style="display:flex;gap:4px;flex-shrink:0">${cmds}</div></div>`;
   }).join('');
 
-  return `<div class="gld-hero"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:9px">${crest(team.badge||'btc')}<div><b style="font-size:15px;color:#fde68a">${safeName(team.name||'내 길드')}</b><div style="font-size:11px;color:#93c5fd">길드 Lv.${lv} · 인원 ${roster.length}/20명</div></div></div><button onclick="leaveMyGuild()" class="gld-mini-btn danger" style="padding:5px 9px">탈퇴</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div class="emp-stat-box"><small>길드 버프 (전원 적용)</small><b>해시 +${lv*8}% · 매도 +${lv*4}%</b></div><div class="emp-stat-box"><small>오늘의 출석 (해시 +10%)</small><button onclick="guildSync('checkin')" ${checked||blocked?'disabled':''} style="padding:4px 8px;font-size:11px;margin-top:2px;width:100%">${checked?'✅ 출석 완료':'출석 체크'}</button></div></div></div><div class="corp-card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12.5px;color:#fde68a">길드 성장 금고 · Lv.${lv}/10</b><span style="font-size:11px;color:#34d399;font-weight:800">${lv>=10?'MAX 달성!':`${v.exp||0} / ${needExp} EXP`}</span></div><div style="height:6px;border-radius:999px;background:#0f172a;overflow:hidden;border:1px solid rgba(148,163,184,.25)"><div style="width:${expPct}%;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><div style="font-size:11px;color:#cbd5e1">자금을 기부해 길드 레벨을 올리면 모든 길드원의 채굴 해시와 매도 가치가 영구 상승합니다!</div>${(()=>{
+  const joinMode = team.joinMode || 'open';
+  const apps = guildData.applicants || [];
+  const leaderPanel = (iAmLeader || iAmOfficer) ? `<div class="corp-card" style="margin-bottom:10px">
+    ${iAmLeader ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div><b style="font-size:12.5px;color:#f8fafc">가입 방식 설정</b><div style="font-size:10.5px;color:#94a3b8">${joinMode==='approval'?'길드장·부길드장 승인 후 가입':'누구나 즉시 자유 가입'}</div></div>
+      <div style="display:flex;gap:4px">
+        <button type="button" class="gld-mini-btn" style="${joinMode==='open'?'background:#10b981;color:#052e16;border-color:#34d399':''}" onclick="guildSync('set_join_mode',{mode:'open'})">자유</button>
+        <button type="button" class="gld-mini-btn" style="${joinMode==='approval'?'background:#f59e0b;color:#1c1917;border-color:#fbbf24':''}" onclick="guildSync('set_join_mode',{mode:'approval'})">승인제</button>
+      </div>
+    </div>` : ''}
+    ${apps.length ? `<div style="margin-top:8px;display:grid;gap:5px"><div style="font-size:11.5px;font-weight:900;color:#fde047">가입 신청 대기 (${apps.length})</div>${apps.map(a=>`<div class="gld-roster-row"><div><b style="font-size:12px;color:#f8fafc">${safeName(a.name)}</b><div style="font-size:10px;color:#67e8f9">${formatHash(a.hash||0)}</div></div><div style="display:flex;gap:4px"><button class="gld-mini-btn" style="background:#10b981;color:#052e16" onclick="guildSync('approve_applicant',{targetUid:'${a.uid}'})">승인</button><button class="gld-mini-btn danger" onclick="guildSync('reject_applicant',{targetUid:'${a.uid}'})">거절</button></div></div>`).join('')}</div>` : (joinMode==='approval'?'<div style="font-size:11px;color:#94a3b8;margin-top:4px">대기 중인 가입 신청이 없습니다.</div>':'')}
+  </div>` : '';
+
+  return `<div class="gld-hero"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:9px">${crest(team.badge||'btc')}<div><b style="font-size:15px;color:#fde68a">${safeName(team.name||'내 길드')}</b><div style="font-size:11px;color:#93c5fd">길드 Lv.${lv} · 인원 ${roster.length}/20명</div></div></div><button onclick="leaveMyGuild()" class="gld-mini-btn danger" style="padding:5px 9px">탈퇴</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div class="emp-stat-box"><small>길드 버프 (전원 적용)</small><b>해시 +${lv*8}% · 매도 +${lv*4}%</b></div><div class="emp-stat-box"><small>오늘의 출석 (해시 +10%)</small><button onclick="guildSync('checkin')" ${checked||blocked?'disabled':''} style="padding:4px 8px;font-size:11px;margin-top:2px;width:100%">${checked?'✅ 출석 완료':'출석 체크'}</button></div></div></div>${leaderPanel}<div class="corp-card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12.5px;color:#fde68a">길드 성장 금고 · Lv.${lv}/10</b><span style="font-size:11px;color:#34d399;font-weight:800">${lv>=10?'MAX 달성!':`${v.exp||0} / ${needExp} EXP`}</span></div><div style="height:6px;border-radius:999px;background:#0f172a;overflow:hidden;border:1px solid rgba(148,163,184,.25)"><div style="width:${expPct}%;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><div style="font-size:11px;color:#cbd5e1">자금을 기부해 길드 레벨을 올리면 모든 길드원의 채굴 해시와 매도 가치가 영구 상승합니다!</div>${(()=>{
       const unit = 100000 * Math.pow(lv >= 5 ? 12 : 10, Math.min(8, lv - 1)) * (lv >= 5 ? 2 : 1);
       const c1 = unit, c2 = unit * 10, c3 = unit * 100;
       return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button onclick="donateGuildVault(${c1},15,0)" ${state.usd<c1?'disabled':''} style="padding:7px;font-size:11px"><b>소액 기부</b><br><small>₩${formatUsd(c1)} (+15 EXP)</small></button><button onclick="donateGuildVault(${c2},60,0)" ${state.usd<c2?'disabled':''} style="padding:7px;font-size:11px"><b>중액 기부</b><br><small>₩${formatUsd(c2)} (+60 EXP)</small></button><button onclick="donateGuildVault(${c3},200,1)" ${state.usd<c3?'disabled':''} style="padding:7px;font-size:11px;border-color:#fbbf24"><b>거액 기부</b><br><small>₩${formatUsd(c3)} (+200 EXP·+1◈)</small></button></div>`;
@@ -9389,21 +9485,23 @@ function addGameUsdt(usdtAmt){
   }
 }
 function addGameCore(coreAmt){
+  const milli = Math.round((Number(coreAmt) || 0) * 1000);
   if(netBook&&netBook.people?.[netUid]){
-    netBook.people[netUid].core=(netBook.people[netUid].core||0)+coreAmt;
+    netBook.people[netUid].core = (netBook.people[netUid].core || 0) + milli;
     try{localStorage.setItem(netKey,JSON.stringify(netBook));}catch{}
   }else{
-    state.coreBalance=(state.coreBalance||0)+coreAmt;
+    state.coreBalance = Number(((state.coreBalance || 0) + (Number(coreAmt) || 0)).toFixed(2));
   }
 }
 function spendGameCore(coreAmt){
   const cur = getShopCoreBal();
   if (cur < coreAmt) return false;
+  const milli = Math.round((Number(coreAmt) || 0) * 1000);
   if(netBook&&netBook.people?.[netUid]){
-    netBook.people[netUid].core = Math.max(0, Number(((netBook.people[netUid].core||0) - coreAmt).toFixed(2)));
+    netBook.people[netUid].core = Math.max(0, (netBook.people[netUid].core || 0) - milli);
     try{localStorage.setItem(netKey,JSON.stringify(netBook));}catch{}
   }else{
-    state.coreBalance = Math.max(0, Number(((state.coreBalance||0) - coreAmt).toFixed(2)));
+    state.coreBalance = Math.max(0, Number(((state.coreBalance || 0) - coreAmt).toFixed(2)));
   }
   return true;
 }
@@ -9411,7 +9509,10 @@ function getShopUsdtBal(){
   return Math.floor((netBook?.people?.[netUid]?.usdt||0)+(state.pendingBonusUsdt||0));
 }
 function getShopCoreBal(){
-  return Number((netBook?.people?.[netUid]?.core ?? state.coreBalance ?? 0).toFixed(2));
+  if (netBook && netBook.people?.[netUid]) {
+    return Number(((netBook.people[netUid].core || 0) / 1000).toFixed(2));
+  }
+  return Number((state.coreBalance || 0).toFixed(2));
 }
 function claimDailyFreeGems(){
   const cd=6*3600*1000;
@@ -10120,9 +10221,9 @@ function renderModalContent(expectedModal) {
     bodyEl.innerHTML=`<div class="war-panel"><div class="shop-card featured" style="text-align:center;padding:14px">${PIXEL_ART.offline_mine?`<img class="shop-ico" style="margin:0 auto 6px;width:64px;height:64px" src="${PIXEL_ART.offline_mine}" alt="">`:""}<div class="shop-card-title" style="font-size:14px">⏱자리 비운 시간: ${timeStr}</div><div style="font-size:18px;font-weight:900;color:#6ee7b7;margin:6px 0">+${formatCoinAmt(r.mined)} ${r.ticker}</div><div class="shop-card-desc">예상 가치 약 <b>₩${formatUsd(r.usdVal)}</b> (방치 효율 60% 적용 · 최대 12시간)</div></div><div class="shop-grid-2" style="margin-top:8px"><button class="shop-buy-btn mint" onclick="claimOfflineReward(1)">✅ 기본 수령</button><button class="shop-buy-btn gold" onclick="claimOfflineReward(2)" ${(state.gems||0)<10?'disabled':''}>${curBadgeHtml('보석 10')} → ×2 수령</button></div></div>`;return;
   }
   if(state.activeModal==='shop'){
-    if(!['featured','gems','boost','special'].includes(shopSubTab)) shopSubTab='featured';
+    if(!['featured','gems','special'].includes(shopSubTab)) shopSubTab='featured';
     iconEl.innerHTML=pixelEvt('tab_shop','');titleEl.textContent='통합 상점';
-    subEl.textContent='보급품 · 재화 교환 · 부스트 · 채굴장 테마';
+    subEl.textContent='보급품 · 재화 교환 · 특수 아이템 · 채굴장 테마';
     const base=Math.max(250,Math.floor((m.era.nextCostUsd||1200)*0.08));
     const cashSpec=getEmergencyCashSpec(m.era), cashGrant=cashSpec.grant;
     const cd=6*3600*1000, freeRem=Math.max(0,cd-(Date.now()-(state.lastFreeShopAt||0)));
@@ -10136,7 +10237,7 @@ function renderModalContent(expectedModal) {
       <div><small>${cMini('cur_poly')}POLY</small><b style="color:#c4b5fd">${(state.polyCoins||0).toLocaleString()}</b></div>
     </div>`;
     const backArenaBar = window._shopReturnTo==='arena' ? `<button class="av2-shop-back" onclick="window._shopReturnTo=null;openDuelHub()">‹ 선물대결 아레나로 돌아가기</button>` : '';
-    const nav=`${backArenaBar}<div class="forecast-actions">${[['featured','추천·패키지'],['gems','보석·재화'],['boost','부스트'],['special','특수 아이템']].map(([k,n])=>`<button aria-pressed="${shopSubTab===k}" onclick="shopSubTab='${k}';playSfx('open');renderModalContent('shop')">${n}</button>`).join('')}</div>`;
+    const nav=`${backArenaBar}<div class="forecast-actions">${[['featured','추천·패키지'],['gems','보석·재화'],['special','특수 아이템']].map(([k,n])=>`<button aria-pressed="${shopSubTab===k}" onclick="shopSubTab='${k}';playSfx('open');renderModalContent('shop')">${n}</button>`).join('')}</div>`;
     let content='';
     const sIco=(k,cls='shop-ico')=>PIXEL_ART[k]?`<img class="${cls}" src="${PIXEL_ART[k]}" alt="">`:'';
     if(shopSubTab==='featured'){
@@ -10395,9 +10496,33 @@ function renderModalContent(expectedModal) {
     const tabs=`<div class="forecast-actions">${[['funds','자금'],['hash','해시'],['defense','방어전'],['arena','아레나'],['guild','길드']].map(([id,name])=>`<button aria-pressed="${rankTab===id}" onclick="rankTab='${id}';playSfx('open');renderModalContent('ranking')">${name}</button>`).join('')}</div>`;
     if(rankTab==='guild'){
       if(Date.now()-guildLast>5000&&!guildBusy)guildSync();
-      bodyEl.innerHTML=tabs+'<div class="war-panel">'+(guildData?.guilds.map((g,i)=>`<section>${i+1}위　${safeName(g.name)} · ${g.total} CORE</section>`).join('')||(guildData?'이번 시즌 등록된 길드가 없습니다.':'불러오는 중…'))+safeName(guildError)+'</div>';return;
+      const gList=[...(guildData?.guilds||[])].sort((a,b)=>(b.total||0)-(a.total||0)||(b.members||0)-(a.members||0));
+      const maxCore=Math.max(1, ...gList.map(g=>g.total||0));
+      const gRows=gList.map((g,i)=>{
+        const rkCls=i===0?'r1':i===1?'r2':i===2?'r3':'';
+        const isMine=guildData?.guild===g.id;
+        const pct=Math.max(4, Math.round(((g.total||0)/maxCore)*100));
+        return `<button type="button" class="gld-dir-card ${isMine?'mine':''}" onclick="openModal('guild');visitGuild(${g.id})">
+          <span class="gld-dir-rk ${rkCls}">#${i+1}</span>
+          ${crest(g.badge)}
+          <div class="gld-dir-info">
+            <div class="gld-dir-name">${safeName(g.name)}${isMine?'<span class="gld-mine-tag">내 길드</span>':''}</div>
+            <div class="gld-dir-meta"><span>인원 <b>${g.members||0}/20</b></span><span>시즌 <b style="color:#fde68a">${g.total||0} CORE</b></span></div>
+            <div style="height:4px;border-radius:999px;background:#0f172a;overflow:hidden;margin-top:2px"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#38bdf8,#fbbf24)"></div></div>
+          </div>
+          <span class="gld-dir-go">보기 ▸</span>
+        </button>`;
+      }).join('');
+      bodyEl.innerHTML=tabs+`<div class="gld-dir-list" style="margin-top:8px">${gRows||(guildData?'<div class="gld-empty">이번 시즌 등록된 길드가 없습니다.</div>':'<div class="gld-empty">길드 랭킹을 불러오는 중…</div>')}</div>`+safeName(guildError);
+      return;
     }
-    const sorted=[...rankInfo.list].sort((a,b)=>rankTab==='hash'?(b.hash||0)-(a.hash||0):rankTab==='defense'?((b.defenseStage||0)-(a.defenseStage||0))||((b.hash||0)-(a.hash||0)):rankTab==='arena'?(b.arenaRating||1000)-(a.arenaRating||1000):(b.wealth||0)-(a.wealth||0));
+    const filtered=rankInfo.list.filter(item=>{
+      if(rankTab==='funds') return (item.wealth||0) > 0;
+      if(rankTab==='hash') return (item.hash||0) > 0;
+      if(rankTab==='defense') return (item.defenseStage||0) > 0;
+      return true; // arena kept as-is
+    });
+    const sorted=[...filtered].sort((a,b)=>rankTab==='hash'?(b.hash||0)-(a.hash||0):rankTab==='defense'?((b.defenseStage||0)-(a.defenseStage||0))||((b.hash||0)-(a.hash||0)):rankTab==='arena'?(b.arenaRating||1000)-(a.arenaRating||1000):(b.wealth||0)-(a.wealth||0));
     const rankingListHtml = sorted.map((item, idx) => {
       const rankNum = idx + 1;
       const statusHtml = item.isReal
@@ -10565,9 +10690,10 @@ function drawEraRoom(w,h,m,theme){
   const scale=Math.max(w/room.naturalWidth,h/room.naturalHeight);
   const width=room.naturalWidth*scale,height=room.naturalHeight*scale;
   const center=[.57,.41,.52,.51,.52,.5][era]??0.5;
+  const vAnchor=[.24,.20,.20,.20,.30,.12][era]??0.20;
   dcCtx.save();
   dcCtx.imageSmoothingEnabled=false;
-  dcCtx.drawImage(room,(w-width)*center,(h-height)*.49,width,height);
+  dcCtx.drawImage(room,(w-width)*center,(h-height)*vAnchor,width,height);
   const accent=m.isOverheated?'#ffac80':theme.accent;
   // Center touch-mine label removed for unobstructed mining room view
 
@@ -10742,6 +10868,8 @@ function updateHUD() {
   document.getElementById('hud-usd').textContent = formatUsd(state.usd);
   const gValEl = document.getElementById('hud-gems-val');
   if (gValEl) { const gv = Math.floor(state.gems || 0); gValEl.textContent = gv >= 10000 ? formatCompactNum(gv) : gv.toLocaleString('ko-KR'); }
+  const cValEl = document.getElementById('hud-core-val');
+  if (cValEl) { const cv = getShopCoreBal(); cValEl.textContent = cv >= 10000 ? formatCompactNum(cv) : (Number.isInteger(cv) ? cv.toLocaleString('ko-KR') : cv.toFixed(1)); }
   const uValEl = document.getElementById('hud-usdt-val');
   if (uValEl) { const uv = Math.floor(typeof getGameUsdt === 'function' ? getGameUsdt() : (state.gameUsdt || 0)); uValEl.textContent = uv >= 10000 ? formatCompactNum(uv) : uv.toLocaleString('ko-KR'); }
   document.getElementById('hud-total-wealth').textContent = `총자산 ₩${formatUsd(rankInfo.myWealth)}`;
@@ -11025,9 +11153,6 @@ function endGuide(){if(practiceRun){location.replace(location.pathname);return;}
 function guideDone(step){
   if(state.guideStep!==step)return;
   if(step===6){(state.featureLessons||={}).upgrade=true;}
-  if(step===7){(state.featureLessons||={}).defense=true;}
-  if(step===9){(state.featureLessons||={}).vip=true;}
-  if(step===11){(state.featureLessons||={}).guild=true;}
   state.guideStep++;saveGame();paintGuide();
   if(!guided()){
     if(!state._satoshiDone){state._satoshiDone=true;state.usd=(state.usd||0)+100;state.gems=(state.gems||0)+20;saveGame();updateHUD();}
