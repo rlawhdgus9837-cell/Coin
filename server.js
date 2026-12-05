@@ -639,10 +639,10 @@ app.use(express.json({ limit: '512kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-  const pubIdx = path.join(__dirname, 'public', 'index.html');
   const rootIdx = path.join(__dirname, 'index.html');
-  if (fs.existsSync(pubIdx)) return res.sendFile(pubIdx);
+  const pubIdx = path.join(__dirname, 'public', 'index.html');
   if (fs.existsSync(rootIdx)) return res.sendFile(rootIdx);
+  if (fs.existsSync(pubIdx)) return res.sendFile(pubIdx);
   res.status(404).send('index.html not found');
 });
 

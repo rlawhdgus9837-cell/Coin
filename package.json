@@ -1,15 +1,22 @@
 {
-  "name": "crypto-core-tycoon-server",
+  "name": "crypto-core-tycoon",
   "version": "1.0.0",
-  "description": "Real-time multiplayer server for Crypto Core Tycoon with permanent DB persistence",
+  "description": "Crypto Core Tycoon - Unified Server & Capacitor Android Build",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "sync": "npx cap sync android"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "pg": "^8.13.0",
     "ws": "^8.17.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor-community/admob": "^6.0.0"
   }
 }

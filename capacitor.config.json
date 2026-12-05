@@ -1,0 +1,13 @@
+{
+  "appId": "com.cryptocore.tycoon",
+  "appName": "크립토 코어 타이쿤",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b1220"
+  }
+}
