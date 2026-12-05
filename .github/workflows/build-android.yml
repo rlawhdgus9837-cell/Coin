@@ -48,16 +48,18 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Apply app icon & version numbers
+      - name: Apply app icon, version & AdMob App ID
         env:
           VCODE: ${{ github.event.inputs.version_code }}
           VNAME: ${{ github.event.inputs.version_name }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
         run: |
           python3 -c 'import PIL' 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - << 'PY'
           import os, re
           from PIL import Image
 
+          # 1. Version code & name
           gpath = "android/app/build.gradle"
           with open(gpath, "r", encoding="utf-8") as f:
               txt = f.read()
@@ -68,6 +70,18 @@ jobs:
           with open(gpath, "w", encoding="utf-8") as f:
               f.write(txt)
 
+          # 2. Inject AdMob APPLICATION_ID into AndroidManifest.xml (prevents startup crash)
+          mpath = "android/app/src/main/AndroidManifest.xml"
+          with open(mpath, "r", encoding="utf-8") as f:
+              mtxt = f.read()
+          admob_id = os.environ.get("ADMOB_APP_ID", "").strip() or "ca-app-pub-3940256099942544~3347511713"
+          if "com.google.android.gms.ads.APPLICATION_ID" not in mtxt:
+              meta = f'\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{admob_id}"/>\n    '
+              mtxt = mtxt.replace("</application>", meta + "</application>", 1)
+              with open(mpath, "w", encoding="utf-8") as f:
+                  f.write(mtxt)
+
+          # 3. Launcher icons
           if os.path.exists("assets/store-icon-512.png"):
               src = Image.open("assets/store-icon-512.png").convert("RGBA")
               sizes = {
@@ -83,7 +97,7 @@ jobs:
                   im = src.resize((px, px), Image.Resampling.NEAREST)
                   for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
                       im.save(os.path.join(d, name), format="PNG")
-          print("Applied version", vcode, vname, "and launcher icons.")
+          print("Applied version", vcode, vname, "AdMob ID and launcher icons.")
           PY
 
       - name: Prepare signing keystore
