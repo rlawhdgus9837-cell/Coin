@@ -1,18 +1,21 @@
-name: Build Android APK
+name: Build Signed Android AAB
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-    paths:
-      - 'index.html'
-      - 'public/index.html'
-      - 'mobile/**'
-      - '.github/workflows/build-android.yml'
+    inputs:
+      version_code:
+        description: 'Android versionCode (매 업데이트마다 +1)'
+        required: true
+        default: '1'
+      version_name:
+        description: 'Android versionName (예: 1.0.0)'
+        required: true
+        default: '1.0.0'
 
 jobs:
-  build-android:
+  build-aab:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,100 +25,123 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java 17
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
-      - name: Prepare Capacitor config & latest web bundle
+      - name: Auto-organize files & create Android project
         run: |
-          mkdir -p mobile/www
-          if [ -f "index.html" ]; then
-            cp index.html mobile/www/index.html
-          elif [ -f "public/index.html" ]; then
-            cp public/index.html mobile/www/index.html
+          mkdir -p www assets
+          if [ -f index.html ]; then
+            cp index.html www/index.html
+          elif [ -f public/index.html ]; then
+            cp public/index.html www/index.html
           else
-            echo "index.html not found!" && exit 1
+            echo "ERROR: index.html 파일이 없습니다!"
+            exit 1
           fi
+          [ -f store-icon-512.png ] && cp store-icon-512.png assets/store-icon-512.png
+          [ -f store-feature-1024x500.png ] && cp store-feature-1024x500.png assets/store-feature-1024x500.png
+          npm install
+          npx cap add android
+          npx cap sync android
 
-          if [ ! -f "mobile/package.json" ]; then
-            cat << 'EOF' > mobile/package.json
-          {
-            "name": "crypto-core-tycoon-mobile",
-            "version": "1.0.0",
-            "private": true,
-            "dependencies": {
-              "@capacitor/app": "^6.0.1",
-              "@capacitor/core": "^6.1.2",
-              "@capacitor/splash-screen": "^6.0.1",
-              "@capacitor/status-bar": "^6.0.1"
-            },
-            "devDependencies": {
-              "@capacitor/android": "^6.1.2",
-              "@capacitor/assets": "^3.0.5",
-              "@capacitor/cli": "^6.1.2",
-              "@capacitor/ios": "^6.1.2"
-            }
-          }
-          EOF
-          fi
+      - name: Apply app icon & version numbers
+        env:
+          VCODE: ${{ github.event.inputs.version_code }}
+          VNAME: ${{ github.event.inputs.version_name }}
+        run: |
+          python3 -c 'import PIL' 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+          python3 - << 'PY'
+          import os, re
+          from PIL import Image
 
-          if [ ! -f "mobile/capacitor.config.json" ]; then
-            cat << 'EOF' > mobile/capacitor.config.json
-          {
-            "appId": "com.cryptocore.tycoon",
-            "appName": "Crypto Core Tycoon",
-            "webDir": "www",
-            "server": {
-              "androidScheme": "https",
-              "cleartext": false
-            },
-            "plugins": {
-              "SplashScreen": {
-                "launchShowDuration": 1200,
-                "launchAutoHide": true,
-                "backgroundColor": "#050912",
-                "androidScaleType": "CENTER_CROP",
-                "showSpinner": false
-              },
-              "StatusBar": {
-                "style": "DARK",
-                "backgroundColor": "#030508"
+          gpath = "android/app/build.gradle"
+          with open(gpath, "r", encoding="utf-8") as f:
+              txt = f.read()
+          vcode = os.environ.get("VCODE", "1").strip() or "1"
+          vname = os.environ.get("VNAME", "1.0.0").strip() or "1.0.0"
+          txt = re.sub(r'versionCode\s+\d+', f'versionCode {vcode}', txt)
+          txt = re.sub(r'versionName\s+"[^"]+"', f'versionName "{vname}"', txt)
+          with open(gpath, "w", encoding="utf-8") as f:
+              f.write(txt)
+
+          if os.path.exists("assets/store-icon-512.png"):
+              src = Image.open("assets/store-icon-512.png").convert("RGBA")
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192,
               }
-            }
-          }
-          EOF
+              for folder, px in sizes.items():
+                  d = os.path.join("android/app/src/main/res", folder)
+                  os.makedirs(d, exist_ok=True)
+                  im = src.resize((px, px), Image.Resampling.NEAREST)
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      im.save(os.path.join(d, name), format="PNG")
+          print("Applied version", vcode, vname, "and launcher icons.")
+          PY
+
+      - name: Prepare signing keystore
+        id: keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          PASS="${KEYSTORE_PASS:-cryptocore2026!}"
+          ALIAS="${KEY_ALIAS:-cryptocore}"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > release-key.jks
+            echo "generated=false" >> $GITHUB_OUTPUT
+          else
+            keytool -genkeypair -v \
+              -keystore release-key.jks \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "$ALIAS" \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=Crypto Core Tycoon, OU=Dev, O=CryptoCore, L=Changwon, S=Gyeongnam, C=KR"
+            base64 -w 0 release-key.jks > keystore-base64.txt
+            echo "generated=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Install Capacitor dependencies
-        working-directory: mobile
-        run: npm install
-
-      - name: Add and sync Android project
-        working-directory: mobile
+      - name: Build signed AAB & installable APK
+        env:
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          if [ ! -d "android" ]; then
-            ./node_modules/.bin/cap add android
-          fi
-          ./node_modules/.bin/cap sync android
-
-      - name: Generate Android app icon & splash assets
-        working-directory: mobile
-        run: |
-          if [ -f "assets/icon.png" ]; then
-            ./node_modules/.bin/capacitor-assets generate --android --assetPath assets || true
-          fi
-
-      - name: Build Debug APK
-        working-directory: mobile/android
-        run: |
+          PASS="${KEYSTORE_PASS:-cryptocore2026!}"
+          ALIAS="${KEY_ALIAS:-cryptocore}"
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew bundleRelease assembleDebug
+          cd ..
+          cp android/app/build/outputs/bundle/release/app-release.aab ./app-release.aab
+          cp android/app/build/outputs/apk/debug/app-debug.apk ./app-debug.apk
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore release-key.jks \
+            -storepass "$PASS" -keypass "$PASS" \
+            ./app-release.aab "$ALIAS"
 
-      - name: Upload Android APK artifact
+      - name: Upload signed AAB & test APK
         uses: actions/upload-artifact@v4
         with:
-          name: crypto-core-tycoon-android-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+          name: crypto-core-v${{ github.event.inputs.version_name }}-b${{ github.event.inputs.version_code }}
+          path: |
+            app-release.aab
+            app-debug.apk
+            assets/store-icon-512.png
+            assets/store-feature-1024x500.png
+
+      - name: Upload newly generated keystore (FIRST RUN ONLY - KEEP SAFE!)
+        if: steps.keystore.outputs.generated == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: FIRST-RUN-KEYSTORE-BACKUP-KEEP-SAFE
+          path: |
+            release-key.jks
+            keystore-base64.txt
