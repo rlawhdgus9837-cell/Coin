@@ -637,6 +637,7 @@ function handleGuildApi(req, res) {
     return {
       ...g,
       joinMode: g.joinMode || 'open',
+      level: (gs.guildVault?.[g.id]?.level || 1),
       members: mCount,
       mine: g.id === myGid ? (gs.memberMine[uid] || 0) : 0,
       total: g.total || 0,
@@ -728,6 +729,20 @@ app.get('/api/health', (req, res) => {
     totalPlayers: Object.keys(db.players).length,
     totalGuilds: (db.guildState?.guilds || []).length, storageMode: getStorageMode(), dataDir: DATA_DIR, totalAccounts: Object.keys(db.accounts || {}).length, lastSavedAt
   });
+});
+
+
+app.get('/delete-account', (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계정 및 데이터 삭제 안내 - 크립토 코어 타이쿤</title>
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:740px;margin:0 auto;padding:28px 18px;background:#0b1220;color:#e2e8f0;line-height:1.7}h1{color:#fde047;font-size:22px}h2{color:#7dd3fc;font-size:16px;margin-top:24px}p,li{color:#cbd5e1;font-size:14px}.box{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:16px;margin-top:16px}</style></head><body>
+  <h1>계정 및 데이터 삭제 요청 안내</h1>
+  <div class="box"><p>크립토 코어 타이쿤의 계정 및 서버에 저장된 모든 게임 데이터(닉네임, 클라우드 세이브, 랭킹·길드 기록)의 삭제를 원하시면 아래 절차로 요청하실 수 있습니다.</p></div>
+  <h2>삭제 요청 방법</h2>
+  <ol><li>게임 내 [설정] 화면에서 로그아웃 후 로컬 데이터를 초기화할 수 있습니다.</li><li>서버에 저장된 계정 및 랭킹 기록의 영구 삭제는 Google Play 스토어 등록 개발자 이메일로 <b>[계정 삭제 요청] + 게임 아이디</b>를 보내주시면 영업일 기준 7일 이내에 완전히 삭제합니다.</li></ol>
+  <h2>삭제되는 데이터</h2>
+  <ul><li>계정 아이디 및 인증 정보</li><li>서버 저장 게임 진행도, 랭킹, 길드 및 이벤트 참여 기록</li></ul>
+  </body></html>`);
 });
 
 app.get('/privacy', (req, res) => {
@@ -1092,6 +1107,173 @@ app.post('/api/auth/delete', (req, res) => {
   }
   saveDb();
   res.json({ ok: true, deleted: true });
+});
+
+
+// ═══════════════════════════════════════════════════════════════
+// GLOBAL AUTHORITATIVE MAINNET LEDGER (Single Shared Total Mined)
+// ═══════════════════════════════════════════════════════════════
+const MAINNET_CAP_MILLI = 21000000000; // 21,000,000 CORE in milli-units
+const MAINNET_BLOCK_MS = 600000;       // 10 minutes per block
+function mainnetBlockRewardMilli(minted) {
+  return minted < 10500000000 ? 10000 : minted < 15750000000 ? 5000 : minted < 18375000000 ? 2500 : 1250;
+}
+function ensureGlobalMainnet() {
+  const now = Date.now();
+  if (!db.mainnet || typeof db.mainnet !== 'object') {
+    db.mainnet = {
+      genesisAt: now,
+      at: now,
+      blocks: 0,
+      minted: 0,
+      burned: 0,
+      miners: {},
+      pendingCore: {}
+    };
+  }
+  db.mainnet.miners ||= {};
+  db.mainnet.pendingCore ||= {};
+  return db.mainnet;
+}
+function advanceGlobalMainnet() {
+  const mn = ensureGlobalMainnet();
+  const now = Date.now();
+  let steps = 0;
+  let changed = false;
+  while (mn.at + MAINNET_BLOCK_MS <= now && steps++ < 576) {
+    mn.at += MAINNET_BLOCK_MS;
+    mn.blocks += 1;
+    const reward = Math.min(MAINNET_CAP_MILLI - mn.minted, mainnetBlockRewardMilli(mn.minted));
+    const active = Object.entries(mn.miners).filter(([, m]) => (m.hash || 0) > 0 && (now - (m.lastSeen || 0)) < 7 * 86400 * 1000);
+    const totalH = active.reduce((a, [, m]) => a + (m.hash || 0), 0);
+    if (reward > 0) {
+      mn.minted += reward;
+      if (totalH > 0) {
+        for (const [u, m] of active) {
+          const share = Math.floor(reward * (m.hash / totalH));
+          if (share > 0) mn.pendingCore[u] = (mn.pendingCore[u] || 0) + share;
+        }
+      }
+    }
+    changed = true;
+  }
+  if (changed) saveDb();
+  return mn;
+}
+
+app.post('/api/mainnet/sync', (req, res) => {
+  const mn = advanceGlobalMainnet();
+  const body = req.body || {};
+  const uid = String(body.uid || '').trim();
+  const name = String(body.name || '센터장').trim().slice(0, 12);
+  const hash = Math.max(0, Math.floor(Number(body.hash) || 0));
+  let claimedMilli = 0;
+  if (uid && uid !== 'anon') {
+    mn.miners[uid] = { name, hash, lastSeen: Date.now() };
+    if ((mn.pendingCore[uid] || 0) > 0) {
+      claimedMilli = mn.pendingCore[uid];
+      mn.pendingCore[uid] = 0;
+    }
+    saveDb();
+  }
+  const now = Date.now();
+  const peers = Object.entries(mn.miners)
+    .filter(([, m]) => (m.hash || 0) > 0 && (now - (m.lastSeen || 0)) < 7 * 86400 * 1000)
+    .map(([u, m]) => ({ uid: u, name: m.name || '센터장', hash: m.hash || 0 }))
+    .sort((a, b) => b.hash - a.hash);
+  const totalHash = peers.reduce((a, p) => a + p.hash, 0);
+  res.json({
+    ok: true,
+    blocks: mn.blocks,
+    minted: mn.minted,
+    burned: mn.burned || 0,
+    at: mn.at,
+    totalHash,
+    topPeers: peers.slice(0, 6),
+    claimedMilli
+  });
+});
+
+
+// ═══════════════════════════════════════════════════════════════
+// EVENT RAFFLE, VIRAL INVITE & GUILD-ONLY CHAT APIS
+// ═══════════════════════════════════════════════════════════════
+app.post('/api/event/raffle', (req, res) => {
+  const b = req.body || {};
+  const uid = String(b.uid || '').trim();
+  const name = String(b.name || '센터장').trim().slice(0, 14);
+  const prizeId = String(b.prizeId || '').trim();
+  const count = Math.max(1, Math.min(100, Math.floor(Number(b.count) || 1)));
+  if (!uid || !prizeId) return res.status(400).json({ error: 'invalid_params' });
+  db.raffle ||= { entries: [], totals: {} };
+  db.raffle.entries.push({ id: 'rf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), uid, name, prizeId, count, ts: Date.now() });
+  if (db.raffle.entries.length > 5000) db.raffle.entries = db.raffle.entries.slice(-5000);
+  db.raffle.totals[prizeId] = (db.raffle.totals[prizeId] || 0) + count;
+  saveDb();
+  res.json({ ok: true, prizeTotal: db.raffle.totals[prizeId], totals: db.raffle.totals });
+});
+
+app.get('/api/event/raffle/summary', (req, res) => {
+  db.raffle ||= { entries: [], totals: {} };
+  res.json({ ok: true, totals: db.raffle.totals, totalCount: db.raffle.entries.length });
+});
+
+app.post('/api/invite/register', (req, res) => {
+  const b = req.body || {};
+  const uid = String(b.uid || '').trim();
+  const code = String(b.code || '').trim().toUpperCase();
+  if (!uid || !/^CC-[A-Z0-9]{6}$/.test(code)) return res.status(400).json({ error: 'invalid_code' });
+  db.invites ||= { codeToUid: {}, uidToCode: {}, redeemedBy: {}, invitedCount: {}, pendingInviterRewards: {} };
+  if (!db.invites.codeToUid[code]) db.invites.codeToUid[code] = uid;
+  db.invites.uidToCode[uid] = code;
+  const pending = Number(db.invites.pendingInviterRewards[uid] || 0);
+  if (pending > 0) db.invites.pendingInviterRewards[uid] = 0;
+  saveDb();
+  res.json({ ok: true, invitedCount: Number(db.invites.invitedCount[uid] || 0), claimedInviterRewards: pending });
+});
+
+app.post('/api/invite/redeem', (req, res) => {
+  const b = req.body || {};
+  const uid = String(b.uid || '').trim();
+  const code = String(b.code || '').trim().toUpperCase();
+  if (!uid || !/^CC-[A-Z0-9]{6}$/.test(code)) return res.status(400).json({ ok: false, error: '올바른 코드 형식이 아닙니다.' });
+  db.invites ||= { codeToUid: {}, uidToCode: {}, redeemedBy: {}, invitedCount: {}, pendingInviterRewards: {} };
+  if (db.invites.redeemedBy[uid]) return res.status(400).json({ ok: false, error: '이미 초대 코드를 등록한 계정입니다.' });
+  const ownerUid = db.invites.codeToUid[code];
+  if (!ownerUid) return res.status(404).json({ ok: false, error: '존재하지 않는 초대 코드입니다.' });
+  if (ownerUid === uid) return res.status(400).json({ ok: false, error: '본인의 초대 코드는 입력할 수 없습니다.' });
+  db.invites.redeemedBy[uid] = code;
+  db.invites.invitedCount[ownerUid] = (db.invites.invitedCount[ownerUid] || 0) + 1;
+  db.invites.pendingInviterRewards[ownerUid] = (db.invites.pendingInviterRewards[ownerUid] || 0) + 1;
+  saveDb();
+  res.json({ ok: true, code, rewardGems: 500, rewardCore: 5 });
+});
+
+app.get('/api/guild/chat', (req, res) => {
+  const gid = Number(req.query.gid || 0);
+  if (!gid) return res.json({ ok: true, messages: [] });
+  db.guildChats ||= {};
+  res.json({ ok: true, messages: (db.guildChats[gid] || []).slice(-50) });
+});
+
+app.post('/api/guild/chat', (req, res) => {
+  const b = req.body || {};
+  const gid = Number(b.gid || 0);
+  const uid = String(b.uid || '').trim();
+  const name = String(b.name || '길드원').trim().slice(0, 12);
+  const role = String(b.role || 'member');
+  const text = String(b.text || '').trim().slice(0, 100);
+  const gs = db.guildState;
+  if (!gid || !uid || !text) return res.status(400).json({ error: 'invalid_params' });
+  if (!gs || gs.memberships?.[uid] !== gid) return res.status(403).json({ error: 'not_guild_member' });
+  db.guildChats ||= {};
+  const list = (db.guildChats[gid] ||= []);
+  const msg = { id: 'gc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), uid, name, role, text, ts: Date.now() };
+  list.push(msg);
+  if (list.length > 60) db.guildChats[gid] = list.slice(-60);
+  saveDb();
+  try { broadcast({ type: 'guild_chat', gid, msg }); } catch {}
+  res.json({ ok: true, msg, messages: db.guildChats[gid].slice(-50) });
 });
 
 app.all('/api/war', handleGuildApi);
