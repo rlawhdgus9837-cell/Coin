@@ -55,7 +55,7 @@ function freshPolymarket() {
     ]
   };
 }
-let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '', polymarket: freshPolymarket(), customCoins: [] };
+let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '', polymarket: freshPolymarket(), customCoins: [], coreMarket: { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 } };
 let pgPool = null;
 let saveQueued = null;
 
@@ -71,7 +71,7 @@ async function initPersistence() {
       const res = await pgPool.query("SELECT data FROM cct_store WHERE id = 'main'");
       if (res.rows[0]?.data) {
         const d = res.rows[0].data;
-        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '', polymarket: d.polymarket?.markets ? d.polymarket : freshPolymarket(), customCoins: Array.isArray(d.customCoins) ? d.customCoins : [] };
+        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '', polymarket: d.polymarket?.markets ? d.polymarket : freshPolymarket(), customCoins: Array.isArray(d.customCoins) ? d.customCoins : [], coreMarket: d.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 } };
       }
       console.log('Loaded persistent state from PostgreSQL');
       return;
@@ -93,7 +93,8 @@ async function initPersistence() {
             accounts: remote.accounts || {},
             authSecret: remote.authSecret || '',
             polymarket: remote.polymarket?.markets ? remote.polymarket : freshPolymarket(),
-            customCoins: Array.isArray(remote.customCoins) ? remote.customCoins : []
+            customCoins: Array.isArray(remote.customCoins) ? remote.customCoins : [],
+            coreMarket: remote.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 }
           };
         }
         console.log('Loaded persistent state from Firebase RTDB');
@@ -107,7 +108,7 @@ async function initPersistence() {
   try {
     if (fs.existsSync(DB_FILE)) {
       const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '', polymarket: local.polymarket?.markets ? local.polymarket : freshPolymarket(), customCoins: Array.isArray(local.customCoins) ? local.customCoins : [] };
+      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '', polymarket: local.polymarket?.markets ? local.polymarket : freshPolymarket(), customCoins: Array.isArray(local.customCoins) ? local.customCoins : [], coreMarket: local.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 } };
     }
   } catch (e) {
     console.error('Local db.json load error:', e.message);
@@ -627,7 +628,7 @@ function handleGuildApi(req, res) {
       match.claimed ||= {};
       match.claimed[uid] = true;
       const won = match.winnerGid === myGid;
-      warReward = won ? { won: true, poly: 25, trophies: 5, usd: 2500000 } : { won: false, poly: 2, trophies: 0, usd: 50000 };
+      warReward = won ? { won: true, poly: 150, trophies: 30, gems: 500, core: 15, usd: 15000000 } : { won: false, poly: 40, trophies: 8, gems: 150, core: 3, usd: 3000000 };
       notice = won ? '🏆 주간 길드전 승리 보상 수령 완료!' : '주간 길드전 참여 보상 수령 완료';
       saveDb();
     }
@@ -884,9 +885,168 @@ function formatPolyMarket(m, uid) {
 }
 
 
-app.get('/api/core/coins', (req, res) => {
+function purgeTestCustomCoins() {
   db.customCoins ||= [];
+  const before = db.customCoins.length;
+  db.customCoins = db.customCoins.filter(c => !String(c?.name || '').includes('종현'));
+  if (db.customCoins.length !== before) saveDb();
+}
+
+app.get('/api/core/coins', (req, res) => {
+  purgeTestCustomCoins();
   res.json({ ok: true, coins: db.customCoins });
+});
+
+// ═══════════════════════════════════════════════════════════════
+// REAL PLAYER-ONLY P2P CORE / USDT EXCHANGE (NO AI WHALES / BOTS)
+// ═══════════════════════════════════════════════════════════════
+function ensureCoreMarket() {
+  if (!db.coreMarket || typeof db.coreMarket !== 'object') {
+    db.coreMarket = { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 };
+  }
+  db.coreMarket.orders ||= [];
+  db.coreMarket.trades ||= [];
+  db.coreMarket.pendingPayouts ||= {};
+  if (!Number.isFinite(db.coreMarket.lastPrice) || db.coreMarket.lastPrice <= 0) db.coreMarket.lastPrice = 12;
+  // Clean any legacy bot/AI orders if ever present
+  db.coreMarket.orders = db.coreMarket.orders.filter(o => o && o.remaining > 0 && !String(o.uid || '').startsWith('bot') && !String(o.id || '').startsWith('ai'));
+  return db.coreMarket;
+}
+
+function buildCoreMarketSnapshot(uid = '') {
+  const cm = ensureCoreMarket();
+  const asks = cm.orders.filter(o => o.side === 'sell' && o.remaining > 0)
+    .sort((a, b) => a.price - b.price || a.ts - b.ts);
+  const bids = cm.orders.filter(o => o.side === 'buy' && o.remaining > 0)
+    .sort((a, b) => b.price - a.price || a.ts - b.ts);
+  const myOrders = uid ? cm.orders.filter(o => o.uid === uid && o.remaining > 0) : [];
+  const pending = uid ? (cm.pendingPayouts[uid] || { usdt: 0, core: 0 }) : { usdt: 0, core: 0 };
+  return {
+    ok: true,
+    lastPrice: cm.lastPrice,
+    asks: asks.slice(0, 20),
+    bids: bids.slice(0, 20),
+    myOrders,
+    trades: cm.trades.slice(0, 20),
+    pending
+  };
+}
+
+app.get('/api/core/market', (req, res) => {
+  const uid = String(req.query.uid || '').trim();
+  res.json(buildCoreMarketSnapshot(uid));
+});
+
+app.post('/api/core/market/claim', (req, res) => {
+  const uid = String(req.body?.uid || '').trim();
+  if (!uid) return res.status(400).json({ ok: false, error: 'invalid_uid' });
+  const cm = ensureCoreMarket();
+  const p = cm.pendingPayouts[uid] || { usdt: 0, core: 0 };
+  const claimed = { usdt: Number(p.usdt || 0), core: Number(p.core || 0) };
+  if (claimed.usdt > 0 || claimed.core > 0) {
+    cm.pendingPayouts[uid] = { usdt: 0, core: 0 };
+    saveDb();
+  }
+  res.json({ ...buildCoreMarketSnapshot(uid), claimed });
+});
+
+app.post('/api/core/market/order', (req, res) => {
+  const b = req.body || {};
+  const uid = String(b.uid || '').trim();
+  const ownerName = String(b.name || '센터장').trim().slice(0, 12);
+  const side = b.side === 'buy' ? 'buy' : 'sell';
+  const price = Math.floor(Number(b.price) || 0);
+  const qty = Math.floor(Number(b.qty) || 0);
+  if (!uid || price < 1 || price > 100000000 || qty < 1 || qty > 100000) {
+    return res.status(400).json({ ok: false, error: '가격(1 이상 정수)과 수량(1 CORE 이상)을 확인해 주세요.' });
+  }
+  const cm = ensureCoreMarket();
+  let remaining = qty;
+  let filledQty = 0;
+  let filledUsdt = 0;
+  const now = Date.now();
+
+  // Match against opposite real-player orders (price-time priority, no self-trade)
+  const candidates = cm.orders
+    .filter(o => o.side !== side && o.remaining > 0 && o.uid !== uid && (side === 'buy' ? o.price <= price : o.price >= price))
+    .sort((a, c) => side === 'buy' ? (a.price - c.price || a.ts - c.ts) : (c.price - a.price || a.ts - c.ts));
+
+  for (const opp of candidates) {
+    if (remaining <= 0) break;
+    const matchQty = Math.min(remaining, opp.remaining);
+    const tradePrice = opp.price;
+    const tradeUsdt = matchQty * tradePrice;
+    remaining -= matchQty;
+    opp.remaining -= matchQty;
+    filledQty += matchQty;
+    filledUsdt += tradeUsdt;
+    cm.lastPrice = tradePrice;
+
+    // Credit counterparty pending payout
+    cm.pendingPayouts[opp.uid] ||= { usdt: 0, core: 0 };
+    if (opp.side === 'sell') {
+      cm.pendingPayouts[opp.uid].usdt += tradeUsdt;
+    } else {
+      cm.pendingPayouts[opp.uid].core += matchQty;
+    }
+
+    cm.trades.unshift({
+      id: 'tr_' + now + '_' + Math.random().toString(36).slice(2, 6),
+      price: tradePrice,
+      qty: matchQty,
+      side,
+      buyer: side === 'buy' ? ownerName : opp.ownerName,
+      seller: side === 'sell' ? ownerName : opp.ownerName,
+      ts: now
+    });
+  }
+  if (cm.trades.length > 40) cm.trades = cm.trades.slice(0, 40);
+  cm.orders = cm.orders.filter(o => o.remaining > 0);
+
+  let createdOrder = null;
+  if (remaining > 0) {
+    createdOrder = {
+      id: 'ord_' + now + '_' + Math.random().toString(36).slice(2, 6),
+      uid,
+      ownerName,
+      side,
+      price,
+      qty,
+      remaining,
+      ts: now
+    };
+    cm.orders.push(createdOrder);
+  }
+  saveDb();
+
+  // If buyer paid limit price * qty upfront, calculate price-improvement USDT refund
+  const usdtRefund = side === 'buy' ? Math.max(0, (filledQty * price) - filledUsdt) : 0;
+  res.json({
+    ...buildCoreMarketSnapshot(uid),
+    filledQty,
+    filledUsdt,
+    usdtRefund,
+    remaining,
+    order: createdOrder
+  });
+});
+
+app.post('/api/core/market/cancel', (req, res) => {
+  const uid = String(req.body?.uid || '').trim();
+  const oid = String(req.body?.oid || '').trim();
+  const cm = ensureCoreMarket();
+  const idx = cm.orders.findIndex(o => o.id === oid && o.uid === uid);
+  if (idx < 0) return res.status(404).json({ ok: false, error: '주문을 찾을 수 없거나 이미 체결되었습니다.' });
+  const [removed] = cm.orders.splice(idx, 1);
+  saveDb();
+  res.json({
+    ...buildCoreMarketSnapshot(uid),
+    refund: {
+      side: removed.side,
+      core: removed.side === 'sell' ? removed.remaining : 0,
+      usdt: removed.side === 'buy' ? removed.remaining * removed.price : 0
+    }
+  });
 });
 
 app.post('/api/core/mint-coin', (req, res) => {
@@ -1189,7 +1349,7 @@ app.post('/api/mainnet/sync', (req, res) => {
     burned: mn.burned || 0,
     at: mn.at,
     totalHash,
-    topPeers: peers.slice(0, 6),
+    topPeers: peers.slice(0, 5),
     claimedMilli
   });
 });
