@@ -2182,6 +2182,30 @@ header#dashboard .px-box-slate{
 }
 .lev3-opt-row.active{background:rgba(56,189,248,.16);border-color:#38bdf8;}
 
+
+/* === Mobile Futures/Options No-Wrap & Chart Defense Wave Banner === */
+.lev3-grid{grid-template-columns:.86fr 1.34fr !important;gap:6px !important;}
+.lev2-seg button{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.03em;font-size:11px !important;padding:6px 2px !important;}
+.lev2-chip{white-space:nowrap !important;letter-spacing:-0.03em;padding:5px 1px !important;font-size:10px !important;}
+.lev3-ob-row{font-size:10px !important;padding:2.5px 4px !important;}
+.lev2-chart-card svg{max-height:108px;display:block;width:100%;}
+.ms-wave-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 10px;border-radius:9px;font-size:11px;font-weight:900;
+  margin-bottom:6px;transition:background .2s,border-color .2s;
+}
+.ms-wave-banner.dump{
+  background:linear-gradient(90deg,rgba(225,29,72,.28),rgba(159,18,57,.18));
+  border:1px solid rgba(251,113,133,.65);color:#fecdd3;
+  animation:msWavePulse .85s ease-in-out infinite alternate;
+}
+.ms-wave-banner.calm{
+  background:linear-gradient(90deg,rgba(16,185,129,.18),rgba(14,165,233,.14));
+  border:1px solid rgba(52,211,153,.45);color:#a7f3d0;
+}
+@keyframes msWavePulse{from{box-shadow:0 0 0 rgba(244,63,94,0);}to{box-shadow:0 0 12px rgba(244,63,94,.4);}}
+
+
 </style>
 
 
@@ -3881,6 +3905,413 @@ header#dashboard .px-box-slate:not(#live-chat-dock) > div:first-child > span:fir
   font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
   background:rgba(15,23,42,.8);border:1px dashed rgba(71,85,105,.7);color:#64748b;
 }
+
+/* === FINAL AUTHORITATIVE Tutorial Coach CSS (Overrides all earlier rules!) === */
+#coach[hidden], #guide-hand[hidden]{
+  display:none !important;
+}
+#coach::before, .bit-note::before{
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+#coach, #coach small, #coach p, #coach button, .bit-note, .bit-note p{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif !important;
+  -webkit-font-smoothing:antialiased !important;
+  text-rendering:optimizeLegibility !important;
+}
+#coach{
+  display:grid !important;
+  grid-template-columns:56px 1fr !important;
+  align-items:start !important;
+  gap:12px !important;
+  overflow:visible !important;
+  width:min(420px,95vw) !important;
+  padding:15px 16px !important;
+  background:#0a1324 !important;
+  border:2px solid #34d399 !important;
+  border-radius:18px !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.82),0 0 0 1px rgba(255,255,255,.08) inset !important;
+}
+#coach .cat-portrait{
+  position:static !important;
+  width:56px !important;
+  height:56px !important;
+  border-radius:12px !important;
+  border:2px solid #34d399 !important;
+  background:#0f172a !important;
+  box-shadow:0 4px 14px rgba(16,185,129,.28) !important;
+  object-fit:cover !important;
+}
+#coach small{
+  display:block !important;
+  padding-left:0 !important;
+  padding-right:64px !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+  color:#34d399 !important;
+  letter-spacing:-0.02em !important;
+  margin-bottom:6px !important;
+}
+#coach p{
+  font-size:17.5px !important;
+  line-height:1.52 !important;
+  color:#ffffff !important;
+  font-weight:600 !important;
+  letter-spacing:-0.025em !important;
+  word-break:keep-all !important;
+  min-height:48px !important;
+  margin-top:0 !important;
+}
+#coach .coach-hl{
+  color:#fde047 !important;
+  font-weight:800 !important;
+}
+#coach .coach-actions{
+  justify-content:flex-end !important;
+  margin-top:12px !important;
+}
+#coach .coach-next-btn{
+  min-width:120px !important;
+  padding:10px 22px !important;
+  font-size:15.5px !important;
+  font-weight:900 !important;
+  background:linear-gradient(135deg,#fde047,#f59e0b) !important;
+  border:1.5px solid #fef08a !important;
+  color:#1c1000 !important;
+  box-shadow:0 4px 16px rgba(245,158,11,.45) !important;
+}
+#coach .coach-top-skip{
+  top:12px !important;
+  right:12px !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  color:#cbd5e1 !important;
+  background:rgba(30,41,59,.9) !important;
+  border:1px solid rgba(148,163,184,.35) !important;
+  padding:4px 10px !important;
+  border-radius:999px !important;
+}
+
+
+/* === Smooth Fade-Out Reward/Sell Pop Banner (Never Covers Tutorial #coach) === */
+#reward-pop-banner{
+  z-index:2040 !important;
+  transform:translate(-50%,-56%) scale(.93) !important;
+  opacity:0;
+  transition:opacity .26s cubic-bezier(.22,1,.36,1),transform .26s cubic-bezier(.22,1,.36,1) !important;
+}
+#reward-pop-banner.show{
+  opacity:1 !important;
+  transform:translate(-50%,-50%) scale(1) !important;
+}
+#breaking-news-banner{
+  z-index:2035 !important;
+  transition:opacity .26s cubic-bezier(.22,1,.36,1),transform .26s cubic-bezier(.22,1,.36,1) !important;
+}
+
+
+/* === Larger, Crisper Newbie Quest Bar + Permanently Hide Lobby Companions === */
+#companions{display:none !important;}
+#newbie-quest-bar, #newbie-quest-bar *{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif !important;
+  -webkit-font-smoothing:antialiased !important;
+}
+#newbie-quest-bar{
+  padding:10px 12px !important;
+  gap:10px !important;
+  border-width:1.5px !important;
+  border-radius:12px !important;
+}
+#nq-step-tag{
+  font-size:11.5px !important;
+  padding:3px 8px !important;
+  border-radius:7px !important;
+}
+#nq-text{
+  font-size:13.5px !important;
+  font-weight:800 !important;
+  line-height:1.25 !important;
+}
+#nq-reward{
+  font-size:12px !important;
+  font-weight:800 !important;
+}
+#nq-btn{
+  font-size:12.5px !important;
+  font-weight:900 !important;
+  padding:7px 12px !important;
+  border-radius:9px !important;
+}
+.ms-wave-banner.hidden{display:none !important;}
+
+
+/* === Prominent Upgrade Top Telemetry Bar (Hash Highlighted) === */
+.u2-stat-strip, .u2-stat-strip *{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif !important;
+  -webkit-font-smoothing:antialiased !important;
+}
+.u2-stat-strip{
+  grid-template-columns:1.25fr .85fr 1.05fr !important;
+  gap:7px !important;
+  padding:9px !important;
+  margin:0 0 10px !important;
+  border-radius:13px !important;
+}
+.u2-stat-cell{
+  padding:7px 6px !important;
+  border-radius:9px !important;
+  background:rgba(15,23,42,.72) !important;
+  border:1px solid rgba(148,163,184,.18) !important;
+  gap:3px !important;
+}
+.u2-stat-cell:first-child{
+  background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(6,78,59,.28)) !important;
+  border:1.5px solid rgba(52,211,153,.65) !important;
+  box-shadow:0 0 14px rgba(16,185,129,.22) !important;
+}
+.u2-stat-cell small{
+  font-size:11px !important;
+  font-weight:800 !important;
+  color:#94a3b8 !important;
+}
+.u2-stat-cell:first-child small{
+  color:#6ee7b7 !important;
+}
+.u2-stat-cell b{
+  font-size:13.5px !important;
+  font-weight:900 !important;
+}
+.u2-stat-cell:first-child b{
+  font-size:15.5px !important;
+  color:#34d399 !important;
+}
+
+
+/* === Lobby VIP Mission-Complete Character Callout === */
+#vip-ready-callout{
+  position:absolute;left:10px;right:10px;bottom:84px;z-index:26;
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(8,18,34,.96),rgba(13,28,48,.96));
+  border:1.5px solid rgba(52,211,153,.78);
+  box-shadow:0 10px 28px rgba(0,0,0,.65),0 0 18px rgba(16,185,129,.28);
+  cursor:pointer;text-align:left;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif !important;
+  animation:vipCalloutPop .25s cubic-bezier(.22,1,.36,1) both;
+}
+#vip-ready-callout.hidden{display:none !important;}
+#vip-ready-callout img{
+  width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0;
+  border:1.5px solid #34d399;image-rendering:pixelated;background:#0f172a;
+}
+.vrc-body{min-width:0;flex:1;display:grid;gap:2px;}
+.vrc-name{font-size:11px;font-weight:800;color:#34d399;}
+.vrc-msg{font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vrc-go{
+  flex-shrink:0;padding:6px 11px;border-radius:9px;font-size:12px;font-weight:900;
+  background:linear-gradient(135deg,#10b981,#059669);color:#042f2e;
+  box-shadow:0 3px 10px rgba(16,185,129,.35);white-space:nowrap;
+}
+@keyframes vipCalloutPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* === In-Game Low-Cash Defense Confirm Box === */
+.ms-lowcash-box{
+  margin-top:8px;padding:12px;border-radius:12px;
+  background:linear-gradient(160deg,rgba(127,29,29,.42),rgba(15,23,42,.96));
+  border:1.5px solid rgba(251,113,133,.7);display:grid;gap:8px;text-align:center;
+}
+.ms-lowcash-box b{font-size:13px;color:#fecdd3;}
+.ms-lowcash-box p{font-size:11.5px;color:#e2e8f0;line-height:1.45;margin:0;word-break:keep-all;}
+.ms-lowcash-acts{display:grid;grid-template-columns:1fr 1.3fr;gap:7px;}
+
+
+/* === Compact Zero-Waste Tutorial Coach Box === */
+#coach{
+  grid-template-columns:50px 1fr !important;
+  align-items:center !important;
+  gap:10px !important;
+  width:min(404px,94vw) !important;
+  padding:11px 13px !important;
+  border-radius:16px !important;
+}
+#coach .cat-portrait{
+  width:50px !important;
+  height:50px !important;
+  border-radius:11px !important;
+}
+#coach small{
+  font-size:13.5px !important;
+  margin-bottom:4px !important;
+  padding-right:58px !important;
+}
+#coach p{
+  font-size:16.5px !important;
+  line-height:1.42 !important;
+  min-height:0 !important;
+}
+#coach .coach-actions{
+  margin-top:8px !important;
+}
+#coach .coach-next-btn{
+  min-width:104px !important;
+  padding:8px 18px !important;
+  font-size:14.5px !important;
+}
+#coach .coach-top-skip{
+  top:9px !important;
+  right:10px !important;
+  font-size:11.5px !important;
+  padding:3px 8px !important;
+}
+.lev2-wrap .upg-tabs{position:static !important;}
+
+
+/* === Tuck Next Button into Bottom-Right Pocket of Tutorial Box === */
+#coach{
+  padding:11px 13px 12px !important;
+}
+#coach .coach-actions{
+  position:absolute !important;
+  right:12px !important;
+  bottom:10px !important;
+  margin-top:0 !important;
+}
+#coach .coach-actions[hidden]{
+  display:none !important;
+}
+#coach .coach-next-btn{
+  min-width:74px !important;
+  padding:7px 14px !important;
+  font-size:13.5px !important;
+  white-space:nowrap !important;
+}
+
+
+/* === Fixed-Height Wave Banner (Zero Layout Shift During Chart Defense) === */
+.ms-wave-banner{
+  height:30px !important;
+  min-height:30px !important;
+  padding:0 10px !important;
+  margin-bottom:6px !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  white-space:nowrap !important;
+  transition:opacity .18s ease !important;
+}
+.ms-wave-banner.idle{
+  display:flex !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  background:transparent !important;
+  border-color:transparent !important;
+  animation:none !important;
+}
+
+
+/* === Compact, Zero-Blote Shop Layout (.sh2-*) === */
+.sh2-wrap{gap:6px !important;}
+.sh2-wallet{padding:4px 5px !important;gap:4px !important;border-radius:10px !important;}
+.sh2-w-cell{padding:3px 2px !important;gap:1px !important;}
+.sh2-tabs{gap:4px !important;}
+.sh2-tab{padding:6px 4px !important;font-size:11px !important;border-radius:8px !important;}
+.sh2-sec-head{margin:3px 2px 0 !important;font-size:11px !important;}
+.sh2-hero{padding:9px 10px !important;gap:6px !important;border-radius:12px !important;}
+.sh2-hero-top{gap:8px !important;}
+.sh2-art-frame{width:38px !important;height:38px !important;border-radius:9px !important;}
+.sh2-art-frame img{width:28px !important;height:28px !important;}
+.sh2-art-frame.sm{width:32px !important;height:32px !important;border-radius:8px !important;}
+.sh2-art-frame.sm img{width:24px !important;height:24px !important;}
+.sh2-chips{gap:3px !important;}
+.sh2-chip{padding:2.5px 5.5px !important;font-size:9.5px !important;border-radius:6px !important;}
+.sh2-grid-2{gap:6px !important;}
+.sh2-card{padding:8px !important;gap:6px !important;border-radius:11px !important;}
+.sh2-card-title{font-size:11.8px !important;line-height:1.2 !important;}
+.sh2-card-desc{font-size:10px !important;line-height:1.28 !important;}
+.sh2-gem-card{padding:7px 6px !important;gap:4px !important;border-radius:11px !important;}
+.sh2-gem-stage{padding:4px !important;}
+.sh2-gem-stage img{width:32px !important;height:32px !important;}
+.sh2-gem-amt{font-size:13px !important;}
+.sh2-vault{
+  display:flex !important;align-items:center !important;justify-content:space-between !important;
+  gap:8px !important;padding:8px 10px !important;border-radius:11px !important;
+}
+.sh2-vault .sh2-hero-top{flex:1 !important;min-width:0 !important;}
+.sh2-vault .sh2-btn{width:auto !important;flex-shrink:0 !important;padding:7px 11px !important;white-space:nowrap !important;}
+.sh2-ex-card{padding:7px !important;gap:5px !important;border-radius:10px !important;}
+.sh2-ex-top{gap:6px !important;}
+.sh2-sub-pills{gap:4px !important;}
+.sh2-sub-pill{padding:5px 4px !important;font-size:10.5px !important;}
+.sh2-btn{padding:6.5px 8px !important;font-size:11px !important;border-radius:8px !important;}
+
+
+/* === AAA Sparkling Lobby Ticker & Dashboard Visual Polish === */
+header#dashboard{
+  background:linear-gradient(180deg,#050914 0%,#091225 76%,rgba(6,11,24,.78) 100%) !important;
+  border-bottom:1px solid rgba(56,189,248,.22) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.55) !important;
+}
+#live-chat-dock{
+  background:linear-gradient(90deg,rgba(10,19,36,.92),rgba(15,29,48,.92)) !important;
+  border:1px solid rgba(52,211,153,.42) !important;
+  border-radius:10px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 10px rgba(0,0,0,.35) !important;
+}
+header#dashboard .hud-pill{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.35) !important;
+  backdrop-filter:blur(6px);
+}
+#target-coin-bar button{
+  border-radius:9px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.35) !important;
+}
+#target-coin-bar button.px-box-gold{
+  background:linear-gradient(145deg,rgba(245,158,11,.28),rgba(120,53,15,.42)) !important;
+  border:1.5px solid rgba(251,191,36,.82) !important;
+  box-shadow:inset 0 1px 0 rgba(254,240,138,.35),0 0 12px rgba(245,158,11,.28) !important;
+}
+#hud-coin-card{
+  background:linear-gradient(145deg,rgba(245,158,11,.15),rgba(11,18,34,.95)) !important;
+  border:1.5px solid rgba(251,191,36,.58) !important;
+  border-radius:11px !important;
+  box-shadow:inset 0 1px 0 rgba(254,240,138,.22),0 4px 12px rgba(0,0,0,.4) !important;
+}
+#hud-cash-card{
+  background:linear-gradient(145deg,rgba(16,185,129,.15),rgba(11,18,34,.95)) !important;
+  border:1.5px solid rgba(52,211,153,.55) !important;
+  border-radius:11px !important;
+  box-shadow:inset 0 1px 0 rgba(167,243,208,.22),0 4px 12px rgba(0,0,0,.4) !important;
+}
+header#dashboard button[onclick="openModal('wallet')"]{
+  background:linear-gradient(145deg,rgba(16,185,129,.24),rgba(6,78,59,.45)) !important;
+  border:1.5px solid rgba(52,211,153,.72) !important;
+  border-radius:11px !important;
+  box-shadow:inset 0 1px 0 rgba(167,243,208,.3),0 4px 12px rgba(16,185,129,.22) !important;
+}
+.quote-panel{
+  background:linear-gradient(160deg,rgba(12,22,42,.96),rgba(6,11,24,.98)) !important;
+  border:1.5px solid rgba(56,189,248,.38) !important;
+  border-radius:12px !important;
+  box-shadow:inset 0 1px 0 rgba(125,211,252,.22),0 6px 18px rgba(0,0,0,.48) !important;
+}
+.quote-chart-box{
+  background:linear-gradient(180deg,#040915 0%,#081226 100%) !important;
+  border:1px solid rgba(56,189,248,.32) !important;
+  border-radius:9px !important;
+  box-shadow:inset 0 0 14px rgba(14,165,233,.12) !important;
+}
+#hud-coin-price{
+  text-shadow:0 0 14px rgba(52,211,153,.42) !important;
+}
+#sell-all{
+  background:linear-gradient(135deg,#fde047,#f59e0b) !important;
+  border:1px solid rgba(254,240,138,.75) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 12px rgba(245,158,11,.35) !important;
+}
+.trade-row button[onclick="executeQuickBuyTargetCoin()"]{
+  background:linear-gradient(135deg,#34d399,#10b981) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(16,185,129,.35) !important;
+}
+
 </style>
 </head>
 <body><input type="file" id="progress-file" hidden accept=".json,application/json" onchange="readProgress(this)"><dialog id="restore-dialog"><h2>이 진행 상황을 불러올까?</h2><p id="restore-info"></p><p>현재 개인 진행 상황을 파일 내용으로 교체해.</p><button onclick="this.closest('dialog').close()">취소</button><button onclick="restoreProgress()">불러오기</button></dialog><dialog id="guild-dialog"><form onsubmit="event.preventDefault();createGuild()"><h2>길드 만들기</h2><label>길드 이름<input id="guild-name" minlength="2" maxlength="16" required autocomplete="off"></label><fieldset id="badge-picker"><legend>길드 문장</legend></fieldset><p id="guild-name-error" role="status"></p><footer><button type="button" onclick="this.closest('dialog').close()">취소</button><button>창설</button></footer></form></dialog><dialog id="leap-dialog" aria-labelledby="leap-title"><h2 id="leap-title">다음 시대로 도약할까?</h2><p id="leap-values"></p><p><strong>보유 코인과 채굴 실적 초기화</strong><br>도약 후에는 BTC 채굴 난이도가 올라가.</p><p id="leap-cost"></p><footer><button onclick="this.closest('dialog').close()">더 준비하기</button><button onclick="this.closest('dialog').close();advanceEra()">확인하고 도약</button></footer></dialog><div id="prologue-cinema" class="hidden" role="dialog" aria-modal="true" aria-label="비트코인의 시초">
@@ -4122,7 +4553,7 @@ header#dashboard .px-box-slate:not(#live-chat-dock) > div:first-child > span:fir
   <div id="breaking-news-banner" class="hidden" onpointerdown="hideRewardBanner()" onclick="hideRewardBanner()"><div id="bnb-pill" class="bnb-pill">호재 속보</div><div id="bnb-head" class="bnb-head"></div><div id="bnb-impact" class="bnb-impact"></div><div id="bnb-sub" class="bnb-sub"></div></div>
   <div id="bottom-dock">
     <!-- 뉴비 전용 성장 가이드 미션 바 (하단 메뉴 바로 위 전용 줄 · 보상 상시 표시) -->
-    <button id="newbie-quest-bar" onclick="handleNewbieQuestClick()" class="hidden">
+    <button id="vip-ready-callout" type="button" class="hidden" onclick="openReadyVipFromLobby()"></button><button id="newbie-quest-bar" onclick="handleNewbieQuestClick()" class="hidden">
       <div class="nq-left">
         <div class="nq-top-row"><span id="nq-step-tag" class="nq-step-tag">뉴비 1/10</span><span id="nq-text">터치 채굴 30회 실행 (0/30)</span></div>
         <div class="nq-sub-row"><span id="nq-reward">보상: 보석 15 + ₩3만</span><div class="nq-prog-wrap"><div id="nq-prog-fill"></div></div></div>
@@ -4344,7 +4775,7 @@ const MINER_DEFS = [
     id: 'usbErupter', limit: 8,
     tier: 0,
     unlockEra: 0,
-    name: 'USB 블록 이럽터',
+    name: 'USB 미니 채굴기',
     icon: '🔌',
     baseCost: 6,
     costMult: 1.14,
@@ -4356,7 +4787,7 @@ const MINER_DEFS = [
     id: 'laptop', limit: 6,
     tier: 1,
     unlockEra: 0,
-    name: '중고 게이밍 노트북',
+    name: '중고 노트북',
     icon: '💻',
     baseCost: 30,
     costMult: 1.16,
@@ -4368,7 +4799,7 @@ const MINER_DEFS = [
     id: 'gpuRig', limit: 5,
     tier: 2,
     unlockEra: 0,
-    name: '6-Way GPU 채굴 리그',
+    name: '그래픽카드 채굴기',
     icon: '🎛️',
     baseCost: 165,
     costMult: 1.2,
@@ -4380,7 +4811,7 @@ const MINER_DEFS = [
     id: 'asicS21', limit: 4,
     tier: 3,
     unlockEra: 1,
-    name: 'ASIC 앤트마이너 랙',
+    name: '전용 채굴기',
     icon: '🔲',
     baseCost: 240000,
     costMult: 1.5,
@@ -4392,7 +4823,7 @@ const MINER_DEFS = [
     id: 'hydroContainer', limit: 4,
     tier: 4,
     unlockEra: 2,
-    name: '산업용 수랭 컨테이너',
+    name: '대형 채굴 컨테이너',
     icon: '🧊',
     baseCost: 34000000,
     costMult: 1.42,
@@ -4404,7 +4835,7 @@ const MINER_DEFS = [
     id: 'aiCluster', limit: 2,
     tier: 5,
     unlockEra: 3,
-    name: '하이퍼 AI 데이터 클러스터',
+    name: 'AI 슈퍼컴퓨터',
     icon: '🏛️',
     baseCost: 6500000000,
     costMult: 1.45,
@@ -4412,16 +4843,16 @@ const MINER_DEFS = [
     powerW: 18000,
     heatGen: 22.0
   },
-  {id:'orbitalArray',orbit:true,limit:2,tier:5,unlockEra:3,name:'궤도 연산 어레이',icon:'🛰️',baseCost:65000000000,costMult:1.55,hashRate:5200000,powerW:22000,heatGen:28},
-  {id:'relayFarm',orbit:true,limit:3,tier:5,name:'위성 채굴 편대',icon:'📡',baseCost:400000000000,costMult:1.6,hashRate:14000000,powerW:32000,heatGen:36},
-  {id:'lunarDrill',lunar:true,limit:4,tier:5,unlockEra:4,name:'달 지하 채굴 모듈',icon:'🌑',baseCost:2400000000000,costMult:1.62,hashRate:35000000,powerW:52000,heatGen:48}
+  {id:'orbitalArray',orbit:true,limit:2,tier:5,unlockEra:3,name:'우주 채굴 위성',icon:'🛰️',baseCost:65000000000,costMult:1.55,hashRate:5200000,powerW:22000,heatGen:28},
+  {id:'relayFarm',orbit:true,limit:3,tier:5,name:'우주 채굴 기지',icon:'📡',baseCost:400000000000,costMult:1.6,hashRate:14000000,powerW:32000,heatGen:36},
+  {id:'lunarDrill',lunar:true,limit:4,tier:5,unlockEra:4,name:'달 기지 채굴기',icon:'🌑',baseCost:2400000000000,costMult:1.62,hashRate:35000000,powerW:52000,heatGen:48}
 ];
 
 const COOLING_DEFS = [
   {
     id: 'fan', limit: 6,
     tier: 1,
-    name: '탁상용 고속 쿨링 팬',
+    name: '미니 선풍기',
     icon: '🌀',
     baseCost: 9,
     costMult: 1.15,
@@ -4430,7 +4861,7 @@ const COOLING_DEFS = [
   {
     id: 'ac', limit: 5,
     tier: 2,
-    name: '고출력 서버실 에어컨',
+    name: '대형 에어컨',
     icon: '❄️',
     baseCost: 68,
     costMult: 1.16,
@@ -4439,7 +4870,7 @@ const COOLING_DEFS = [
   {
     id: 'liquid', limit: 4,
     tier: 3,
-    name: '순환식 수랭 라디에이터',
+    name: '물 냉각기',
     icon: '💧',
     baseCost: 9500,
     costMult: 1.30,
@@ -4448,15 +4879,15 @@ const COOLING_DEFS = [
   {
     id: 'cryo', limit: 3,
     tier: 4,
-    name: '극저온 액침 냉각 탱크',
+    name: '액체질소 냉각기',
     icon: '🧪',
     baseCost: 2400000,
     costMult: 1.38,
     coolingRate: 24.0
   },
-  {id:'orbitalRadiator',orbit:true,limit:2,tier:5,name:'궤도 복사 냉각판',icon:'❄️',baseCost:950000000,costMult:1.45,coolingRate:350},
-  {id:'mirrorCooler',orbit:true,limit:3,tier:5,name:'그늘막 냉각망',icon:'🌘',baseCost:5500000000,costMult:1.55,coolingRate:50},
-  {id:'iceLoop',lunar:true,limit:4,tier:5,name:'극지 얼음 냉각관',icon:'🧊',baseCost:28000000000,costMult:1.6,coolingRate:70}
+  {id:'orbitalRadiator',orbit:true,limit:2,tier:5,name:'우주 냉각판',icon:'❄️',baseCost:950000000,costMult:1.45,coolingRate:350},
+  {id:'mirrorCooler',orbit:true,limit:3,tier:5,name:'우주 그늘막',icon:'🌘',baseCost:5500000000,costMult:1.55,coolingRate:50},
+  {id:'iceLoop',lunar:true,limit:4,tier:5,name:'달 얼음 냉각기',icon:'🧊',baseCost:28000000000,costMult:1.6,coolingRate:70}
 ];
 
 const POWER_DEFS = [
@@ -4464,7 +4895,7 @@ const POWER_DEFS = [
     id: 'strip',
     limit: 4,
     tier: 1,
-    name: '고용량 멀티탭 & 배선 증설',
+    name: '고용량 멀티탭',
     icon: '🔌',
     baseCost: 10,
     costMult: 1.15,
@@ -4474,7 +4905,7 @@ const POWER_DEFS = [
     id: 'breaker',
     limit: 3,
     tier: 2,
-    name: '산업용 전용 차단기 분전반',
+    name: '전용 차단기',
     icon: '⚡',
     baseCost: 85,
     costMult: 1.16,
@@ -4484,7 +4915,7 @@ const POWER_DEFS = [
     id: 'transformer',
     limit: 3,
     tier: 3,
-    name: '고압 전용 변압기 설비',
+    name: '고압 변압기',
     icon: '🔋',
     baseCost: 12500,
     costMult: 1.30,
@@ -4494,15 +4925,15 @@ const POWER_DEFS = [
     id: 'substation',
     limit: 2,
     tier: 4,
-    name: '전용 스마트 그리드 변전소',
+    name: '전용 발전소',
     icon: '🏭',
     baseCost: 3300000,
     costMult: 1.38,
     addW: 22000
   },
-  {id:'solarWing',orbit:true,limit:2,tier:5,name:'궤도 태양광 날개',icon:'☀️',baseCost:1250000000,costMult:1.45,addW:25000},
-  {id:'solarRing',orbit:true,limit:3,tier:5,name:'궤도 태양광 고리',icon:'🌞',baseCost:8000000000,costMult:1.55,addW:38000},
-  {id:'lunarGrid',lunar:true,limit:4,tier:5,name:'달 표면 전력망',icon:'🔋',baseCost:40000000000,costMult:1.6,addW:60000}
+  {id:'solarWing',orbit:true,limit:2,tier:5,name:'우주 태양광 패널',icon:'☀️',baseCost:1250000000,costMult:1.45,addW:25000},
+  {id:'solarRing',orbit:true,limit:3,tier:5,name:'거대 태양광 발전기',icon:'🌞',baseCost:8000000000,costMult:1.55,addW:38000},
+  {id:'lunarGrid',lunar:true,limit:4,tier:5,name:'달 기지 발전소',icon:'🔋',baseCost:40000000000,costMult:1.6,addW:60000}
 ];
 
 const VIP_CONTACTS = [
@@ -5627,6 +6058,9 @@ function getEmpireBonuses() {
   if (state.trophyGoods?.trophy_overclock) hashBonus += 0.45;
   if (state.trophyGoods?.trophy_vault) { hashBonus += 0.30; sellBonus += 0.30; }
   if (state.trophyGoods?.trophy_emperor) { hashBonus += 1.00; sellBonus += 0.40; }
+  if (state.gemUpgrades?.gem_hash_core) hashBonus += state.gemUpgrades.gem_hash_core * 0.25;
+  if (state.gemUpgrades?.gem_sell_vip) sellBonus += state.gemUpgrades.gem_sell_vip * 0.12;
+  if (state.gemUpgrades?.gem_cool_matrix) { powerMult *= 1.30; coolingBonus += 0.40; }
   return { dividendPerSec, hashMult: 1 + hashBonus, sellMult: 1 + sellBonus, powerMult, coolingBonus, activeTheme };
 }
 
@@ -5759,12 +6193,12 @@ function formatHash(h) {
 
 function formatWatts(w) {
   const n = Number(w) || 0;
-  if (n < 1000) return `${Math.round(n)} 와트`;
-  if (n < 10000) return `${(n / 1000).toFixed(2)}천 와트`;
-  const units = ['만', '억', '조', '경'];
-  const idx = Math.min(units.length - 1, Math.floor((Math.log10(n) - 4) / 4));
-  const val = n / Math.pow(10000, idx + 1);
-  return `${val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2)}${units[idx]} 와트`;
+  const fmt = (v) => v >= 100 ? Math.round(v).toString() : v >= 10 ? v.toFixed(1).replace(/\.0$/, '') : v.toFixed(1).replace(/\.0$/, '');
+  if (n < 1000) return `${Math.round(n)}W`;
+  if (n < 1e6) return `${fmt(n / 1e3)}kW`;
+  if (n < 1e9) return `${fmt(n / 1e6)}MW`;
+  if (n < 1e12) return `${fmt(n / 1e9)}GW`;
+  return `${fmt(n / 1e12)}TW`;
 }
 
 const KRW_RATE = 1400;
@@ -5813,7 +6247,7 @@ function showToast(text) {
   el._timer = setTimeout(() => {
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
-  }, 2600);
+  }, 1350);
 }
 
 function getTotalPortfolioUsd() {
@@ -6487,7 +6921,7 @@ function mineAt(x,y) {
 
   if(targetCoin.id==='eth')recordMissionEth(minedBonus);
   state.coins[targetCoin.id] += minedBonus;
-  if(state.usd+state.coins.btc*state.coinPrices.btc>=8||state.miners.usbErupter)guideDone(1);
+  if(state.usd+state.coins.btc*state.coinPrices.btc>=8||state.miners.usbErupter)guideDone(0);
   if(targetCoin.id==='btc')state.minedCredit+=minedBonus;
   state.temp = Math.max(20, state.temp - 1.5);
 
@@ -6566,7 +7000,7 @@ function sellAllCoins() {
   let jackpot = false;
     // Song Lv.10 is now a fixed passive hash & sell bonus (no random sell loop).
 
-  state.usd += totalEarned;addSeasonXp(15);playSfx('sell');guideDone(6);
+  state.usd += totalEarned;addSeasonXp(15);playSfx('sell');guideDone(3);
   flashAlpha = jackpot ? 0.5 : 0.25;
   if (typeof showRewardBanner === 'function') {
     showRewardBanner('전량 매도 완료', `+₩${formatUsd(totalEarned)}`);
@@ -7096,7 +7530,7 @@ function bondCard(id){
     let missionBox='';
     if(eraLocked){
       if(polyLocked){
-        missionBox=`<div style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(168,85,247,.45);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#e9d5ff"><span>🔒 POLY 상점 · 60 POLY</span><button type="button" onclick="shopSubTab='special';openModal('shop')" style="padding:5px 9px;border-radius:7px;background:#7c3aed;color:#fff;font-size:11px;font-weight:900;border:none;flex-shrink:0">이동 ▸</button></div>`;
+        missionBox=`<div style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(168,85,247,.45);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#e9d5ff"><span>🔒 POLY 상점 · 240 POLY</span><button type="button" onclick="shopSubTab='special';openModal('shop')" style="padding:5px 9px;border-radius:7px;background:#7c3aed;color:#fff;font-size:11px;font-weight:900;border:none;flex-shrink:0">이동 ▸</button></div>`;
       } else if(coreLocked){
         missionBox=`<div style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(251,191,36,.45);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#fde68a"><span>🔒 코어 연구소 해금</span><button type="button" onclick="netPage='shop';openModal('mine')" style="padding:5px 9px;border-radius:7px;background:#f59e0b;color:#1c1917;font-size:11px;font-weight:900;border:none;flex-shrink:0">이동 ▸</button></div>`;
       } else {
@@ -7112,16 +7546,19 @@ function bondCard(id){
           <span style="font-size:11.5px;font-weight:900;color:#fde68a;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Lv.${lv+1} · ${ev.def.title}</span>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
             <span style="font-size:10.5px;font-weight:900;color:${ev.done?'#34d399':'#38bdf8'}">${ev.done?'완료':ev.pct+'%'}</span>
-            ${(!ev.done && getVipMissionShortcut(ev.def)) ? `<button type="button" onclick="goVipMission('${id}')" style="padding:3px 8px;border-radius:6px;background:rgba(56,189,248,.22);border:1px solid rgba(56,189,248,.65);color:#7dd3fc;font-size:10.5px;font-weight:900;white-space:nowrap">바로가기 ▸</button>` : ''}
+
           </div>
         </div>
         <div style="height:6px;border-radius:999px;background:#0f172a;overflow:hidden;border:1px solid rgba(148,163,184,.25)">
           <div style="width:${ev.pct}%;height:100%;background:${ev.done?'linear-gradient(90deg,#10b981,#34d399)':'linear-gradient(90deg,#0ea5e9,#38bdf8)'};transition:width .25s"></div>
         </div>
         <div style="font-size:10.5px;color:#cbd5e1">${ev.text}</div>${(ev.def?.type==="puzzle"&&!ev.done)?`<div style="display:flex;gap:6px;margin-top:2px"><input id="vip-puz-${id}" class="save-code-box" style="margin:0;flex:1" placeholder="정답 입력" onkeydown="if(event.key==='Enter'){event.preventDefault();submitVipPuzzle('${id}','vip-puz-${id}');}"><button onclick="submitVipPuzzle('${id}','vip-puz-${id}')" style="white-space:nowrap;background:#f59e0b;color:#0f172a;font-weight:900;padding:6px 10px">해독</button></div><details><summary style="cursor:pointer;font-size:10.5px;color:#7dd3fc;font-weight:800">힌트 보기</summary><p style="font-size:11px;color:#fde68a;margin-top:4px">${ev.def.hint||""}</p></details>`:""}
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px">
-          <button onclick="talkToVip('${id}')" style="padding:7px 6px;font-size:11px;white-space:nowrap">다시 대화</button>
-          <button onclick="completeVipMission('${id}')" ${ev.done?'':'disabled'} style="${ev.done?'background:linear-gradient(135deg,#10b981,#059669);color:#0f172a;font-weight:900':''};padding:7px 6px;font-size:11px;white-space:nowrap">${ev.done?`Lv.${lv+1} 올리기`:'진행 중'}</button>
+        <div style="margin-top:2px">
+          ${ev.done
+            ? `<button type="button" onclick="completeVipMission('${id}')" style="width:100%;background:linear-gradient(135deg,#10b981,#059669);color:#042f2e;font-weight:900;padding:9px;border-radius:9px;border:none;font-size:12.5px">Lv.${lv+1} 친밀도 올리기 (보상 수령)</button>`
+            : (getVipMissionShortcut(ev.def)
+              ? `<button type="button" onclick="goVipMission('${id}')" style="width:100%;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.55);color:#7dd3fc;font-weight:900;padding:8px;border-radius:9px;font-size:12px">미션 바로가기 ▸</button>`
+              : `<button type="button" disabled style="width:100%;padding:8px;border-radius:9px;font-size:12px;opacity:.6">미션 진행 중 (${ev.pct}%)</button>`)}
         </div>
       </div>`;
     }
@@ -7441,8 +7878,7 @@ function leverageContent(){
   const unlocked=COINS.filter(c=>state.eraIndex>=c.unlockEra);
   if(!unlocked.some(c=>c.id===levCoin))levCoin=unlocked[0].id;
   const curCoinObj=unlocked.find(c=>c.id===levCoin)||unlocked[0];
-  const nl=state.activeNewsLink,nlHint=(nl&&nl.until>Date.now())?`<div style="font-size:11px;padding:6px 10px;border-radius:10px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);color:#fde68a">속보 연동 중: <b>${nl.coinId.toUpperCase()}</b> (${nl.isCrash?'하락 주의':'상승 모멘텀'})</div>`:'';
-  const nav=nlHint+`<div class="upg-tabs"><button class="upg-tab ${levMode==='futures'?'active':''}" onclick="levMode='futures';levOpenDd=null;renderModalContent()">무기한 선물</button><button class="upg-tab ${levMode==='options'?'active':''}" onclick="levMode='options';levOpenDd=null;renderModalContent()">크립토 옵션</button></div>`;
+  const nav=`<div class="upg-tabs"><button class="upg-tab ${levMode==='futures'?'active':''}" onclick="levMode='futures';levOpenDd=null;renderModalContent()">무기한 선물</button><button class="upg-tab ${levMode==='options'?'active':''}" onclick="levMode='options';levOpenDd=null;renderModalContent()">크립토 옵션</button></div>`;
 
   const coinStrip=`<div class="lev2-coin-strip">${unlocked.map(c=>{
     const px=state.coinPrices[c.id]||0;
@@ -7483,7 +7919,6 @@ function leverageContent(){
       }).join('')}</div>
       <div class="lev3-ob-mid">
         <div style="font-size:13px;font-weight:900;color:${markChg>=0?'#34d399':'#fb7185'}">${formatPriceSmart(markPx)}</div>
-        <div style="font-size:9px;color:#64748b">마크가 · 펀딩비 0.01%</div>
       </div>
       <div style="display:grid;gap:2px">${ob.bids.map(lv=>{
         const w=Math.min(100,Math.round(lv.qty/ob.maxQ*100));
@@ -7498,8 +7933,8 @@ function leverageContent(){
 
     const ticketHtml=`<div class="lev3-box">
       <div class="lev2-seg" style="padding:2px">
-        <button type="button" class="long ${levSide===1?'active':''}" style="padding:6px 4px;font-size:11.5px" onclick="levSide=1;renderModalContent()">매수 LONG</button>
-        <button type="button" class="short ${levSide===-1?'active':''}" style="padding:6px 4px;font-size:11.5px" onclick="levSide=-1;renderModalContent()">매도 SHORT</button>
+        <button type="button" class="long ${levSide===1?'active':''}" style="padding:6px 4px;font-size:11.5px" onclick="levSide=1;renderModalContent()">매수·LONG</button>
+        <button type="button" class="short ${levSide===-1?'active':''}" style="padding:6px 4px;font-size:11.5px" onclick="levSide=-1;renderModalContent()">매도·SHORT</button>
       </div>
       <button type="button" onclick="levMarginType=levMarginType==='Isolated'?'Cross':'Isolated';renderModalContent()" style="width:100%;padding:5px 8px;font-size:10.5px;font-weight:800;border-radius:7px;background:rgba(30,41,59,.9);border:1px solid rgba(148,163,184,.28);color:#fde68a">${levMarginType==='Isolated'?'격리 마진 (Isolated)':'교차 마진 (Cross)'} ⇄</button>
       <div class="lev2-chip-bar c4">${[5,10,25,50].map(x=>`<button type="button" class="lev2-chip ${levMult===x?'active':''}" style="padding:5px 2px;font-size:10.5px" onclick="levMult=${x};renderModalContent()">${x}×</button>`).join('')}</div>
@@ -7558,7 +7993,7 @@ function leverageContent(){
       ${posBody}
     </div>`;
 
-    return `<div class="war-panel lev2-wrap">${nav}${coinStrip}${topTicker}${chartBox}<div class="lev3-grid">${obHtml}${ticketHtml}</div>${bottomTabs}</div>`;
+    return `<div class="war-panel lev2-wrap">${nav}${coinStrip}${topTicker}${chartBox}${hasOpen ? bottomTabs + `<div class="lev3-grid">${obHtml}${ticketHtml}</div>` : `<div class="lev3-grid">${obHtml}${ticketHtml}</div>` + bottomTabs}</div>`;
   }else{
     const o=state.optPos,last=state.optLast;
     const chartCoin=(o&&o.open)?o.coin:levCoin;
@@ -7644,7 +8079,7 @@ function leverageContent(){
       ${optPosBody}
     </div>`;
 
-    return `<div class="war-panel lev2-wrap">${nav}${coinStrip}${topTicker}${chartBox}<div class="lev3-grid">${chainBox}${optTicket}</div>${optBottomTabs}</div>`;
+    return `<div class="war-panel lev2-wrap">${nav}${coinStrip}${topTicker}${chartBox}${hasOpt ? optBottomTabs + `<div class="lev3-grid">${chainBox}${optTicket}</div>` : `<div class="lev3-grid">${chainBox}${optTicket}</div>` + optBottomTabs}</div>`;
   }
 }
 function polyOdds(coinId,level){
@@ -8849,14 +9284,8 @@ function trophyContent(){
 let installTimer;
 function installationDone(){
   const note=document.getElementById('install-note');
-  const badges=[];
-  if((state.miners.usbErupter||0)>=2)badges.push('첫 증설');
-  if((state.miners.usbErupter||0)>=8)badges.push('USB 채굴대 완성');
-  if(installedCount()>=25)badges.push('설비 25대 설치');
-  const newBadge=badges.length>(state.celebratedInstalls||0)?badges.at(-1):'';
-  state.celebratedInstalls=badges.length;
-  note.textContent=newBadge?'★ 성장 배지 · '+newBadge:'설치 완료';note.hidden=false;
-  clearTimeout(installTimer);installTimer=setTimeout(()=>note.hidden=true,newBadge?2700:1250);
+  if(note) note.hidden=true;
+  clearTimeout(installTimer);
   saveGame();
   renderModalContent();
 }
@@ -8953,7 +9382,7 @@ function buyMiner(id) {
   if(count>=def.limit)return;
   const m = calculateMetrics();
   if (m.usedPowerW + def.powerW > m.maxPowerW) {
-    showToast(`전력 부족 (${formatWatts(m.usedPowerW)} / ${formatWatts(m.maxPowerW)})! 상단 [전력] 탭에서 전력을 먼저 증설하세요.`);
+    showToast(`전력 부족 (${formatWatts(m.usedPowerW)}/${formatWatts(m.maxPowerW)})! 상단 [전력] 탭에서 전력을 먼저 증설하세요.`);
     return;
   }
   if (state.temp >= 85) {
@@ -8968,7 +9397,7 @@ function buyMiner(id) {
   state.usd -= mb.totalCost;
   state.miners[id] = count + mb.qty; if(typeof trackDailyQuest==='function')trackDailyQuest('upgrade', mb.qty);
   if(state.guideStep===4&&id==='usbErupter')state.guideGain=formatHash(m.effectiveHash)+' → '+formatHash(calculateMetrics().effectiveHash);
-  checkAchievements();updateHUD();if(state.activeModal)renderModalContent();playSfx('buy');vibrateGame(10);installationDone();if(id==='usbErupter')guideDone(8);
+  checkAchievements();updateHUD();if(state.activeModal)renderModalContent();playSfx('buy');vibrateGame(10);installationDone();if(id==='usbErupter')guideDone(6);
 }
 
 function buyCooling(id) {
@@ -9182,6 +9611,12 @@ function triggerRandomNewsEvent() {
 
   renderNewsInteractiveArea();
   document.getElementById('news-event-card').classList.remove('hidden');
+  const _inLobbyNow = !state.activeModal && !!document.getElementById('overlay-backdrop')?.classList.contains('hidden');
+  if (_inLobbyNow && !state._seenSuddenGuide && !(typeof guided === 'function' && guided())) {
+    state._seenSuddenGuide = true;
+    saveGame();
+    if (typeof startSuddenMissionGuide === 'function') setTimeout(startSuddenMissionGuide, 120);
+  }
 }
 
 function finishNewsEvent(won) {
@@ -9375,6 +9810,13 @@ function completeNewsSuccess() {
 }
 
 function closeNewsEvent() {
+  window._suddenGuidePaused = false;
+  if (window._waitingSuddenAfterGuide) {
+    window._waitingSuddenAfterGuide = false;
+    setTimeout(() => {
+      if (typeof showSuddenMissionToggleGuide === 'function' && !state.activeModal && document.getElementById('overlay-backdrop')?.classList.contains('hidden')) showSuddenMissionToggleGuide();
+    }, 900);
+  }
   missionResultTime=0;delete document.getElementById('news-event-card').dataset.result;
   activeNews = null;
   nextNewsCooldown = 7.5 + Math.random() * 4.5;
@@ -9388,27 +9830,27 @@ function closeNewsEvent() {
  */
 const featureLessons={
  vip:[
-  ['.shop-line','VIP 인맥 해금','인물 카드를 눌러 펼쳐 봐!\n보유 효과와 미션을 볼 수 있어.'],
-  ['.shop-line','친밀도 업그레이드','대화하고 미션을 완료하면\n영구 해시·매도 버프가 올라가!']
+  ['.shop-line','VIP 인맥','인물 카드를 눌러 펼쳐 보게!\n전설들과 친해지면\n[영구 버프]가 쌓인다네.'],
+  ['.shop-line','친밀도 상승','[대화]와 미션을 완수하면\n레벨이 올라 더 강한\n버프를 얻게 될 걸세.']
  ],
  prediction:[
-  ['.bn-cat-bar, .bn-pred-card','예측시장 해금','Up/Down을 눌러 방향을 맞혀 봐!\n적중하면 POLY를 얻을 수 있어.'],
-  ['.bn-poly-shop-btn, .bn-poly-bar','POLY 상점','모은 POLY는 오른쪽 상점에서\n영구 버프와 히든 VIP로 바꿔!']
+  ['.bn-cat-bar, .bn-pred-card','예측시장','[Up] 또는 [Down]을 눌러\n방향을 맞혀 보게나!\n적중하면 [POLY]를 얻지.'],
+  ['.bn-poly-shop-btn, .bn-poly-bar','POLY 상점','모은 [POLY]는 위 상점에서\n강력한 영구 장비와\n[히든 VIP]로 바꾼다네.']
  ],
  arena:[
-  ['.av2-mode-grid, .arena-tools-v2','아레나 해금','실제 과거 차트로 승부해 봐!\n승리하면 트로피를 얻을 수 있어.']
+  ['.av2-mode-grid, .arena-tools-v2','차트 아레나','과거 차트로 [수익률 대결]!\n승리하면 얻는 [트로피]로\n특별 상점을 이용해 보게.']
  ],
  guild:[
-  ['.gld-create-bar, .gld-dir-card, .war-panel','길드 해금','길드에 가입하거나 창설해 봐!\n길드 레벨만큼 전원 버프가 붙어.']
+  ['.gld-create-bar, .gld-dir-card, .war-panel','길드 합류','길드에 가입해 보게나!\n[출석 버프]와 [길드 버프]를\n함께 받을 수 있다네.']
  ],
  leverage:[
-  ['.upg-tabs .upg-tab:first-child, .war-panel','선물·옵션 해금','배율을 걸어 큰 수익을 노려 봐!\n청산 방지를 위해 손절선도 챙겨.']
+  ['.upg-tabs .upg-tab:first-child, .war-panel','선물 · 옵션','상승은 [LONG], 하락은 [SHORT]!\n배율로 큰 수익을 노리되\n[TP/SL]로 위험도 챙기게.']
  ],
  war:[
-  ['.gld-hero, .war-panel','길드전 해금','오늘의 미션으로 점수를 올려\n상대 길드를 이기고 보상을 받아!']
+  ['.gld-hero, .war-panel','주간 길드전','[오늘의 미션] 점수로\n상대 길드를 꺾어 보게!\n승리 시 [대박 보상]을 주지.']
  ],
  mine:[
-  ['.upg-tabs .upg-tab:nth-child(1)','메인넷 해금','해시를 파견해 $CORE를 캐 봐!\n코어 연구소에서 히든 보상을 열어.']
+  ['.upg-tabs .upg-tab:nth-child(1)','메인넷 $CORE','해시를 [파견]해 두면\n한정판 [$CORE]가 쌓이네!\n[연구소·거래소]도 보게나.']
  ]
 };
 let lessonStep=null,lessonTarget=null;
@@ -9447,7 +9889,7 @@ function positionLessonCoach(){
    const h=card.offsetHeight||118;
    const top=y>innerHeight*0.52?Math.max(10,r.top-h-18):Math.min(innerHeight-h-10,r.bottom+54);
    card.style.bottom='auto';
-   card.style.top=Math.max(10,top)+'px';
+   card.style.top=Math.max(14,Math.min(innerHeight-h-14,top))+'px';
    return;
   }
  }
@@ -9456,6 +9898,7 @@ function positionLessonCoach(){
  card.style.bottom='14px';
 }
 function skipCoachOrLesson(){
+ if(typeof suddenGuideStep!=='undefined'&&suddenGuideStep!==null){clearSuddenMissionGuide();return;}
  if(lessonStep!==null&&state.activeModal){finishLesson();return;}
  if(typeof guided==='function'&&guided()){endGuide();return;}
 }
@@ -9482,7 +9925,7 @@ function showLesson(body){
  if(!card)return;
  const isLast=lessonStep>=steps.length-1;
  const firstTime=!state.featureLessons?.[key];
- const doneLabel=isLast?(firstTime?'완료 (+보석 5) ✓':'확인 ✓'):'다음 ›';
+ const doneLabel=isLast?(firstTime?'완료 ✓':'확인 ✓'):'다음 ›';
  card.hidden=false;
  card.querySelector('small').textContent='사토시 나카모토 · '+(lessonStep+1)+' / '+steps.length;
  card.querySelector('b').textContent=title;
@@ -9498,12 +9941,12 @@ function showLesson(body){
    let ci=0;
    window._sLessonTimer=setInterval(()=>{
     ci++;
-    pEl.innerHTML=msg.slice(0,ci).replace(/\n/g,'<br>');
+    pEl.innerHTML=msg.slice(0,ci).replace(/\n/g,'<br>').replace(/\[([^\]]+)\]/g,'<span class="coach-hl">$1</span>');
     if(ci%4===0&&typeof pcTick==='function'){try{pcInitAudio();pcTick();}catch{}}
     if(ci>=msg.length)clearInterval(window._sLessonTimer);
    },20);
   }else{
-   pEl.innerHTML=msg.replace(/\n/g,'<br>');
+   pEl.innerHTML=msg.replace(/\n/g,'<br>').replace(/\[([^\]]+)\]/g,'<span class="coach-hl">$1</span>');
   }
  }
  requestAnimationFrame(positionLessonCoach);
@@ -9612,11 +10055,11 @@ const STAGE_UNLOCK_LABELS = {
 };
 
 const UNLOCK_LOBBY_GUIDES = {
-  1: { selector: "button[onclick=\"openModal('vip')\"]", modal: 'vip', drawer: false, title: 'VIP인맥 해금!', msg: '방어전 돌파로 [VIP인맥]이 열렸어!\n아래 [VIP인맥]을 눌러 확인해 봐.' },
-  2: { selector: "#left-events button[onclick*=\"'prediction'\"]", modal: 'prediction', drawer: true, title: '예측시장 해금!', msg: '[예측시장]이 새로 열렸어!\n눌러서 POLY를 벌어 보자.' },
-  3: { selector: "button[onclick=\"openModal('guild')\"]", modal: 'guild', drawer: false, title: '아레나·길드 해금!', msg: '[아레나]와 [길드]가 열렸어!\n먼저 아래 [길드]부터 눌러 봐.' },
-  4: { selector: "#left-events button[onclick*=\"'leverage'\"]", modal: 'leverage', drawer: true, title: '선물·길드전 해금!', msg: '[선물·옵션]과 [길드전]이 열렸어!\n눌러서 기능을 확인해 보자.' },
-  5: { selector: "#left-events button[onclick*=\"'mine'\"]", modal: 'mine', drawer: true, title: '메인넷 해금!', msg: '최종 콘텐츠 [메인넷]이 열렸어!\n눌러서 한정판 $CORE를 캐 봐.' }
+  1: { selector: "button[onclick=\"openModal('vip')\"]", modal: 'vip', drawer: false, title: 'VIP 인맥 해금!', msg: '방어전 1단계 돌파를 축하하네!\n[VIP 인맥]이 열렸으니 아래 버튼을\n눌러 전설들을 만나 보게.' },
+  2: { selector: "#left-events button[onclick*=\"'prediction'\"]", modal: 'prediction', drawer: true, title: '예측시장 해금!', msg: '[예측시장]의 문이 열렸군!\n눌러서 시세를 맞히고\n특별 화폐 [POLY]를 모아 보게.' },
+  3: { selector: "button[onclick=\"openModal('guild')\"]", modal: 'guild', drawer: false, title: '아레나·길드 해금!', msg: '[아레나]와 [길드]가 열렸다네!\n길드에 들면 전원 버프가 붙으니\n먼저 아래 [길드]부터 눌러 보게.' },
+  4: { selector: "#left-events button[onclick*=\"'leverage'\"]", modal: 'leverage', drawer: true, title: '선물·길드전 해금!', msg: '[선물·옵션]과 [길드전]이 열렸네!\n큰 수익을 노릴 수 있는\n[선물·옵션]부터 확인해 보게.' },
+  5: { selector: "#left-events button[onclick*=\"'mine'\"]", modal: 'mine', drawer: true, title: '메인넷 해금!', msg: '마침내 최종 관문 [메인넷]이 열렸군!\n눌러서 전 세계 한정판\n[$CORE] 채굴을 시작해 보게.' }
 };
 let activeUnlockTarget = null;
 function clearUnlockLobbyGuide(){
@@ -9650,7 +10093,7 @@ function showUnlockLobbyGuide(){
     if(card){
       card.hidden = false;
       card.querySelector('small').textContent = '사토시 · ' + cfg.title;
-      card.querySelector('p').innerHTML = cfg.msg.replace(/\n/g, '<br>');
+      card.querySelector('p').innerHTML = cfg.msg.replace(/\n/g, '<br>').replace(/\[([^\]]+)\]/g, '<span class="coach-hl">$1</span>');
       const _ca = card.querySelector('.coach-actions');
       if(_ca) _ca.hidden = true;
       const h = card.offsetHeight || 100;
@@ -9755,6 +10198,7 @@ function getDefenseHashMult() {
 }
 
 let defBattle = null;
+let defLowCashPending = false;
 let _msRaf = null;
 let defLastResult = null;
 
@@ -9778,10 +10222,20 @@ function completeInfraMilestone() {
   finishDefenseBattle(true);
 }
 
-function startDefenseBattle() {
+function startDefenseBattle(forceLowCash = false) {
   if (defBattle) return;
   const boss = getDefenseBossDef(getDefenseStage() + 1);
   if (boss.mode === 'infra') { completeInfraMilestone(); return; }
+  if (boss.mode === 'chart' && !forceLowCash) {
+    const recCash = (boss.buyCostUsd || 65) * 18;
+    if ((state.usd || 0) < recCash) {
+      defLowCashPending = true;
+      playSfx('click');
+      renderModalContent('defense');
+      return;
+    }
+  }
+  defLowCashPending = false;
   getMsArtImg(boss.mode);
   defLastResult = null;
   const baseCoinPrice = state.coinPrices?.[boss.coin || 'btc'] || 100;
@@ -9805,9 +10259,13 @@ function startDefenseBattle() {
       const v = 56 - i * 0.45;
       return { o: v + 0.6, c: v, h: v + 1.6, l: v - 1.2, vol: 20 + Math.random() * 25 };
     }),
-    price: 48, // starts safely in the middle; <= 16 = LIQUIDATED, >= 86 = BREAKOUT WIN
+    price: 56, // starts safely above LIQ (16); survive until timeLeft === 0!
     candleAcc: 0,
     sellWave: 0,
+    wavePhase: 'dump',
+    waveTimer: 2.8,
+    waveIdx: 0,
+    waveReason: '',
     // Real Bitcoin Miner / SHA-256 Validator Console state
     nonce: 1048290,
     badTx: null,
@@ -9839,7 +10297,7 @@ function msChartBuyWall() {
   defBattle.spentUsd += cost;
   updateHUD();
 
-  defBattle.price = Math.min(92, defBattle.price + 4.6);
+  defBattle.price = Math.min(92, defBattle.price + 6.5);
   defBattle.buyPressure = Math.min(100, defBattle.buyPressure + 24);
   defBattle.buyPulse = 1.0;
 
@@ -9853,7 +10311,6 @@ function msChartBuyWall() {
   playSfx('click');
   if (typeof vibrateGame === 'function') vibrateGame(8);
   msUpdateOrderbookDom();
-  if (defBattle.price >= 86) finishDefenseBattle(true, false);
 }
 
 function msUpdateOrderbookDom() {
@@ -9968,59 +10425,103 @@ function startMilestoneLoop() {
     defBattle.timeLeft = Math.max(0, defBattle.timeLeft - dt);
 
     if (mode === 'chart') {
-      // Pure cash battle: NO auto-hash lift! Price continuously drops under whale selling!
+      // Theme-specific crash reasons for each stage
+      const stageReasons = {
+        2: ['마운트곡스 85만 BTC 해킹 출금 중단 속보!', '거래소 패닉셀 폭주 · 대량 투매 발생!', '초기 고래 지갑 물량 시장가 덤핑!'],
+        6: ['글로벌 팬데믹 쇼크 · 전 자산 동반 폭락!', '선물 연쇄 강제 청산 도미노 발동!', '시장 유동성 증발 · 마진콜 투매 급증!'],
+        8: ['FTX 파산 위기 · SOL 대규모 청산 개시!', '알라메다 리서치 물량 시장가 투하!', '거래소 뱅크런 · 패닉 출금 사태 확산!'],
+        10: ['양자컴퓨터 해킹 우려 속보 · 공포 매도!', 'AI 빅테크 버블 붕괴 · 기관 대량 투매!', '선물 롱 스퀴즈 · 연쇄 청산 파동!']
+      };
+      const reasons = stageReasons[defBattle.boss.stage] || ['초대형 고래 지갑 거래소 대량 입금!', '공매도 세력 매도벽 폭격 개시!', '패닉셀 연쇄 투매 파동 발생!'];
+
+      // Wave state machine: alternating DUMP wave (2.6~3.5s) <-> CALM breather (1.8~2.4s)
+      defBattle.waveTimer = (defBattle.waveTimer || 0) - dt;
+      if (defBattle.waveTimer <= 0 || !defBattle.waveReason) {
+        if (defBattle.waveReason) {
+          defBattle.wavePhase = defBattle.wavePhase === 'dump' ? 'calm' : 'dump';
+        }
+        if (defBattle.wavePhase === 'dump') {
+          defBattle.waveTimer = 2.6 + Math.random() * 0.9;
+          defBattle.waveReason = reasons[defBattle.waveIdx % reasons.length];
+          defBattle.waveIdx = (defBattle.waveIdx || 0) + 1;
+          defBattle.sellWave = defBattle.waveTimer;
+        } else {
+          defBattle.waveTimer = 1.8 + Math.random() * 0.6;
+          defBattle.waveReason = '매도세 진정 · 숨 고르기 구간 (미리 지지선 보강 가능)';
+          defBattle.sellWave = 0;
+        }
+      }
+
       defBattle.buyPressure = Math.max(0, defBattle.buyPressure - 28 * dt);
       defBattle.buyPulse = Math.max(0, defBattle.buyPulse - 4.5 * dt);
-      const dropRate = defBattle.sellWave > 0 ? 22.0 : 12.5;
-      defBattle.price = Math.max(10, Math.min(94, defBattle.price - dropRate * dt));
+
+      if (defBattle.wavePhase === 'dump') {
+        // Strong dump pressure during active crash wave
+        const dropRate = 11.0 + (defBattle.waveIdx % 3) * 1.5;
+        defBattle.price = Math.max(10, Math.min(92, defBattle.price - dropRate * dt));
+        defBattle.sellWave = Math.max(0.1, defBattle.waveTimer);
+      } else {
+        // Calm breather: gentle natural drift (slight bounce or flat) so player can pre-build support
+        const gentleDrift = Math.sin(performance.now() / 320) * 1.4;
+        defBattle.price = Math.max(18, Math.min(92, defBattle.price + gentleDrift * dt));
+        defBattle.sellWave = 0;
+      }
+
+      const waveEl = document.getElementById('ms-wave-banner');
+      if (waveEl) {
+        const isDump = defBattle.wavePhase === 'dump';
+        if (isDump) {
+          waveEl.className = 'ms-wave-banner dump';
+          waveEl.innerHTML = `<span>📉 ${defBattle.waveReason}</span><span style="font-size:10px;opacity:.9;white-space:nowrap">하락 파동</span>`;
+        } else {
+          waveEl.className = 'ms-wave-banner idle';
+        }
+      }
 
       defBattle.candleAcc += dt;
-      if (defBattle.candleAcc >= 0.40) {
+      if (defBattle.candleAcc >= 0.38) {
         defBattle.candleAcc = 0;
-        const prevC = defBattle.candles[defBattle.candles.length - 1]?.c || 45;
-        const nextC = defBattle.price + (Math.random() - 0.5) * 2.2;
-        const vol = (defBattle.sellWave > 0 ? 68 : 26) + Math.random() * 24;
-        defBattle.candles.push({ o: prevC, c: nextC, h: Math.max(prevC, nextC) + Math.random() * 2.2, l: Math.min(prevC, nextC) - Math.random() * 2.2, vol });
+        const prevC = defBattle.candles[defBattle.candles.length - 1]?.c || 52;
+        const nextC = defBattle.price + (Math.random() - 0.5) * 1.8;
+        const vol = (defBattle.wavePhase === 'dump' ? 72 : 20) + Math.random() * 22;
+        defBattle.candles.push({ o: prevC, c: nextC, h: Math.max(prevC, nextC) + Math.random() * 2.0, l: Math.min(prevC, nextC) - Math.random() * 2.0, vol });
         if (defBattle.candles.length > 22) defBattle.candles.shift();
-        if (defBattle.sellWave <= 0 && Math.random() < 0.32) defBattle.sellWave = 2.3;
         msUpdateOrderbookDom();
       }
-      if (defBattle.sellWave > 0) defBattle.sellWave = Math.max(0, defBattle.sellWave - dt);
 
       const sqBtn = document.getElementById('ms-chart-btn');
       if (sqBtn) {
         const nextCost = defBattle.tapCost;
         if ((state.usd || 0) >= nextCost) {
-          sqBtn.textContent = `매수벽 연타 · ₩${formatUsd(nextCost)}`;
-          sqBtn.className = 'ms-act-btn green';
+          sqBtn.innerHTML = `<span class="ms-tap-badge">${defBattle.wavePhase==='dump'?'🚨 지금 연타해서 방어!':'🛡️ 미리 지지선 끌어올리기'}</span><span class="ms-tap-main">매수벽 방어 · ₩${formatUsd(nextCost)}</span>`;
+          sqBtn.className = 'ms-act-btn green ms-chart-tap-hero';
           sqBtn.disabled = false;
         } else {
-          sqBtn.textContent = '보유 자금 부족 (매수 불가)';
+          sqBtn.innerHTML = `<span class="ms-tap-main">보유 자금 부족 (매수 불가)</span>`;
           sqBtn.className = 'ms-act-btn blue';
           sqBtn.disabled = true;
         }
       }
 
-      // Progress bar reflects distance from Support (16) to Breakout (86)
-      const pct = Math.max(0, Math.min(100, ((defBattle.price - 16) / (86 - 16)) * 100));
+      // Survival progress bar (time survived out of duration)
+      const survPct = Math.max(0, Math.min(100, ((defBattle.duration - defBattle.timeLeft) / Math.max(1, defBattle.duration)) * 100));
+      const safeMargin = Math.max(0, Math.round(((defBattle.price - 16) / 76) * 100));
       const pFill = document.getElementById('ms-prog-fill');
       const pLbl = document.getElementById('ms-prog-lbl');
       const tTxt = document.getElementById('ms-time-txt');
       if (pFill) {
-        pFill.style.width = pct.toFixed(1) + '%';
-        pFill.style.background = pct < 25 ? '#f43f5e' : (pct > 75 ? '#10b981' : '#f59e0b');
+        pFill.style.width = survPct.toFixed(1) + '%';
+        pFill.style.background = safeMargin < 20 ? '#f43f5e' : (defBattle.wavePhase === 'dump' ? '#f59e0b' : '#10b981');
       }
-      if (pLbl) pLbl.textContent = pct < 25 ? `청산 위험 (${pct.toFixed(0)}%)` : `${pct.toFixed(0)}%`;
+      if (pLbl) pLbl.textContent = safeMargin < 20 ? `청산 임박! (여유 ${safeMargin}%)` : `방어 ${survPct.toFixed(0)}% · 여유 ${safeMargin}%`;
       if (tTxt) tTxt.textContent = `${defBattle.timeLeft.toFixed(1)}s`;
 
       drawMilestoneChart();
 
-      // Instant LIQUIDATED if price breaks below Support Line (16)!
+      // Instant LIQUIDATED if price breaks below Liquidation Line (16)!
       if (defBattle.price <= 16) { finishDefenseBattle(false, true); return; }
-      // Instant WIN if price breaks Breakout Line (86)!
-      if (defBattle.price >= 86) { finishDefenseBattle(true, false); return; }
-      // Timeout without reaching Breakout Line = defeat
-      if (defBattle.timeLeft <= 0) { finishDefenseBattle(false, false); return; }
+      // SURVIVAL WIN when timer reaches 0 without being liquidated!
+      if (defBattle.timeLeft <= 0) { finishDefenseBattle(true, false); return; }
     } else if (mode === 'block') {
       defBattle.progress = Math.min(defBattle.maxHp, defBattle.progress + autoHash * dt);
       defBattle.nonce += Math.floor(autoHash * dt * 25 + 19);
@@ -10221,29 +10722,30 @@ function drawMilestoneChart() {
   ctx.strokeStyle = 'rgba(148,163,184,0.16)';
   ctx.beginPath(); ctx.moveTo(0, chartH); ctx.lineTo(W, chartH); ctx.stroke();
 
+  if (defBattle.wavePhase === 'dump' && (defBattle.prepLeft || 0) <= 0) {
+    ctx.fillStyle = 'rgba(244,63,94,0.06)';
+    ctx.fillRect(0, 0, W, chartH);
+  }
   if (defBattle.buyPulse > 0.05) {
     ctx.fillStyle = `rgba(16,185,129,${(defBattle.buyPulse * 0.14).toFixed(3)})`;
     ctx.fillRect(0, 0, W, chartH);
   }
 
   const toY = (v) => chartH - 8 - (v / 100) * (chartH - 18);
-  const yBreak = toY(86);
   const yLiq = toY(16);
 
-  // Red liquidation danger zone below Support Line (16)
-  ctx.fillStyle = 'rgba(244,63,94,0.15)';
+  // Red liquidation danger zone below Liquidation Line (16)
+  ctx.fillStyle = 'rgba(244,63,94,0.18)';
   ctx.fillRect(0, yLiq, W, chartH - yLiq);
 
-  ctx.setLineDash([4, 3]);
-  ctx.strokeStyle = 'rgba(16,185,129,0.82)';
-  ctx.beginPath(); ctx.moveTo(0, yBreak); ctx.lineTo(W, yBreak); ctx.stroke();
-  ctx.strokeStyle = 'rgba(244,63,94,0.92)';
+  ctx.setLineDash([5, 3]);
+  ctx.strokeStyle = 'rgba(244,63,94,0.95)';
+  ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.moveTo(0, yLiq); ctx.lineTo(W, yLiq); ctx.stroke();
   ctx.setLineDash([]);
 
   ctx.font = '800 9.5px system-ui, sans-serif';
-  ctx.fillStyle = '#34d399'; ctx.fillText('▲ 돌파 목표선', 6, yBreak - 4);
-  ctx.fillStyle = '#fb7185'; ctx.fillText('▼ 강제청산 지지선 (LIQ)', 6, yLiq - 4);
+  ctx.fillStyle = '#fb7185'; ctx.fillText('▼ 강제청산 라인 (LIQ) · 이탈 시 실패', 6, yLiq - 5);
   ctx.fillStyle = '#475569'; ctx.fillText('VOL', 6, volTop + 9);
 
   // Candlesticks + Volume
@@ -10439,7 +10941,7 @@ function defenseContent() {
   } else if (!defBattle) {
     const recCash = (boss.buyCostUsd || 65) * 18;
     const shortRule = boss.mode === 'chart'
-      ? '연타로 자금 투입 · 지지선 이탈 시 청산'
+      ? '20초 동안 청산가 이탈 없이 버티세요 · 하락 파동 시 매수벽 방어'
       : '20초 동안 연타로 6개의 블록을 완성하세요';
     const infoRows = boss.mode === 'chart'
       ? `<div class="ms-spec-top"><span>권장 자금</span><span class="mono" style="color:#fbbf24">약 ₩${formatUsd(recCash)}</span></div>
@@ -10460,7 +10962,16 @@ function defenseContent() {
       <div class="ms-rule-line">${shortRule}</div>
       <div class="ms-spec-list">${infoRows}</div>
       ${rewardLine}
-      <button type="button" class="ms-act-btn gold" onclick="startDefenseBattle()">시작하기</button>
+      ${defLowCashPending && boss.mode === 'chart'
+        ? `<div class="ms-lowcash-box">
+             <b>권장 자금보다 보유 자금이 부족해요!</b>
+             <p>내 자금 <span style="color:#fda4af;font-weight:900">₩${formatUsd(state.usd||0)}</span> / 권장 <span style="color:#fbbf24;font-weight:900">약 ₩${formatUsd(recCash)}</span><br>방어 중 자금이 부족하면 청산될 수 있어요. 그래도 도전할까요?</p>
+             <div class="ms-lowcash-acts">
+               <button type="button" class="ms-act-btn blue" style="padding:9px;font-size:12px" onclick="defLowCashPending=false;renderModalContent('defense')">취소</button>
+               <button type="button" class="ms-act-btn gold" style="padding:9px;font-size:12px" onclick="startDefenseBattle(true)">그래도 도전!</button>
+             </div>
+           </div>`
+        : `<button type="button" class="ms-act-btn gold" onclick="startDefenseBattle()">시작하기</button>`}
     </div>`;
   } else {
     let bodyInner = '';
@@ -10471,6 +10982,7 @@ function defenseContent() {
           <div class="ms-cash-box"><small><span>보유 자금</span></small><b id="ms-cash-bal">₩${formatUsd(state.usd)}</b></div>
           <div class="ms-cash-box spent"><small><span>투입액</span><span style="color:#34d399">+25%</span></small><b id="ms-cash-spent">₩${formatUsd(defBattle.spentUsd)}</b></div>
         </div>
+        <div id="ms-wave-banner" class="ms-wave-banner idle"></div>
         <div class="ms-ex-grid" style="position:relative">
           <div id="ms-prep-banner" class="ms-prep-overlay ${(defBattle.prepLeft||0)>0?'':'hidden'}"><div class="ms-prep-num">${Math.ceil(defBattle.prepLeft||3)}</div><div class="ms-prep-sub">아래 매수벽 버튼을 연타할 준비!</div></div>
           <canvas id="msCanvas" width="320" height="232" onpointerdown="msChartBuyWall()"></canvas>
@@ -11213,9 +11725,10 @@ function openModal(type) {
   if(lessonStep===0&&(type==='vip'||type==='empire'))shopDetail='';
   if(type==='era')eraNotes=false;
   if(type==='ranking')fetchGlobalRankings();if(type==='mine')syncGlobalMainnet(true);
+  if(typeof clearSuddenMissionGuide==='function'&&typeof suddenGuideStep!=='undefined'&&suddenGuideStep!==null)clearSuddenMissionGuide();
   document.getElementById('overlay-backdrop').classList.remove('hidden');
   playSfx('open');
-  if(typeof syncArenaBgmMode==='function')syncArenaBgmMode();if(type==='upgrade'&&guided()&&state.guideStep===7)state.upgradeSubTab='miners';renderModalContent(type);if(type==='upgrade')guideDone(7);if(typeof scheduleGuideSync==='function')scheduleGuideSync();
+  if(typeof syncArenaBgmMode==='function')syncArenaBgmMode();if(type==='upgrade')state.upgradeSubTab='miners';renderModalContent(type);if(type==='upgrade')guideDone(5);if(type==='profile')guideDone(10);if(type==='shop')guideDone(12);if(type==='defense'){defLowCashPending=false;guideDone(14);}if(typeof scheduleGuideSync==='function')scheduleGuideSync();
 }
 
 function openDuelHub(){
@@ -11233,7 +11746,7 @@ function switchUpgradeSubTab(sub) {
 function closeModal() {
   if (typeof stopDefenseBattle === 'function') stopDefenseBattle(false);
   window._shopReturnTo=null;storyVipId=null;storyReplyText='';
-  guideDone(10);lessonStep=null;clearLessonCoach();state.activeModal = null;
+  if(state.guideStep===8)guideDone(8);else if(state.guideStep===11)guideDone(11);else if(state.guideStep===13)guideDone(13);lessonStep=null;clearLessonCoach();state.activeModal = null;
   document.getElementById('overlay-backdrop').classList.add('hidden');if(typeof syncArenaBgmMode==='function')syncArenaBgmMode();if(typeof showUnlockLobbyGuide==='function')showUnlockLobbyGuide();
 }
 
@@ -11648,6 +12161,7 @@ function guildHashTick(){
   }
 }
 setInterval(()=>{if(state.activeModal==='war')renderModalContent('war');},3000);
+let warGuideOpen = false;
 function guildContent(tab){
   if(Date.now()-guildLast>5000&&!guildBusy)guildSync();
   if(!guildData)return guildError?safeName(guildError)+' <button onclick="guildSync()">다시 연결</button>':'길드 서버 연결 중… (최초 접속 시 최대 20~30초 소요)';
@@ -11714,7 +12228,6 @@ function guildContent(tab){
         <div><b style="font-size:12px">${safeName(g.name)}</b><div style="font-size:10px;color:#94a3b8">${g.wins||0}승 ${g.losses||0}패 · ${g.members||1}명</div></div></div><b style="color:#38bdf8;font-size:12.5px">${g.rating||1000}점</b></div>`).join('')||'<div style="font-size:11.5px;color:#94a3b8">등록된 길드가 없습니다.</div>'}
   </div>`;
 
-  if(typeof window.warGuideOpen==='undefined') window.warGuideOpen=false;
   const rewardGuideHtml = !warGuideOpen ? '' : `<div class="gld-war-guide">
     <div class="gld-war-guide-hd"><b>주간 길드전 보상 안내</b><span>매주 7일차(일) 정산</span></div>
     <div class="gld-war-tier win">
@@ -11879,26 +12392,44 @@ function claimDailyFreeGems(){
   showToast('무료 보급 수령! 보석 +30 · 아레나 입장권 +1 · 30초 해시 ×2!');
 }
 function getEmergencyCashSpec(era){
-  const curve = [0.12, 0.08, 0.05, 0.035, 0.025, 0.015];
-  const idx = state.eraIndex || 0;
-  const used = Number(state.eraCashBuys?.[idx] || 0);
-  const pct = curve[Math.min(used, curve.length - 1)];
-  const baseGoal = Number.isFinite(era?.nextCostUsd) ? era.nextCostUsd : 5e12;
-  const grant = Math.max(30, Math.floor(baseGoal * pct));
+  const nextStage = (typeof getDefenseStage === 'function' ? getDefenseStage() : 0) + 1;
+  const used = Number(state.eraCashBuys?.[nextStage] || 0);
+  const pct = 0.15;
+  // Stage-accurate USD economic baselines (prevents block stages from leaping to Stage 5/9 cash!)
+  const stageBaseUsd = {
+    1: 240,             // ~₩33.6만 -> 15% = ₩5만
+    2: 1800,            // ~₩252만  -> 15% = ₩38만
+    3: 250000,          // ~₩3.5억  -> 15% = ₩5,250만
+    4: 1200000,         // ~₩16.8억 -> 15% = ₩2.52억
+    5: 750000000,       // ~₩1.05조 -> 15% = ₩1,575억
+    6: 2250000000,      // ~₩3.15조 -> 15% = ₩4,725억
+    7: 20000000000,     // ~₩28조   -> 15% = ₩4.2조
+    8: 2880000000000,   // ~₩4,032조
+    9: 10500000000000,  // ~₩1.47경
+    10: 21600000000000  // ~₩3.02경
+  };
+  let baseGoal = stageBaseUsd[nextStage];
+  if (!baseGoal) {
+    const over = Math.max(1, nextStage - 10);
+    baseGoal = Math.floor(21600000000000 * Math.pow(2.4, over));
+  }
+  const costCurve = [50, 75, 110, 160, 220, 300];
+  const gemCost = costCurve[Math.min(used, costCurve.length - 1)];
+  const grant = Math.max(35, Math.floor(baseGoal * pct));
   const pctLabel = (pct * 100) % 1 === 0 ? String(Math.round(pct * 100)) : (pct * 100).toFixed(1);
-  return { used, pct, pctLabel, grant };
+  return { used, pct, pctLabel, grant, stage: nextStage, gemCost };
 }
 function buyShopBundle(kind){
   const m=calculateMetrics();
   if(kind==='starter'){
-    if((state.gems||0)<80){playSfx('error');showToast('보석 80개가 필요합니다.');return;}
-    state.gems-=80;addGameUsdt(50);state.polyCoins=(state.polyCoins||0)+15;addArenaTickets(3);
+    if((state.gems||0)<130){playSfx('error');showToast('보석 130개가 필요합니다.');return;}
+    state.gems-=130;addGameUsdt(50);state.polyCoins=(state.polyCoins||0)+15;addArenaTickets(3);
     state.shopHashUntil=Math.max(state.shopHashUntil||0,Date.now()+180000);
     playSfx('levelup');saveGame();updateHUD();renderModalContent('shop');
     showToast('초보 성장 팩 구매 완료! +50 USDT · +15 POLY · 3분 해시 ×2');
   }else if(kind==='whale'){
-    if((state.gems||0)<250){playSfx('error');showToast('보석 250개가 필요합니다.');return;}
-    state.gems-=250;addGameUsdt(220);state.trophies=(state.trophies||0)+3;state.polyCoins=(state.polyCoins||0)+40;addArenaTickets(8);
+    if((state.gems||0)<420){playSfx('error');showToast('보석 420개가 필요합니다.');return;}
+    state.gems-=420;addGameUsdt(220);state.trophies=(state.trophies||0)+3;state.polyCoins=(state.polyCoins||0)+40;addArenaTickets(8);
     state.chillUntil=Math.max(state.chillUntil||0,Date.now()+180000);state.temp=22;
     playSfx('levelup');saveGame();updateHUD();renderModalContent('shop');
     showToast('고래 올인원 팩 구매 완료! +220 USDT · +3 · +40 POLY');
@@ -11911,13 +12442,14 @@ function buyShopBundle(kind){
     state.gems-=70;addArenaTickets(10);playSfx('buy');updateHUD();renderModalContent('shop');
     showToast('아레나 입장권 10장 교환 완료!');
   }else if(kind==='cash'){
-    if((state.gems||0)<50){playSfx('error');showToast('보석 50개가 필요합니다.');return;}
     const spec=getEmergencyCashSpec(m.era);
-    state.gems-=50;state.usd=(state.usd||0)+spec.grant;
+    const gCost=spec.gemCost||50;
+    if((state.gems||0)<gCost){playSfx('error');showToast(`보석 ${gCost}개가 필요합니다.`);return;}
+    state.gems-=gCost;state.usd=(state.usd||0)+spec.grant;
     state.eraCashBuys ??= {};
-    state.eraCashBuys[state.eraIndex||0] = spec.used + 1;
+    state.eraCashBuys[spec.stage||1] = spec.used + 1;
     playSfx('buy');saveGame();updateHUD();renderModalContent('shop');
-    showToast(`긴급 운영자금 (${spec.pctLabel}%) +₩${formatUsd(spec.grant)} 지급 완료!`);
+    showToast(`긴급 투자금 +₩${formatUsd(spec.grant)} 지급 완료!`);
   }else if(kind==='gem_poly'){
     if((state.gems||0)<40){playSfx('error');showToast('보석 40개가 필요합니다.');return;}
     state.gems-=40;state.polyCoins=(state.polyCoins||0)+20;
@@ -11925,9 +12457,17 @@ function buyShopBundle(kind){
     showToast('◈ 40 → 20 POLY 교환 완료!');
   }else if(kind==='gem_trophy'){
     if((state.gems||0)<60){playSfx('error');showToast('보석 60개가 필요합니다.');return;}
-    state.gems-=60;state.trophies=(state.trophies||0)+2;
+    state.gems-=60;state.trophies=(state.trophies||0)+4;
     playSfx('buy');saveGame();updateHUD();renderModalContent('shop');
-    showToast('60 → 트로피 2개 교환 완료!');
+    showToast('보석 60 → 트로피 4개 교환 완료!');
+  }else if(kind==='gem_mega_fever'){
+    if((state.gems||0)<95){playSfx('error');showToast('보석 95개가 필요합니다.');return;}
+    state.gems-=95;
+    state.shopHashUntil=Math.max(state.shopHashUntil||0,Date.now()+1800000);
+    state.chillUntil=Math.max(state.chillUntil||0,Date.now()+1800000);
+    state.temp=20;
+    playSfx('levelup');saveGame();updateHUD();renderModalContent('shop');
+    showToast('30분 메가 피버(해시×2 + 급속냉각) 발동!');
   }else if(kind==='gem_poly_lg'){
     if((state.gems||0)<100){playSfx('error');showToast('보석 100개가 필요합니다.');return;}
     state.gems-=100;state.polyCoins=(state.polyCoins||0)+60;
@@ -11957,6 +12497,36 @@ function buyCenterTheme(themeId){
   playSfx('levelup');saveGame();updateHUD();renderModalContent('shop');
   showToast(`[${t.name}] 해금 및 장착 완료!`);
 }
+
+const GEM_UPGRADES = [
+  { id: 'gem_hash_core', name: '다이아몬드 코어 칩', maxLv: 5, costs: [150, 300, 550, 900, 1400], icon: 'shop_hash', desc: (lv) => `레벨당 영구 해시 +25% (현재 +${lv*25}%)` },
+  { id: 'gem_sell_vip',  name: '블랙카드 거래 우대권', maxLv: 5, costs: [200, 400, 700, 1100, 1600], icon: 'shop_cash', desc: (lv) => `레벨당 영구 매도가 +12% (현재 +${lv*12}%)` },
+  { id: 'gem_auto_tap',  name: '오토 터치 드론', maxLv: 1, costs: [300], icon: 'evt_mine', desc: (lv) => lv ? '가동 중 · 2초마다 자동 터치 채굴' : '2초마다 로비 자동 터치 채굴 영구 발동' },
+  { id: 'gem_cool_matrix', name: '영구 초냉각 매트릭스', maxLv: 1, costs: [450], icon: 'shop_cool', desc: (lv) => lv ? '적용 중 · 최대 전력 +30% · 냉각 +40%' : '최대 전력 +30% · 냉각 효율 +40% 영구 적용' }
+];
+function buyGemUpgrade(id){
+  const u = GEM_UPGRADES.find(x => x.id === id);
+  if (!u) return;
+  state.gemUpgrades ??= {};
+  const lv = Number(state.gemUpgrades[id] || 0);
+  if (lv >= u.maxLv) { showToast('이미 최대 레벨입니다!'); return; }
+  const cost = u.costs[lv];
+  if ((state.gems || 0) < cost) { playSfx('error'); showToast(`보석 ${cost}개가 필요합니다.`); return; }
+  state.gems -= cost;
+  state.gemUpgrades[id] = lv + 1;
+  playSfx('levelup');
+  saveGame(); updateHUD(); renderModalContent('shop');
+  showToast(`${u.name} Lv.${lv + 1} 강화 완료!`);
+}
+setInterval(() => {
+  try {
+    if (!state.gemUpgrades?.gem_auto_tap || state.activeModal || (typeof guided === 'function' && guided())) return;
+    const cv = document.getElementById('dcCanvas');
+    if (!cv || cv.width < 20) return;
+    mineAt(cv.width * (0.35 + Math.random() * 0.3), cv.height * (0.4 + Math.random() * 0.25));
+  } catch {}
+}, 2000);
+
 function buyGemPack(gems,priceLabel){
   state.gems=(state.gems||0)+gems;
   playSfx('levelup');saveGame();updateHUD();renderModalContent('shop');
@@ -12035,29 +12605,39 @@ function showMarketBreakingBanner(coinId, title, impactText, isCrash, subText) {
   clearTimeout(_bnbTimer); clearTimeout(_bnbHideTimer);
   _bnbTimer = setTimeout(() => {
     el.classList.remove('show');
-    _bnbHideTimer = setTimeout(() => el.classList.add('hidden'), 220);
-  }, 3000);
+    _bnbHideTimer = setTimeout(() => el.classList.add('hidden'), 260);
+  }, 1650);
 }
 
 const NEWBIE_QUESTS = [
-  // [1단계 티어: 입문 1~10 — 방어전 해금 순서에 맞춘 단계별 성장 동선]
-  { id: 'nq1', tier: '입문', title: '터치 채굴 30회 실행', target: 30, progress: () => Math.max(state.achStats?.clicks || 0, state.totalClicks || 0), rewardText: '보석 15 + ₩3만', go: () => showToast('로비 화면 중앙을 톡톡 눌러 채굴해 보세요!'), grant: () => { state.gems=(state.gems||0)+15; state.usd=(state.usd||0)+22; } },
-  { id: 'nq2', tier: '입문', title: 'USB 블록 이럽터 2대 보유', target: 2, progress: () => state.miners?.usbErupter || 0, rewardText: '보석 20 + ₩5만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+20; state.usd=(state.usd||0)+36; } },
-  { id: 'nq3', tier: '입문', title: '코인 매도 2회 완료', target: 2, progress: () => Math.max(state.vipStats?.sales || 0, state.totalSales || 0, state.daily?.progress?.sell || 0), rewardText: '보석 20 + ₩10만', go: () => openModal('wallet'), grant: () => { state.gems=(state.gems||0)+20; state.usd=(state.usd||0)+72; } },
-  { id: 'nq4', tier: '입문', title: '방어전 Stage 1 돌파 (VIP 해금)', target: 1, progress: () => getEffectiveUnlockStage(), rewardText: '보석 30 + ₩15만', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+30; state.usd=(state.usd||0)+110; } },
-  { id: 'nq5', tier: '입문', title: 'VIP 인맥 친밀도 Lv.1 달성', target: 1, progress: () => Object.values(state.vips || {}).reduce((a, b) => a + (Number(b)||0), 0), rewardText: '보석 35 + ₩30만', go: () => openModal('vip'), grant: () => { state.gems=(state.gems||0)+35; state.usd=(state.usd||0)+220; } },
-  { id: 'nq6', tier: '입문', title: '중고 게이밍 노트북 2대 보유', target: 2, progress: () => state.miners?.laptop || 0, rewardText: '보석 35 + ₩40만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+35; state.usd=(state.usd||0)+290; } },
-  { id: 'nq7', tier: '입문', title: '방어전 Stage 2 돌파 (예측시장 해금)', target: 2, progress: () => getEffectiveUnlockStage(), rewardText: '보석 50 + POLY 5', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+50; state.polyCoins=(state.polyCoins||0)+5; } },
-  { id: 'nq8', tier: '입문', title: '예측시장 1회 참여', target: 1, progress: () => (state.vipStats?.predicts||0)+(state.polyStats?.bets||0)+(state.daily?.progress?.poly||0)+(state.prediction?.open?1:0), rewardText: '보석 45 + POLY 8', go: () => openModal('prediction'), grant: () => { state.gems=(state.gems||0)+45; state.polyCoins=(state.polyCoins||0)+8; } },
-  { id: 'nq9', tier: '입문', title: '방어전 Stage 3 돌파 (아레나·길드 해금)', target: 3, progress: () => getEffectiveUnlockStage(), rewardText: '보석 70 + 트로피 2', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+70; state.trophies=(state.trophies||0)+2; } },
-  { id: 'nq10', tier: '입문', title: '아레나 1판 플레이', target: 1, progress: () => (state.arena?.wins||0)+(state.arena?.losses||0)+(state.daily?.progress?.arena||0), rewardText: '보석 100 + 트로피 3 + USDT 50', go: () => openDuelHub(), grant: () => { state.gems=(state.gems||0)+100; state.trophies=(state.trophies||0)+3; addGameUsdt(50); } },
+  // [1단계 티어: 입문 1~20 — 자금 과지급 방지 & 실용적 성장 미션 밸런스]
+  { id: 'nq1',  tier: '입문', title: '터치 채굴 40회 실행', target: 40, progress: () => Math.max(state.achStats?.clicks || 0, state.totalClicks || 0), rewardText: '보석 15 + ₩1.5만', go: () => showToast('로비 화면 중앙을 톡톡 눌러 채굴해 보세요!'), grant: () => { state.gems=(state.gems||0)+15; state.usd=(state.usd||0)+11; } },
+  { id: 'nq2',  tier: '입문', title: 'USB 미니 채굴기 3대 보유', target: 3, progress: () => state.miners?.usbErupter || 0, rewardText: '보석 15 + ₩2만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+15; state.usd=(state.usd||0)+15; } },
+  { id: 'nq3',  tier: '입문', title: '도지코인(DOGE) 80개 보유', target: 80, progress: () => Math.floor(state.coins?.doge || 0), rewardText: '보석 20 + ₩2.5만', go: () => { selectTargetCoin('doge'); showToast('채굴 코인을 DOGE로 변경했습니다! 채굴해 보세요!'); }, grant: () => { state.gems=(state.gems||0)+20; state.usd=(state.usd||0)+18; } },
+  { id: 'nq4',  tier: '입문', title: '코인 매도 3회 완료', target: 3, progress: () => Math.max(state.vipStats?.sales || 0, state.totalSales || 0, state.daily?.progress?.sell || 0), rewardText: '보석 20 + ₩3만', go: () => openModal('wallet'), grant: () => { state.gems=(state.gems||0)+20; state.usd=(state.usd||0)+22; } },
+  { id: 'nq5',  tier: '입문', title: 'USB 미니 채굴기 6대 보유', target: 6, progress: () => state.miners?.usbErupter || 0, rewardText: '보석 20 + ₩3.5만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+20; state.usd=(state.usd||0)+25; } },
+  { id: 'nq6',  tier: '입문', title: '냉각 설비 3대 이상 설치', target: 3, progress: () => Object.values(state.cooling || {}).reduce((a, b) => a + (Number(b)||0), 0), rewardText: '보석 25 + ₩4만', go: () => { state.upgradeSubTab='cooling'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+25; state.usd=(state.usd||0)+29; } },
+  { id: 'nq7',  tier: '입문', title: '실효 해시 3 H/s 달성', target: 3, progress: () => Math.floor(calculateMetrics().effectiveHash || 0), rewardText: '보석 25 + ₩5만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+25; state.usd=(state.usd||0)+36; } },
+  { id: 'nq8',  tier: '입문', title: '최대 전력 600W 이상 확보', target: 600, progress: () => Math.floor(calculateMetrics().maxPowerW || 0), rewardText: '보석 25 + ₩6만', go: () => { state.upgradeSubTab='power'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+25; state.usd=(state.usd||0)+43; } },
+  { id: 'nq9',  tier: '입문', title: '중고 노트북 2대 보유', target: 2, progress: () => state.miners?.laptop || 0, rewardText: '보석 30 + ₩7만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+30; state.usd=(state.usd||0)+50; } },
+  { id: 'nq10', tier: '입문', title: '실효 해시 5 H/s 달성', target: 5, progress: () => Math.floor(calculateMetrics().effectiveHash || 0), rewardText: '보석 30 + ₩8만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+30; state.usd=(state.usd||0)+58; } },
+  { id: 'nq11', tier: '입문', title: '방어전 Stage 1 돌파 (VIP 해금)', target: 1, progress: () => getEffectiveUnlockStage(), rewardText: '보석 40 + ₩15만', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+40; state.usd=(state.usd||0)+108; } },
+  { id: 'nq12', tier: '입문', title: 'VIP 인맥 친밀도 Lv.1 달성', target: 1, progress: () => Object.values(state.vips || {}).reduce((a, b) => a + (Number(b)||0), 0), rewardText: '보석 40 + ₩20만', go: () => openModal('vip'), grant: () => { state.gems=(state.gems||0)+40; state.usd=(state.usd||0)+145; } },
+  { id: 'nq13', tier: '입문', title: '도지코인(DOGE) 600개 보유', target: 600, progress: () => Math.floor(state.coins?.doge || 0), rewardText: '보석 40 + ₩25만', go: () => { selectTargetCoin('doge'); showToast('채굴 코인을 DOGE로 변경했습니다!'); }, grant: () => { state.gems=(state.gems||0)+40; state.usd=(state.usd||0)+180; } },
+  { id: 'nq14', tier: '입문', title: '중고 노트북 4대 보유', target: 4, progress: () => state.miners?.laptop || 0, rewardText: '보석 45 + ₩30만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+45; state.usd=(state.usd||0)+215; } },
+  { id: 'nq15', tier: '입문', title: '실효 해시 18 H/s 달성', target: 18, progress: () => Math.floor(calculateMetrics().effectiveHash || 0), rewardText: '보석 45 + ₩40만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+45; state.usd=(state.usd||0)+290; } },
+  { id: 'nq16', tier: '입문', title: '그래픽카드 채굴기 2대 보유', target: 2, progress: () => state.miners?.gpuRig || 0, rewardText: '보석 50 + ₩50만', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+50; state.usd=(state.usd||0)+360; } },
+  { id: 'nq17', tier: '입문', title: '방어전 Stage 2 돌파 (예측시장 해금)', target: 2, progress: () => getEffectiveUnlockStage(), rewardText: '보석 60 + POLY 15', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+60; state.polyCoins=(state.polyCoins||0)+15; } },
+  { id: 'nq18', tier: '입문', title: '예측시장 1회 참여', target: 1, progress: () => (state.vipStats?.predicts||0)+(state.polyStats?.bets||0)+(state.daily?.progress?.poly||0)+(state.prediction?.open?1:0), rewardText: '보석 50 + POLY 20', go: () => openModal('prediction'), grant: () => { state.gems=(state.gems||0)+50; state.polyCoins=(state.polyCoins||0)+20; } },
+  { id: 'nq19', tier: '입문', title: '방어전 Stage 3 돌파 (아레나·길드 해금)', target: 3, progress: () => getEffectiveUnlockStage(), rewardText: '보석 75 + 트로피 2', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+75; state.trophies=(state.trophies||0)+2; } },
+  { id: 'nq20', tier: '입문', title: '아레나 1판 플레이', target: 1, progress: () => (state.arena?.wins||0)+(state.arena?.losses||0)+(state.daily?.progress?.arena||0), rewardText: '보석 100 + 트로피 3 + USDT 50', go: () => openDuelHub(), grant: () => { state.gems=(state.gems||0)+100; state.trophies=(state.trophies||0)+3; addGameUsdt(50); } },
 
   // [2단계 티어: 프로 1~10]
-  { id: 'pq1', tier: '프로', title: 'ASIC 앤트마이너 랙 4대 보유', target: 4, progress: () => state.miners?.asicS21 || 0, rewardText: '보석 50 + POLY 10', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+50; state.polyCoins=(state.polyCoins||0)+10; } },
+  { id: 'pq1', tier: '프로', title: '전용 채굴기 4대 보유', target: 4, progress: () => state.miners?.asicS21 || 0, rewardText: '보석 50 + POLY 10', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+50; state.polyCoins=(state.polyCoins||0)+10; } },
   { id: 'pq2', tier: '프로', title: 'VIP 총 친밀도 Lv.5 달성', target: 5, progress: () => Object.values(state.vips || {}).reduce((a, b) => a + (Number(b)||0), 0), rewardText: '보석 60 + POLY 15', go: () => openModal('vip'), grant: () => { state.gems=(state.gems||0)+60; state.polyCoins=(state.polyCoins||0)+15; } },
   { id: 'pq3', tier: '프로', title: '아레나 누적 5승 달성', target: 5, progress: () => state.arena?.wins || 0, rewardText: '보석 60 + 트로피 2', go: () => openDuelHub(), grant: () => { state.gems=(state.gems||0)+60; state.trophies=(state.trophies||0)+2; } },
   { id: 'pq4', tier: '프로', title: '폴리마켓 예측 5회 적중', target: 5, progress: () => Math.max(state.achStats?.polyWins || 0, state.vipStats?.predicts || 0), rewardText: '보석 70 + POLY 20', go: () => openModal('prediction'), grant: () => { state.gems=(state.gems||0)+70; state.polyCoins=(state.polyCoins||0)+20; } },
-  { id: 'pq5', tier: '프로', title: '산업용 수랭 컨테이너 2대 보유', target: 2, progress: () => state.miners?.hydroContainer || 0, rewardText: '보석 70 + USDT 40', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+70; addGameUsdt(40); } },
+  { id: 'pq5', tier: '프로', title: '대형 채굴 컨테이너 2대 보유', target: 2, progress: () => state.miners?.hydroContainer || 0, rewardText: '보석 70 + USDT 40', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+70; addGameUsdt(40); } },
   { id: 'pq6', tier: '프로', title: '실효 해시 50,000 H/s 돌파', target: 50000, progress: () => Math.floor(calculateMetrics().effectiveHash || 0), rewardText: '보석 80 + 트로피 2', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+80; state.trophies=(state.trophies||0)+2; } },
   { id: 'pq7', tier: '프로', title: '악재 방어전 Stage 5 돌파', target: 5, progress: () => getDefenseStage(), rewardText: '보석 80 + USDT 50', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+80; addGameUsdt(50); } },
   { id: 'pq8', tier: '프로', title: '선물·옵션 거래 누적 5회', target: 5, progress: () => (state.vipStats?.levTrades||0)+(state.achStats?.levTrades||0), rewardText: '보석 90 + POLY 25', go: () => openModal('leverage'), grant: () => { state.gems=(state.gems||0)+90; state.polyCoins=(state.polyCoins||0)+25; } },
@@ -12065,7 +12645,7 @@ const NEWBIE_QUESTS = [
   { id: 'pq10', tier: '프로', title: '방어전 Stage 6 격파 (2021 도약)', target: 3, progress: () => state.eraIndex || 0, rewardText: '보석 150 + 트로피 4 + USDT 80', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+150; state.trophies=(state.trophies||0)+4; addGameUsdt(80); } },
 
   // [3단계 티어: 고래 1~10]
-  { id: 'wq1', tier: '고래', title: '하이퍼 AI 클러스터 1대 보유', target: 1, progress: () => state.miners?.aiCluster || 0, rewardText: '보석 120 + USDT 60', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+120; addGameUsdt(60); } },
+  { id: 'wq1', tier: '고래', title: 'AI 슈퍼컴퓨터 1대 보유', target: 1, progress: () => state.miners?.aiCluster || 0, rewardText: '보석 120 + USDT 60', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+120; addGameUsdt(60); } },
   { id: 'wq2', tier: '고래', title: '악재 방어전 Stage 7 돌파', target: 7, progress: () => getDefenseStage(), rewardText: '보석 140 + 트로피 3', go: () => openModal('defense'), grant: () => { state.gems=(state.gems||0)+140; state.trophies=(state.trophies||0)+3; } },
   { id: 'wq3', tier: '고래', title: '실효 해시 1,000,000 H/s 돌파', target: 1000000, progress: () => Math.floor(calculateMetrics().effectiveHash || 0), rewardText: '보석 150 + POLY 40', go: () => { state.upgradeSubTab='miners'; openModal('upgrade'); }, grant: () => { state.gems=(state.gems||0)+150; state.polyCoins=(state.polyCoins||0)+40; } },
   { id: 'wq4', tier: '고래', title: '아레나 레이팅 1,300점 돌파', target: 1300, progress: () => state.arena?.rating || 1000, rewardText: '보석 150 + 트로피 4', go: () => openDuelHub(), grant: () => { state.gems=(state.gems||0)+150; state.trophies=(state.trophies||0)+4; } },
@@ -12082,36 +12662,46 @@ function getNewbieStep() {
   return state.newbieStep;
 }
 
-let _rpbTimer = null;
-function hideRewardBanner() {
+let _rpbTimer = null, _rpbHideTimer = null;
+function hideRewardBanner(instant = false) {
   clearTimeout(_rpbTimer);
+  clearTimeout(_rpbHideTimer);
   const el = document.getElementById('reward-pop-banner');
-  if (el) { el.classList.remove('show'); el.classList.add('hidden'); }
   const bnb = document.getElementById('breaking-news-banner');
-  if (bnb) { bnb.classList.remove('show'); bnb.classList.add('hidden'); }
+  if (instant) {
+    if (el) { el.classList.remove('show'); el.classList.add('hidden'); }
+    if (bnb) { bnb.classList.remove('show'); bnb.classList.add('hidden'); }
+    return;
+  }
+  if (el) el.classList.remove('show');
+  if (bnb) bnb.classList.remove('show');
+  _rpbHideTimer = setTimeout(() => {
+    if (el && !el.classList.contains('show')) el.classList.add('hidden');
+    if (bnb && !bnb.classList.contains('show')) bnb.classList.add('hidden');
+  }, 260);
 }
 function showRewardBanner(title, rewardText, isFail = false) {
   const el = document.getElementById('reward-pop-banner');
   const tEl = document.getElementById('rpb-title');
   const bEl = document.getElementById('rpb-body');
   if (!el || !tEl || !bEl) { showToast(`${title} (${rewardText})`); return; }
+  clearTimeout(_rpbTimer);
+  clearTimeout(_rpbHideTimer);
   el.classList.toggle('rpb-fail', !!isFail);
   tEl.textContent = title || (isFail ? '미션 실패' : '보상 획득!');
   bEl.innerHTML = (typeof curBadgeHtml === 'function') ? curBadgeHtml(rewardText || '') : (rewardText || '');
   el.classList.remove('hidden');
-  requestAnimationFrame(() => el.classList.add('show'));
-  clearTimeout(_rpbTimer);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
   _rpbTimer = setTimeout(() => {
-    el.classList.remove('show');
-    setTimeout(() => el.classList.add('hidden'), 220);
-  }, 2400);
+    hideRewardBanner(false);
+  }, 1200);
 }
 
 function updateNewbieQuestBar() {
   const bar = document.getElementById('newbie-quest-bar');
   if (!bar) return;
   const idx = getNewbieStep();
-  if (idx >= NEWBIE_QUESTS.length || (typeof guided === 'function' && guided())) {
+  if (idx >= NEWBIE_QUESTS.length || (typeof guided === 'function' && guided() && state.guideStep < 9)) {
     bar.classList.add('hidden');
     return;
   }
@@ -12127,9 +12717,11 @@ function updateNewbieQuestBar() {
   const fill = document.getElementById('nq-prog-fill');
   const btn = document.getElementById('nq-btn');
   const tierName = q.tier || '입문';
-  const tierStep = (idx % 10) + 1;
+  const tierItems = NEWBIE_QUESTS.filter(x => (x.tier || '입문') === tierName);
+  const tierTotal = tierItems.length;
+  const tierStep = Math.max(1, tierItems.findIndex(x => x.id === q.id) + 1);
   if (tag) {
-    tag.textContent = ready ? `${tierName} 완료` : `${tierName} ${tierStep}/10`;
+    tag.textContent = ready ? `${tierName} 완료` : `${tierName} ${tierStep}/${tierTotal}`;
     tag.classList.remove('tier-pro', 'tier-whale');
     if (tierName === '프로') tag.classList.add('tier-pro');
     else if (tierName === '고래') tag.classList.add('tier-whale');
@@ -12140,7 +12732,60 @@ function updateNewbieQuestBar() {
   if (rew) rew.innerHTML = '보상 ' + ((typeof curBadgeHtml === 'function') ? curBadgeHtml(q.rewardText) : q.rewardText);
   if (fill) fill.style.width = pct + '%';
   if (btn) btn.textContent = ready ? '보상 받기' : '이동 ▸';
+  if (typeof updateVipReadyCallout === 'function') updateVipReadyCallout();
 }
+let _readyVipId = null;
+const VIP_READY_LINES = {
+  satoshi: '자네, 미션을 마쳤군! 보상을 받으러 오게.',
+  song: '미션 완료! 바로 친밀도를 올려 보자고.',
+  vitalik: '완벽해! 내 미션 보상을 챙겨 가.',
+  cz: '잘했어! 지금 친밀도 레벨을 올릴 수 있어.',
+  musk: '화성 갈 뻔했네! 미션 보상 받으러 와!',
+  saylor: '훌륭한 전략이야! 보상 받으러 오게.',
+  quant: '검증 완료! 친밀도 버프를 받으러 오게.',
+  shayne: '예측 적중! 미션 보상을 받아 가!'
+};
+function findReadyVipMission(){
+  if (getEffectiveUnlockStage() < 1) return null;
+  for (const p of VIP_CONTACTS) {
+    const lv = state.vips?.[p.id] || 0;
+    if (lv >= 10) continue;
+    const coreLocked = !!(p.coreUnlockKey && !state.coreUnlocks?.[p.coreUnlockKey]);
+    const polyLocked = !!(p.polyUnlockKey && !state.polyGear?.[p.polyUnlockKey]);
+    if (state.eraIndex < (p.unlockEra || 0) || coreLocked || polyLocked) continue;
+    const ev = evalVipMission(p.id);
+    if (ev && ev.accepted && ev.done) return p;
+  }
+  return null;
+}
+function updateVipReadyCallout(){
+  const el = document.getElementById('vip-ready-callout');
+  if (!el) return;
+  const inLobby = !state.activeModal && !(typeof guided === 'function' && guided());
+  const readyVip = inLobby ? findReadyVipMission() : null;
+  if (!readyVip) {
+    _readyVipId = null;
+    el.classList.add('hidden');
+    return;
+  }
+  const nqBar = document.getElementById('newbie-quest-bar');
+  const nqVis = nqBar && !nqBar.classList.contains('hidden');
+  el.style.bottom = nqVis ? '88px' : '16px';
+  if (_readyVipId !== readyVip.id || el.classList.contains('hidden')) {
+    _readyVipId = readyVip.id;
+    const imgSrc = PIXEL_ART[readyVip.id] || '';
+    const line = VIP_READY_LINES[readyVip.id] || '미션 완료! 친밀도를 올리러 와!';
+    el.innerHTML = `${imgSrc ? `<img src="${imgSrc}" alt="">` : ''}<div class="vrc-body"><div class="vrc-name">${readyVip.name} · 미션 완료!</div><div class="vrc-msg">${line}</div></div><span class="vrc-go">보상 ▸</span>`;
+    el.classList.remove('hidden');
+  }
+}
+function openReadyVipFromLobby(){
+  const targetId = _readyVipId || findReadyVipMission()?.id || '';
+  if (targetId) shopDetail = targetId;
+  playSfx('open');
+  openModal('vip');
+}
+
 
 function claimNewbieQuest() {
   const idx = getNewbieStep();
@@ -12155,21 +12800,23 @@ function claimNewbieQuest() {
   updateHUD();
   if (state.activeModal === 'daily') renderModalContent('daily');
   const tierName = q.tier || '입문';
-  const tierStep = (idx % 10) + 1;
+  const tierItems = NEWBIE_QUESTS.filter(x => (x.tier || '입문') === tierName);
+  const tierTotal = tierItems.length;
+  const tierStep = Math.max(1, tierItems.findIndex(x => x.id === q.id) + 1);
   if (state.newbieStep >= NEWBIE_QUESTS.length) {
     state.gems = (state.gems || 0) + 500;
     state.trophies = (state.trophies || 0) + 10;
     state.polyCoins = (state.polyCoins || 0) + 100;
     saveGame(); updateHUD();
-    showTierPromoModal('master', '고래 마스터 올클리어!', '모든 30단계 성장 미션을 완벽하게 정복했습니다!', '보석 500 + 트로피 10 + POLY 100', '계속 플레이하기');
-  } else if (tierStep === 10) {
+    showTierPromoModal('master', '고래 마스터 올클리어!', '모든 40단계 성장 미션을 완벽하게 정복했습니다!', '보석 500 + 트로피 10 + POLY 100', '계속 플레이하기');
+  } else if (tierStep === tierTotal) {
     const nextTier = NEWBIE_QUESTS[state.newbieStep]?.tier || '다음';
     if (nextTier === '프로') {
       state.gems = (state.gems || 0) + 150;
       state.trophies = (state.trophies || 0) + 3;
       addArenaTickets(5);
       saveGame(); updateHUD();
-      showTierPromoModal('pro', '입문 졸업 · 프로 티어 승급!', '입문 10단계를 모두 완수해 [프로 미션]이 해금되었습니다!', '보석 150 + 입장권 5 + 트로피 3', '프로 미션 시작하기');
+      showTierPromoModal('pro', '입문 졸업 · 프로 티어 승급!', '입문 20단계를 모두 완수해 [프로 미션]이 해금되었습니다!', '보석 150 + 입장권 5 + 트로피 3', '프로 미션 시작하기');
     } else {
       state.gems = (state.gems || 0) + 300;
       state.trophies = (state.trophies || 0) + 5;
@@ -12753,7 +13400,7 @@ function renderModalContent(expectedModal) {
               ${chip('shop_hash','해시×2 3분')}
             </div>
           </div>
-          <button class="sh2-btn gold" onclick="buyShopBundle('starter')" ${(state.gems||0)<80?'disabled':''}>${cMini('cur_gem')}80 구매</button>
+          <button class="sh2-btn gold" onclick="buyShopBundle('starter')" ${(state.gems||0)<130?'disabled':''}>${cMini('cur_gem')}130 구매</button>
         </div>
 
         <div class="sh2-card gold">
@@ -12771,20 +13418,47 @@ function renderModalContent(expectedModal) {
               ${chip('shop_cool','냉각 3분')}
             </div>
           </div>
-          <button class="sh2-btn gold" onclick="buyShopBundle('whale')" ${(state.gems||0)<250?'disabled':''}>${cMini('cur_gem')}250 구매</button>
+          <button class="sh2-btn gold" onclick="buyShopBundle('whale')" ${(state.gems||0)<420?'disabled':''}>${cMini('cur_gem')}420 구매</button>
         </div>
       </div>
 
-      <div class="sh2-sec-head"><span class="sh2-sec-title-wrap">긴급 운영자금 지원</span><span class="sh2-sec-sub">${m.era.year}년 · ${cashSpec.used+1}회차</span></div>
+      <div class="sh2-sec-head"><span class="sh2-sec-title-wrap">채굴장 긴급 투자금</span><span class="sh2-sec-sub">Stage ${cashSpec.stage||1} · ${cashSpec.used+1}회차</span></div>
       <div class="sh2-vault">
         <div class="sh2-hero-top">
           <div class="sh2-art-frame sm">${sImg('shop_cash')}</div>
           <div style="min-width:0;flex:1">
-            <div class="sh2-card-title">도약 자금 ${cashSpec.pctLabel}% 즉시 수혈</div>
+            <div class="sh2-card-title">방어전 자금 ${cashSpec.pctLabel}% 즉시 지원</div>
             <div class="sh2-card-desc" style="margin-top:2px">지급액 <b style="color:#6ee7b7">+₩${formatUsd(cashGrant)}</b></div>
           </div>
         </div>
-        <button class="sh2-btn sky" onclick="buyShopBundle('cash')" ${(state.gems||0)<50?'disabled':''}>${cMini('cur_gem')}50 → +₩${formatUsd(cashGrant)}</button>
+        <button class="sh2-btn sky" onclick="buyShopBundle('cash')" ${(state.gems||0)<(cashSpec.gemCost||50)?'disabled':''}>${cMini('cur_gem')}${cashSpec.gemCost||50} → +₩${formatUsd(cashGrant)}</button>
+      </div>
+
+      <div class="sh2-sec-head"><span class="sh2-sec-title-wrap">보석 영구 강화 & 부스터</span><span class="sh2-sec-sub">영구 적용</span></div>
+      <div class="sh2-grid-2">
+        ${GEM_UPGRADES.map(u=>{
+          const lv=Number(state.gemUpgrades?.[u.id]||0);
+          const isMax=lv>=u.maxLv;
+          const cost=isMax?0:u.costs[lv];
+          return `<div class="sh2-card ${isMax?'equipped':'sky'}">
+            <div style="display:grid;gap:6px">
+              <div class="sh2-tag-row"><span class="sh2-pill ${isMax?'mint':'sky'}">${isMax?'MAX 달성':u.maxLv>1?`Lv.${lv}/${u.maxLv}`:'영구 해금'}</span></div>
+              <div class="sh2-ex-top"><div class="sh2-art-frame sm">${sImg(u.icon)}</div><div style="min-width:0"><div class="sh2-card-title">${u.name}</div></div></div>
+              <div class="sh2-card-desc">${u.desc(lv)}</div>
+            </div>
+            <button class="sh2-btn ${isMax?'':'sky'}" onclick="buyGemUpgrade('${u.id}')" ${isMax||(state.gems||0)<cost?'disabled':''}>${isMax?'✓ 강화 완료':`${cMini('cur_gem')}${cost.toLocaleString()} 강화`}</button>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="sh2-vault" style="margin-top:8px">
+        <div class="sh2-hero-top">
+          <div class="sh2-art-frame sm">${sImg('shop_hash')}</div>
+          <div style="min-width:0;flex:1">
+            <div class="sh2-card-title">30분 메가 피버 부스터</div>
+            <div class="sh2-card-desc" style="margin-top:2px">30분간 해시 ×2 + 급속냉각 + 즉시 20°C</div>
+          </div>
+        </div>
+        <button class="sh2-btn gold" onclick="buyShopBundle('gem_mega_fever')" ${(state.gems||0)<95?'disabled':''}>${cMini('cur_gem')}95 발동</button>
       </div>`;
     }else if(shopSubTab==='gems'){
       const whaleBg=PIXEL_ART.era_5?`style="background-image:url('${PIXEL_ART.era_5}')"`:'';
@@ -12906,7 +13580,7 @@ function renderModalContent(expectedModal) {
           <button class="sh2-btn violet" onclick="buyShopBundle('gem_poly_lg')" ${(state.gems||0)<100?'disabled':''}>${cMini('cur_gem')}100 교환</button>
         </div>
         <div class="sh2-ex-card">
-          <div class="sh2-ex-top"><div class="sh2-art-frame sm">${sImg('cur_trophy')}</div><div style="min-width:0"><div class="sh2-card-title">트로피 2개</div></div></div>
+          <div class="sh2-ex-top"><div class="sh2-art-frame sm">${sImg('cur_trophy')}</div><div style="min-width:0"><div class="sh2-card-title">트로피 4개</div></div></div>
           <button class="sh2-btn gold" onclick="buyShopBundle('gem_trophy')" ${(state.gems||0)<60?'disabled':''}>${cMini('cur_gem')}60 교환</button>
         </div>
         <div class="sh2-ex-card">
@@ -12998,7 +13672,6 @@ function renderModalContent(expectedModal) {
           <button class="shop-line" role="switch" aria-checked="${isSfxOn()}" onclick="toggleGameSfx()"><b>효과음 (SFX)</b><span class="set-pill ${isSfxOn()?'on':''}">${isSfxOn()?'켜짐':'꺼짐'}</span></button>
           <button class="shop-line" role="switch" aria-checked="${isHapticOn()}" onclick="toggleGameHaptic()"><b>진동 피드백 (햅틱)</b><span class="set-pill ${isHapticOn()?'on':''}">${isHapticOn()?'켜짐':'꺼짐'}</span></button>
           <button class="shop-line" role="switch" aria-checked="${isBgmAutoRotate()}" onclick="toggleBgmAutoRotate()"><b>BGM 3곡 자동 순환</b><span class="set-pill ${isBgmAutoRotate()?'on':''}">${isBgmAutoRotate()?'켜짐':'고정'}</span></button>
-          <button class="shop-line" role="switch" aria-checked="${!state.hideCompanions}" onclick="toggleBuddies()"><b>로비 동료 표시</b><span class="set-pill ${!state.hideCompanions?'on':''}">${state.hideCompanions?'꺼짐':'켜짐'}</span></button>
           <button class="shop-line" role="switch" aria-checked="${isSuddenMissionOn()}" onclick="toggleSuddenMissions();renderModalContent('settings')"><b>돌발 미션 팝업</b><span class="set-pill ${isSuddenMissionOn()?'on':''}">${isSuddenMissionOn()?'켜짐':'꺼짐'}</span></button>
         </div>
         <div class="bgm-track-row">${BGM_TRACKS.map((t,i)=>`<button class="bgm-track-btn ${getBgmTrackIdx()===i?'active':''}" onclick="selectBgmTrack(${i})">${i+1}. ${t.name}</button>`).join('')}</div>
@@ -13062,7 +13735,7 @@ function renderModalContent(expectedModal) {
     const systems = `<div class="u2-stat-strip">
       <div class="u2-stat-cell"><small>해시</small><b id="tele-hash-val" style="color:#67e8f9">${formatHash(m.effectiveHash)}</b></div>
       <div class="u2-stat-cell"><small>온도</small><b id="tele-temp-val" style="color:${state.temp>=85?'#fda4af':'#6ee7b7'}">${state.temp.toFixed(1)}°C</b></div>
-      <div class="u2-stat-cell"><small>전력</small><b id="tele-pwr-val" style="color:${pwrPct>85?'#fda4af':'#a5b4fc'}">${formatWatts(m.usedPowerW)} / ${formatWatts(m.maxPowerW)}</b></div>
+      <div class="u2-stat-cell"><small>전력</small><b id="tele-pwr-val" style="color:${pwrPct>85?'#fda4af':'#a5b4fc'}">${formatWatts(m.usedPowerW)}/${formatWatts(m.maxPowerW)}</b></div>
     </div>`;
     const subTabsHtml = `<div class="u2-toolbar">
       <div class="u2-tabs">
@@ -13670,7 +14343,7 @@ function updateHUD() {
     if(hv){
       hv.textContent=formatHash(m.effectiveHash);
       const pp=Math.min(100,Math.round(100*m.usedPowerW/Math.max(1,m.maxPowerW)));
-      if(pv){pv.textContent=`${formatWatts(m.usedPowerW)} / ${formatWatts(m.maxPowerW)}`;pv.style.color=pp>85?'#fda4af':'#a5b4fc';}
+      if(pv){pv.textContent=`${formatWatts(m.usedPowerW)}/${formatWatts(m.maxPowerW)}`;pv.style.color=pp>85?'#fda4af':'#a5b4fc';}
       if(tv){tv.textContent=`${state.temp.toFixed(1)}°C`;tv.style.color=state.temp>=85?'#fda4af':'#6ee7b7';}
     }
   }
@@ -13684,7 +14357,7 @@ function updateHUD() {
       nPill.firstElementChild.textContent=`📰 ${nl.coinId.toUpperCase()} 특보 (${sec}s) · ${nl.isCrash?'저점매수':'매도+25%'} · 폴리×1.5`;
     }else{nPill.classList.add('hidden');}
   }
-  document.getElementById('pill-power').textContent = `🔌 ${formatWatts(m.usedPowerW)} / ${formatWatts(m.maxPowerW)}`;
+  document.getElementById('pill-power').textContent = `🔌 ${formatWatts(m.usedPowerW)}/${formatWatts(m.maxPowerW)}`;
 
   const tempEl = document.getElementById('pill-temp');
   const overheatBanner = document.getElementById('overheat-banner');
@@ -13768,7 +14441,7 @@ function mainLoop(now) {
   }
 
   if (activeNews) {
-    activeNews.timeLeft -= dt;
+    if (!window._suddenGuidePaused) activeNews.timeLeft -= dt;
     document.getElementById('news-timer').textContent = `${Math.max(0, activeNews.timeLeft).toFixed(1)}s`;
 
     if (activeNews.def.type === 'timing') {
@@ -13904,22 +14577,78 @@ function playPrologue(done){
   pcStartFilm();
 }
 const guideSteps=[
- ['#dcCanvas','반가워! 사토시야','작은 방에서 채굴 제국을 키워 보자!\n핵심 기능만 하나씩 알려줄게.','다음 ›'],
- ['#dcCanvas','직접 채굴하기','가운데 채굴장을 톡톡 눌러 봐!\n누를 때마다 비트코인이 채굴돼.',''],
- ['#hud-coin-card','보유 코인 확인','여기가 내 보유 코인 수량이야.\n캔 코인이 실시간으로 여기에 쌓여.','다음 ›'],
- ['#hud-cash-card','보유 자금 확인','여기는 코인을 팔아 모은 자금이야.\n이 돈으로 채굴기와 설비를 늘려.','다음 ›'],
- ['#target-coin-bar button','채굴 코인 변경','이 버튼으로 캘 코인을 바꿀 수 있어.\n시대가 오르면 새 코인이 열려!','다음 ›'],
- ['.trade-row','빠른 매수 · 매도','여기서 코인을 바로 사고팔 수 있어.\n쌀 때 사고 비쌀 때 팔아 봐!','다음 ›'],
- ['#sell-all','첫 자금 벌기','[전량 매도] 버튼을 눌러 봐!\n캔 코인을 팔아 첫 자금을 벌자.',''],
- ["button[onclick=\"openModal('upgrade')\"]",'자동 채굴 시작','계속 누르기 힘들지?\n[설비강화]에서 채굴기를 사 보자!',''],
- ["button[onclick=\"buyMiner('usbErupter')\"]",'첫 채굴기 구매','[USB 블록 이럽터]를 구매해 봐!\n이제 24시간 자동으로 채굴돼.',''],
- ['.u2-stat-strip','전력 · 온도 관리','위에서 해시·온도·전력을 확인해.\n부족하면 옆 탭에서 증설해 줘!','알겠어 ›'],
- ["button[onclick=\"closeModal()\"]",'채굴장으로 복귀','기초 설비 세팅 완료!\n[✕]를 눌러 로비로 돌아가자.',''],
- ["button[onclick=\"openModal('defense')\"]",'방어전 해금','자금이 모이면 [방어전]에 도전해!\n깰 때마다 새 콘텐츠가 하나씩 열려.','시작하기!']
+ ['#dcCanvas','제네시스 블록','반갑네. 나는 [사토시]라네.\n방 화면을 톡톡 눌러\n첫 [비트코인]을 캐 보게.',''],
+ ['#hud-coin-card','보유 코인','방금 캔 코인이 바로\n여기 [보유 수량]에 쌓이네.\n비쌀 때 팔면 더 크지.','다음 ›'],
+ ['#target-coin-bar button','코인 변경','위 버튼으로 [캘 코인]을\n바꿀 수 있다네.\n새 코인도 곧 열리지.','다음 ›'],
+ ['#sell-all','첫 현금화','이제 현금으로 바꿔 보세.\n노란 [전량 매도]를 눌러\n첫 수익을 챙겨 보게!',''],
+ ['#hud-cash-card','보유 자금','번 돈은 [자금]에 모이네.\n이 돈으로 기계를 늘려\n제국을 세우는 거라네.','다음 ›'],
+ ["button[onclick=\"openModal('upgrade')\"]",'자동화 시작','손으로만 캘 순 없지!\n아래 [설비강화]를 눌러\n자동 채굴기를 사 보세.',''],
+ ["button[onclick=\"buyMiner('usbErupter')\"]",'첫 채굴기','[USB 미니 채굴기]를 사게!\n이제 쉬는 동안에도\n24시간 자동 채굴되네.',''],
+ ['.u2-stat-strip','전기 · 온도','기계가 늘면 [전기·열]도\n함께 올라간다네.\n옆 탭도 같이 증설하게.','알겠어 ›'],
+ ["button[onclick=\"closeModal()\"]",'채굴장 복귀','기초 설비는 끝났군!\n위 [✕] 버튼을 눌러\n채굴장으로 돌아가세.',''],
+ ['#newbie-quest-bar','입문 퀘스트','길이 막막할 땐 아래\n[입문 퀘스트]를 따르게.\n보상이 계속 쏟아지네.','다음 ›'],
+ ['#hud-profile-btn','내 정보','왼쪽 위 [내 정보]를 눌러\n자네의 프로필 화면을\n직접 확인해 보게나.',''],
+ ["button[onclick=\"closeModal()\"]",'프로필 확인','여기서 [닉네임]과 등급을\n확인할 수 있다네.\n[✕]를 눌러 돌아오게.',''],
+ ["button[onclick=\"openModal('shop')\"]",'상점 둘러보기','이제 아래 [상점]을 눌러 보게!\n무료 보급과 특별 상품으로\n성장을 크게 앞당길 수 있지.',''],
+ ["button[onclick=\"closeModal()\"]",'상점 활용법','여기서 [무료 보급]과\n[특별 상점]을 이용할 수 있네.\n[✕]를 눌러 로비로 돌아가세.',''],
+ ["button[onclick=\"openModal('defense')\"]",'방어전 입장','마지막 관문일세!\n아래 [방어전]을 눌러\n직접 확인해 보게나.',''],
+ ['.ms-stage, #modal-body','제국의 시작','[방어전]을 1단계씩 깨면\n[VIP·예측·아레나·선물]과\n[메인넷]이 모두 열리네!','시작하기!']
 ];
 function guided(){return Number.isInteger(state.guideStep)&&!!guideSteps[state.guideStep];}
 let guideTarget=null;
+
+let suddenGuideStep = null, suddenGuideTarget = null;
+const SUDDEN_GUIDE_STEPS = [
+  ['#news-event-card', '돌발 미션!', '시장에 [돌발 미션]이 떴군!\n성공 시 [보너스]를 주지.\n직접 한번 해결해 보게!', '도전하기 ›'],
+  ['#mission-toggle-btn', '미션 끄기', '수고했네! 방해된다면\n오른쪽 아래 [돌발 미션]을\n언제든 끌 수 있다네.', '알겠어 ›']
+];
+function clearSuddenMissionGuide(){
+  suddenGuideStep = null;
+  window._suddenGuidePaused = false;
+  if(suddenGuideTarget){ suddenGuideTarget.classList.remove('guide-lit'); suddenGuideTarget = null; }
+  if(!(typeof guided==='function'&&guided()) && lessonStep===null){
+    const card=document.getElementById('coach'), hand=document.getElementById('guide-hand');
+    if(card) card.hidden = true;
+    if(hand) hand.hidden = true;
+  }
+}
+function paintSuddenMissionGuide(){
+  if(suddenGuideStep === null || !SUDDEN_GUIDE_STEPS[suddenGuideStep]){ clearSuddenMissionGuide(); return; }
+  const [sel, title, detail, btnTxt] = SUDDEN_GUIDE_STEPS[suddenGuideStep];
+  const card = document.getElementById('coach'), hand = document.getElementById('guide-hand');
+  if(!card) return;
+  const el = document.querySelector(sel);
+  if(suddenGuideTarget && suddenGuideTarget !== el) suddenGuideTarget.classList.remove('guide-lit');
+  if(el){ el.classList.add('guide-lit'); suddenGuideTarget = el; }
+  card.hidden = false;
+  card.querySelector('small').textContent = '사토시 · ' + title;
+  card.querySelector('p').innerHTML = detail.replace(/\n/g, '<br>').replace(/\[([^\]]+)\]/g, '<span class="coach-hl">$1</span>');
+  const ca = card.querySelector('.coach-actions'), cb = card.querySelector('.coach-next-btn');
+  if(ca){ ca.hidden = false; if(cb) cb.textContent = btnTxt; }
+  const h = card.offsetHeight || 130;
+  if(el){
+    const r = el.getBoundingClientRect();
+    const x = Math.max(18, Math.min(innerWidth - 18, r.left + r.width * 0.5));
+    const y = Math.max(18, Math.min(innerHeight - 18, r.top + r.height * 0.5));
+    if(hand){ hand.hidden = (suddenGuideStep === 0); hand.style.left = x + 'px'; hand.style.top = y + 'px'; }
+    const top = suddenGuideStep === 0 ? Math.max(14, r.top - h - 18) : Math.max(14, r.top - h - 38);
+    card.style.bottom = 'auto';
+    card.style.top = Math.max(14, Math.min(innerHeight - h - 14, top)) + 'px';
+  }
+}
+function startSuddenMissionGuide(){
+  window._suddenGuidePaused = true;
+  window._waitingSuddenAfterGuide = true;
+  suddenGuideStep = 0;
+  paintSuddenMissionGuide();
+}
+function showSuddenMissionToggleGuide(){
+  window._suddenGuidePaused = false;
+  suddenGuideStep = 1;
+  paintSuddenMissionGuide();
+}
 function handleCoachNext(){
+  if(suddenGuideStep!==null){playSfx('click');if(suddenGuideStep===0){clearSuddenMissionGuide();return;}clearSuddenMissionGuide();return;}
   if(lessonStep!==null&&state.activeModal){nextLesson();return;}
   if(guided()&&guideSteps[state.guideStep]?.[3]){playSfx('click');guideDone(state.guideStep);}
 }
@@ -13927,7 +14656,7 @@ function _clearAllCoach(){if(typeof clearUnlockLobbyGuide==="function")clearUnlo
 function endGuide(){_clearAllCoach();if(practiceRun){location.replace(location.pathname);return;}state.guideStep=guideSteps.length;saveGame();paintGuide();}
 function guideDone(step){
   if(state.guideStep!==step)return;
-  if(step===6){(state.featureLessons||={}).upgrade=true;}
+  if(step===3){(state.featureLessons||={}).upgrade=true;}
   state.guideStep++;saveGame();paintGuide();
   if(!guided()){
     if(!state._satoshiDone){state._satoshiDone=true;state.usd=(state.usd||0)+100;state.gems=(state.gems||0)+20;saveGame();updateHUD();}
@@ -13941,7 +14670,8 @@ function paintGuide(){
  const card=document.getElementById('coach'),hand=document.getElementById('guide-hand');
  if(!guided()){guideTarget?.classList.remove('guide-lit');guideTarget=null;card.hidden=true;hand.hidden=true;return;}
  const [selector,title,detail,nextBtnTxt]=guideSteps[state.guideStep];
- let el=document.querySelector(selector);if(!el||(el.offsetWidth<=0&&selector.startsWith('#target-coin-bar'))){el=document.querySelector('#hud-coin-card');}if(!el)return;
+ if(selector==='#newbie-quest-bar'&&typeof updateNewbieQuestBar==='function')updateNewbieQuestBar();
+ let el=document.querySelector(selector);if(!el||(el.offsetWidth<=0&&selector.startsWith('#target-coin-bar'))){el=document.querySelector('#hud-coin-card');}if(!el||el.offsetWidth<=0){el=document.querySelector('#dcCanvas');}if(!el)return;
  if(guideTarget!==el){guideTarget?.classList.remove('guide-lit');el.classList.add('guide-lit');guideTarget=el;
  if(state.activeModal&&el.closest('#modal-body'))el.scrollIntoView({block:'center'});}
  card.hidden=false;
@@ -13960,12 +14690,12 @@ function paintGuide(){
    let ci=0;
    window._satoshiTypeTimer=setInterval(()=>{
      ci++;
-     pEl.innerHTML=fullMsg.slice(0,ci).replace(/\n/g,'<br>');
+     pEl.innerHTML=fullMsg.slice(0,ci).replace(/\n/g,'<br>').replace(/\[([^\]]+)\]/g,'<span class="coach-hl">$1</span>');
      if(ci%4===0&&typeof pcTick==='function'){try{pcInitAudio();pcTick();}catch{}}
      if(ci>=fullMsg.length){clearInterval(window._satoshiTypeTimer);card.classList.remove('talking');}
    },18);
  }else{
-   pEl.innerHTML=fullMsg.replace(/\n/g,'<br>');
+   pEl.innerHTML=fullMsg.replace(/\n/g,'<br>').replace(/\[([^\]]+)\]/g,'<span class="coach-hl">$1</span>');
  }
  positionGuide();
  scheduleGuideSync();
@@ -13979,15 +14709,18 @@ function positionGuide(){
  const isInfo=!!guideSteps[state.guideStep]?.[3];
  const x=Math.max(18,Math.min(innerWidth-18,r.left+r.width*.5)), y=Math.max(18,Math.min(innerHeight-18,r.top+r.height*.5));
  const hand=document.getElementById('guide-hand');
- const hideHand = state.guideStep === 0;
+ const hideHand = false;
  hand.hidden=hideHand;
  if(!hideHand){hand.style.left=x+'px';hand.style.top=y+'px';}
  const card=document.getElementById('coach'),height=card.offsetHeight||112;
+ const nqEl=document.getElementById('newbie-quest-bar');
+ const nqRect=(nqEl&&!nqEl.classList.contains('hidden'))?nqEl.getBoundingClientRect():null;
+ const safeBottom=(y>innerHeight*0.52&&nqRect&&nqRect.height>0)?Math.min(r.top,nqRect.top):r.top;
  const top=isInfo&&state.guideStep===0
    ? Math.round(innerHeight*0.42)
-   : (y>innerHeight*0.52?Math.max(12,r.top-height-18):Math.min(innerHeight-height-14,r.bottom+42));
+   : (y>innerHeight*0.52?Math.max(14,safeBottom-height-34):Math.min(innerHeight-height-14,r.bottom+42));
  card.style.bottom='auto';
- card.style.top=Math.max(12,Math.min(innerHeight-height-12,top))+'px';
+ card.style.top=Math.max(14,Math.min(innerHeight-height-14,top))+'px';
 }
 window.addEventListener('resize',positionGuide);
 document.addEventListener('scroll',positionGuide,true);

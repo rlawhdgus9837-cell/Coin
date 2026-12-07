@@ -55,7 +55,7 @@ function freshPolymarket() {
     ]
   };
 }
-let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '', polymarket: freshPolymarket(), customCoins: [], coreMarket: { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 } };
+let db = { players: {}, chat: [], guildState: freshGuildState(), accounts: {}, authSecret: '', polymarket: freshPolymarket(), customCoins: [], coreMarket: { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 }, meta: {} };
 let pgPool = null;
 let saveQueued = null;
 
@@ -71,7 +71,7 @@ async function initPersistence() {
       const res = await pgPool.query("SELECT data FROM cct_store WHERE id = 'main'");
       if (res.rows[0]?.data) {
         const d = res.rows[0].data;
-        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '', polymarket: d.polymarket?.markets ? d.polymarket : freshPolymarket(), customCoins: Array.isArray(d.customCoins) ? d.customCoins : [], coreMarket: d.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 } };
+        db = { players: d.players || {}, chat: d.chat || [], guildState: d.guildState || freshGuildState(), accounts: d.accounts || {}, authSecret: d.authSecret || '', polymarket: d.polymarket?.markets ? d.polymarket : freshPolymarket(), customCoins: Array.isArray(d.customCoins) ? d.customCoins : [], coreMarket: d.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 }, meta: d.meta || {} };
       }
       console.log('Loaded persistent state from PostgreSQL');
       return;
@@ -94,7 +94,8 @@ async function initPersistence() {
             authSecret: remote.authSecret || '',
             polymarket: remote.polymarket?.markets ? remote.polymarket : freshPolymarket(),
             customCoins: Array.isArray(remote.customCoins) ? remote.customCoins : [],
-            coreMarket: remote.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 }
+            coreMarket: remote.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 },
+            meta: remote.meta || {}
           };
         }
         console.log('Loaded persistent state from Firebase RTDB');
@@ -108,7 +109,7 @@ async function initPersistence() {
   try {
     if (fs.existsSync(DB_FILE)) {
       const local = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '', polymarket: local.polymarket?.markets ? local.polymarket : freshPolymarket(), customCoins: Array.isArray(local.customCoins) ? local.customCoins : [], coreMarket: local.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 } };
+      db = { players: local.players || {}, chat: local.chat || [], guildState: local.guildState || freshGuildState(), accounts: local.accounts || {}, authSecret: local.authSecret || '', polymarket: local.polymarket?.markets ? local.polymarket : freshPolymarket(), customCoins: Array.isArray(local.customCoins) ? local.customCoins : [], coreMarket: local.coreMarket || { orders: [], trades: [], pendingPayouts: {}, lastPrice: 12 }, meta: local.meta || {} };
     }
   } catch (e) {
     console.error('Local db.json load error:', e.message);
@@ -1516,10 +1517,61 @@ setInterval(() => {
   broadcast({ type: 'presence', online: getOnlineSnapshot(), rankings: getRankings() });
 }, 15000);
 
+
+function migrateTestNicknamesOnce() {
+  db.meta ||= {};
+  if (db.meta.testNicksMigrated) return;
+  const pool = [
+    '비트코인존버', '도지화성행', '사토시제자', '새벽차트러', '이더리움킹',
+    '풀매수장인', '청산은없다', '반감기헌터', '채굴장사장', '해시폭격기',
+    '알트불장러', '김프사냥꾼', '솔라나질주', '리플가즈아', '코린이탈출',
+    '네온채굴단', '블록검증관', '고래추적자', '떡상가보즈아', '존버는승리',
+    '차트읽는곰', '불장마스터', '코인연금술', '야간채굴러', '한강뷰가자',
+    '현물외길', '저점매수왕', '익절타이밍', '메인넷개척', '시드복사기',
+    '비트맥시', '채굴기풀가동', '전기세폭탄', '냉각수장인', '도지아빠',
+    '이더수집가', '선물고수', '아레나챔프', '폴리예언가', '코어수확자',
+    '업비트단타', '새벽물타기', '장투의신', '해시매니아', '크립토헌터'
+  ];
+  // Shuffle pool once
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const usedNames = new Set(Object.values(db.players || {}).map(p => String(p?.name || '').trim()));
+  let poolIdx = 0;
+  let changed = 0;
+  const isDefaultTestNick = (n) => {
+    const s = String(n || '').replace(/\s+/g, '').trim();
+    return !s || s === '초보센터장' || s === '초보채굴장' || s === '센터장';
+  };
+  for (const [uid, p] of Object.entries(db.players || {})) {
+    if (!p || !isDefaultTestNick(p.name)) continue;
+    let pick = '';
+    while (poolIdx < pool.length) {
+      const cand = pool[poolIdx++];
+      if (!usedNames.has(cand)) { pick = cand; break; }
+    }
+    if (!pick) pick = '채굴러' + String(100 + changed);
+    usedNames.add(pick);
+    p.name = pick;
+    if (db.guildState?.memberNames && db.guildState.memberNames[uid]) {
+      db.guildState.memberNames[uid] = pick;
+    }
+    if (db.mainnet?.miners && db.mainnet.miners[uid]) {
+      db.mainnet.miners[uid].name = pick;
+    }
+    changed++;
+  }
+  db.meta.testNicksMigrated = true;
+  saveDb();
+  if (changed > 0) console.log(`[One-Time Launch Prep] Renamed ${changed} test accounts to crypto nicknames.`);
+}
+
 initPersistence().then(() => {
   sanitizeLegacyAiGuilds();
   sanitizeLegacyPlayers();
   backfillPlayersFromAccounts();
+  migrateTestNicknamesOnce();
   setInterval(() => { flushDb().catch(() => {}); }, 30000);
   server.listen(PORT, () => {
     console.log(`Crypto Core Tycoon Server running on port ${PORT} | storage=${getStorageMode()} | dataDir=${DATA_DIR} | players=${Object.keys(db.players).length} | accounts=${Object.keys(db.accounts).length}`);
