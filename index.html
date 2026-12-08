@@ -4,14 +4,14 @@
 <script>
 // Optional private playtest: enable Anonymous Authentication and configure Realtime Database access rules first.
 // Supply the Firebase Web App configuration including apiKey, projectId, appId and databaseURL.
-window.GAME_FILE=true; window.FIREBASE_CONFIG = null;
+window.GAME_FILE=false; window.FIREBASE_CONFIG = null;
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#030508" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>CRYPTO CORE TYCOON (2010–2024 하드코어 리얼 히스토리 에디션)</title>
+  <title>방구석 채굴왕 - 방치형 코인채굴 시뮬레이터</title>
 
   <style>
     * {
@@ -4346,7 +4346,7 @@ header#dashboard button[onclick="openModal('wallet')"]{
     <div class="pc-flash" id="pc-flash"></div>
     <div class="pc-intro-cover" id="pc-intro-cover" onclick="event.stopPropagation()">
       <img src="data:image/webp;base64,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" alt="BTC" style="width:54px;height:54px;image-rendering:pixelated;margin-bottom:12px">
-      <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:0.16em">CRYPTO CORE TYCOON</div>
+      <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:0.16em">방구석 채굴왕</div>
       <h1 style="font-size:22px;font-weight:900;color:#f8fafc;margin-top:6px">2010년 새벽, 마지막 기도</h1>
       <p style="font-size:12.5px;color:#94a3b8;margin-top:8px;line-height:1.55;word-break:keep-all">화면을 터치하며 한 컷씩 감상할 수 있습니다.<br>사운드를 켜고 시작해 보세요.</p>
       <button type="button" class="pc-play-btn" onclick="pcStartFilm()">▶ 사운드와 함께 재생</button>
@@ -4355,9 +4355,12 @@ header#dashboard button[onclick="openModal('wallet')"]{
 </div><div id="auth-gate" class="hidden" role="dialog" aria-modal="true" aria-label="계정 로그인">
   <div class="auth-gate-card">
     <div style="text-align:center;margin-bottom:14px">
-      <div style="font-size:28px;margin-bottom:4px">🪙</div>
-      <h2 style="font-size:18px;font-weight:900;color:#f8fafc;margin:0">CRYPTO CORE TYCOON</h2>
-      <p style="font-size:11.5px;color:#94a3b8;margin-top:4px">한 번 로그인하면 다음 접속부터 자동 로그인됩니다</p>
+      <div style="display:inline-flex;padding:3px;border-radius:18px;background:linear-gradient(135deg,#fbbf24,#38bdf8);box-shadow:0 0 22px rgba(251,191,36,0.35);margin-bottom:8px">
+        <img src="data:image/webp;base64,UklGRnQeAABXRUJQVlA4IGgeAADQWwCdASqAAIAAPi0ShkKhoRBaPXaYGALEtgBlWOB/YOn8p/2n8n/5z+0fybVX+r/g/+tf9j4LdNHQHmJc3f6X80f8r89/8L/wvYj+k/YA/Un/LfcL8Pf66e4v9xvUB/Qv8D/vv6x7xX+7/XL3af1r+/f8z9YPkF/ov9w9bX/sexT/Y/+N7A36yerR/tv/X/l/gl/Zz/2/674CP53/bP+t+f/yAf/b1APQA2Yv7Z+O3mr+L/Kf2T8g/7T/4v9Z8bP8t4P+eP1z9R/5F9gPvP9e/bT+2/u98K/4b8qPxm9qfhj/Cfk38AX47/J/7j/Y/2b/t/7ie4P7VfDF1j+0/7L1BfUf5h/h/8R+4/+H9En+C/Mn3N+uX+e9wD+UfzT/Q/2b9x/8H8S/5Pw0fpP+L/ZH4A/4t/Sf81/ff7z/x/8l///tW/cv9L/jf8d/yP93////b8U/y3+0f7n/Bf5z/w/43///gN/Hv5x/m/7b/lv+9/jP/7/2fup/+fty/ar2HP1e/3P55vDzEpz4CMjoLYycy5JWxI/+JONg4/7e55jZWOz54jOAn6+YU5sRt0xSm8inVB18smNLX2zEbNV7dTA43YHLlswzhofWzy3j640wXBfQJNgBsUfNYp6gsMtpzisZGVKPJpk9ktBRxLK8hrR+j1XlvKwsHFykU8MNvtRmo3uuJEcpRSRsXZ14PntVqdgXeLduEyBCXkRrbye8JPUWM2rbSW6txhSxTnqRqW+AXpqY3j0TUVZxvf26d9FYzUybensKM2rexif/sgi6Nhlo0gGH7QhDrrPkdnEhsz5ytF8T4ou6+YNvNQR+Jm6siXi00H7Jrf3h2YMVG6zixbHeidvhPQx9Q+a5NpZE2yrHmjGhsQANQ10LOS68xHmpLcz80cjMMBsfEYxJ+xtFxZLEqjKFzPDy0Tlv3z2GOluuT/PC5ODkNt6uESSQacUoEaefDGe4S5o3+BFwnoON+g+Xz5HBdly4AAD+/0GpBRwzo8H62z3usQV4Q7KvoZcxBDwNO2rNm+AVrm2p5TVvv0Yx7z2SOPIoYmhCjdnnh3hre5h481LTJNIVajRi+ZTOkXRFb8RP9c95rKkiPgMyV1+9nuCzK/FRcTMXBBD5Fo9EIROR25DNHzgt380JTR38ez/aUVuFssmvbmQYA/xn9J8saoFKUnXBsXFdKmLvyMY+elzNZqVog06QResfu9UXIrXIsJcSQuL0YrEkRUK+M/904uXF87u3+LnArnQ6gWMN2Z06P8GQ1YC2c2l1lsoRZjkT8TpRrFKt1nvYNzqhr2ZvzLqIZSn0eNPHnsKchNNv0XbXIaBqKcL/ftjwfLuAMOPLWzlNrAzcaPnUmTaih/TF6GvrnRUzrt+lPc/8xY6adZI1fd1PSGyCm9buw3vaxXgiZEOO5TjSzY1sxtrERGn9DjNnH+WoBYU6XUOwHPvZ9YceLTBDyxtgxTOGGyP7w0Oz6FuzxylzfpkdVyEyqRLl8dM0TpTCHycFmXyDXkzoHsAC2zLuqsKVoYaXjmAAmQrhLiNVbKVxATNGlXvXlrD0BiAztYH/zE6Cri5WjGGM1gCvOxaUP9zba4Fba3tg/cFYeYX4EkUMsxKOF4yVXGZbei7MO8RKzmuOtQUNe+GokyYPnoF3VCIFKDG0Iv8KPZ27/CGtm3/6Lja1RA1Wbr+RqCAj6TBxTnw8XhBA7OUlxks6T3nr+fb1mD4BZJLiw1vkv81ephd4XBFLFyMCyQ9kUlwTJJiNNaozIY32xbLtpJF9zMeNkbIEagU/CN+G2CHwdnEQqYL+tj41iVTR0L1vmSelC1ryL4cER1UdHl0jyo0sdpzrQuZjSSiavfEiPVTIgOFDA2XAK0ODzNA4/MXvYp06MYW0VNTP/21qvTxCI/FfcK1hC3civNjcjxsOR7nx4lGo9ROu/Yh8BKiCN5NEKsOyOUz57JilA3y4DCwZddlPOltVTYIZYOO83rCfwk7K4h9vGxB03GQfSenHfS7toJzYZ1yLFYZxVnvCen3zhikOQp7maIM6vrkT53CW8quVeM71fERV7SVFyoVPoCiD9CwXeDt+kuxx7Aj+Br6Ovt5ooH7Pl6RU6m3/CUjUIl8Jvqg3vJNgFmlPVF3wIS78lMEksBtweDmKXgBY7+fdvNpRcOMA19K/9VyzSA3lB6aeKtktt/g4yToi9IXMWsQm1g+9glMjFvohyPBU7y47/NW/Cadc8YfG4I9fCSD211pd7dcuaFaMUrAvi+8NJpFcc+mvs9QOOnqcJPb+Ka7yc3SmaFPewcqTfmSf9bIybjh4hK+bx5AY91PYkVpWDEsq++4P/hyug+DfoEVufBiigZcKN0w+wuj5yymP8RO4Dvyl1UC/FOKw0OS2qqFwLMvSNZGDBaVNoe6sE2mI2haaA2qVPDZT+qAweK2We6fYQsP/WHokaEHAorPugytWHF3YRc2HZUzuy0FaYPdeP9XVRSE1ggfqd0CeBqPcWGjl/zhX+kQoEb+XPTR01d6mqLfGNYdeGWVALlc1xQVJ+xodPZbKh/b3W86gsYa9mT+o4moBLAbnMGBXcDW+/d6HeXtQko5LFWrXxCAaKn7fhHooBZiZowy/Cu6/3Issj9mNKTQA1JHagPt9L1z/CGFu1pfxlqS9ro1qE/EKGTodvr01ONqGgbNyzW6s/vl+dDsZgxAM25pK2dEc0MuxjTJeMe/uxQCVnPmvanRDg9WH0UgFvMSlqvQx/xaZGph2fMnr072h1ov7weHnPOAjXLkkWvljrAK+TpswOjJ4FRxCYJlwN0Fg9lg3BgUBcxzWkhbYrr9v+vK8UBrBBK6g4d94vQsYnllwMoejshKeANyioHY2IEP/HuqiHAP/THpPINT6Go3HGAj9H+RmvwhD+MX+6tesOwiaUNLcEQcgR/mI/rpBy5tVeoEpOapMAES0nDdcKZQTfRlk4KLRrSgNxM4rOguCnE2YFV2NUpaH69yK7IXU9etEjFSZA0Q6PGKpN+g3vzRz3EdgrB/lWPQcE5ZQeldYk5bA8eHmC8E3H6OWCJjN/nJcceEgKgv33ORlmKRedkOOB3UaFgTMbMyc2/u5cBdRA5LcRzHU6Eq0bfZKqtNWIVa7CvvxwUYP0YDsb+t/E1U3uyjVkl0OdeUod9+8OWoG8Q9TgLc/vvs0TsWE7SmTLnYYvBN/rrFLvn8CBLMe5K+Q2iQIlKlHjv9XgyJfaPQl0RPx5ea4QqvEzsp35BC96JDJRQ1o1vzeXS9vuQvymw/YFtCDSROOEUCJIZ/qxB+9Zb7vtERwA/ZnW34CadrYrCBLNKjV3P+VigpQuMpt1uqyLH4Bdrgj4CxEIOSTMgR0NQxCNFgoq7vsiswQMYHR9bfb/ARWtZAUs79ElT6BFcdXVrDzGmp2vNL/w40KgdIdy/7LW6spRC3rCRkgcHJ/MUR/QkqoeoAl2y4RaQMUZs4ODLKzMDNNtZPr4CGuhYX3T5wg2YI4BCzBvIVpTuxFinqFDEuclI4ytKh+jGFOxbKPx+pS/MueTaLkMyqqffwO0/UlIpZt5SiR4sWN1b49kx3bq2O25WUp6YE0bsmGpeIqVb9JmZgkxEC6dqzdM+fuBR42tQOlExeHJkybPgostE5y6UHo8bC/QzVQesgKTW1Np5ojRAnjb8GK0ZOJKiGoBuMromS097BIhkx2Xvq2478mDqX9UGaVsPESzGvEW6HyaMKaobkfmOXuK/u1LNezBTLkvwHwv0+nSkC82oWMvFkcw9stvivg9eRKkbcWiyl8v4UavPv12dGGCeuCRrtzTH27spI6JGhlcZYHJ1iYWd3BYMVgQ1ls8cOXGKuWcUfu/sXzzQogFE453IhxLdWtB72YUSUGYquC94SfHbfLm2h/FAQpghPwlR4WOwM0lqnXYyAoMn1w1dIRBqCRv911QOduHT/w0/5u92xw28QTx85pTqpY9iNOgNzQUYTVYGvwHFVxnwZwgBX4pH0dUr14ppE/bsn+e3pt/ug+Ub5AieXTD2zhPtlgqmz9y87tlM9JyLvOAvggvF5dBHmUeDNZ3ecqqeAgNR7u1evswCKk8FyWf9x4IG00JIc4280YXx55/1n4TfMscXSFXsYjzPlqMuHVpzw+MswMyb9wtJPU0L0MCPyw/o/dgw/6XNlQt5nWvWrfeWeGcCsd5o/n2+t1BZLSp/yq97pulzub+m+7TJtvGexIrn3eIVJhth7fSK/+2TN33uMvwytA2DIjgAcH+2MnBSUJ8jtSpCY1aQqQVnsVilFG07ZKV/qI3z7PIg7mce9IvtgoG+Pp8TH/ag8TxFDAaT4H6RYO0QYiCrff1IHId6/zLrXy9Jev3HAAhai/r5QUaXKb0B1pSHXEDMXuXgIylPCBvLHtemDgT0+DlmlxilnLx4d5GByhTWE+EHY5b4/bJjspeIE+96a8HqLMVLaODExXZCPjw9Ah4VlHGGdEI1BSN7XWhAWlnLlDRj85dilHi57OGZ6UmIcPzhxtwbWUHQICcASLYAq95H27yuprLko3TuPBo/0JRT08b5FJRDpbL0NizG2uBzisu6cdy54mNhW2mk575u2gFS8bCk8H5IoOemSGAkXqS7cp93/+N1s56Wtv2tNfh2u+w+Br9Xmt3N7xn/k2F+Pte1SkG62MDVvs6rDqeK5A/GZCXd2KZv6xhcBzjAP1nTpOOS+Bdj8v+gAljHH3Lg67AOgB6d2lNwtt8eV/tPMfXHctorI0MJ20Q2GkOW+GfsHa8yPuq0tFhu8LbRUT+dVXKgaf+zUK62ski5uM/KMKCSJYR1tdOnB2Iqrz8ZHGjyvAjb5c2W/Iu186SXzj5swctqfMi8DRij78NsJoVC02voXdVmJq2+n4PpjpGIonQdNQl2tmu3KosJCUGoChi4hHqlM87KcSVTVjXq7dqQLf7PFVhcmvMFcMDFHkrZfP8Qr67dtf0qypLMS+Obv4xTDPdw19Q4eUYzLJgQZ7pAQLCD+iIrssirFRuBZoJ/B9Pss9pal561v3h+Y5vclHkF3L12Uq6uzseq+DfWiFo4Zlg4NNDK4lgunP5gXydQvve83cNKS0eWPeRGLrOGg/wpdRRu0UjPa1AVdnuhCeVsptzuarKw1WcLjAjCn8ARR95brf2tq8fRn5Gan/ajPg26P9CixozMZmyoyL7WOveQj5beujHM2nOYpVjgJ/sqoJYgVhd0Al0aBRdBs3UO29JKQIZrs/pN8jXYJHJBVEWj+A4l0u5DEBjxAiZATer9BfaDvk2TexickXhzhHRGf3swQUc/63WKvED2ViQR6ylYgQZVB/ieJ5a7P4CQJ0fNd4fJk5OBCnKiciMSkghh5dCDRP6AALy842dObYf1X/BT7Sr1Rhg9j+6KTQekY+ejN5pSpk6N0Ss+rOAtQlk49agflnJum+rLttUJNQtTPsOENh0Y2nlI8zpI0MO9obsSayUIhqT6OnSBk0uKlGQD8CrzrKwufjp/C3WGqVXfsLwJ/tIFvgvWCCg0KI3JkbUeEf3z6DYhl93rY8Yj2o0Hwsm0jEYfrGv+pyarFXy4x+fITKqMbFeHqNoL3L19py6XG36loMwEOWMAWJ3bTKE23MI4uw+bXw8h/xBaQrrve71E1PhSldLIExP7MrWj6GWKzWNgImgAWxiTmuyua1qXRR3+NYZFS6ttv4ueqKt8bx+0Yfh3Y3mlJKWO6cabQpf8H3YSiCjCzf/kkoH/whNvbN5Ndwzd+0YfG7ckOf+hHcSygDJWMrX5QUK1HmmeLP0XWwHeEkjH/dXmwpUyB+faW+Tp0oDXfneoTpviEeuDaVoxfS4j3WYRo6sxlR7W0dMxZ7JqcBh6vrP63c5e3Nyki75pkTHZUs6+tTNV8447LgLj9H9+BxxEZ0jD2WyA5gQkumdmqTuD5J5XBr+WEEStamgb1u5GqevUoy84EwGplLG4irRAUGwkT9ihGBrLxImqcdoABmSr6z+pS0DyZCWHCwFp+tTpJxpSB8HMrTiz7lj4w5aaq2znPOEjzNwf359PLJHegu2aqc8/tZa0bE0YzHMpxaz5jwsmAUIvBTz4Ci4aQcIydo74aCrooZ/VqSzDN9h0JqNF2i/akVDBqX0j+VZaUn6OcmBQWwWJ1DUQgpz9VUJLIb5KEHyRsftPyKqPzzmc1RLOsemsjRT8yRKL+keoALBR9v37m7K/j7VW6YTGsiDxz623Kqa1/6IDK6zO2iMV68XMmaPTjWqN2lLeSH6TWYYj/ZKi7EYBN0R1jLIMb9CGjkuHpuQEp4AJ0at37oCDJ7cXSyIPEDM/npMJFDuwaEHucs7bFptJTvcqmfLj2seOYeUtrEHwWtcbn6377xNJ8/bRZzvJMiTQ2+0sKX1e2PSdd2iOnfTC3XhkunVkFb0Ta/E92DksK0djm60cKbkRsFf6hSzFUM+IyuYZ+AkORhB6x6aI2d5QXw3diyWtvbnXM4pTSS4DG2ue6dKPOoOs3/UhLljip3ZD4iyhu5fDoLuuFWInDhVqXpoEyRIxeSGAoSF74wnizljhsNT0JFYMX4NRgIvYl4GeVnv7ZW9TJlLKnpkJqxDInAaj6XCZsyTxJUovC01n5SUzJh+p8gGAIauSD2QEpae73+hsB21p58nt73TDSp+Oa3gMG8kItRHcDaH7k/SqmpbCAzGsBgSEBP+riWWbCk0Hps/DEXr0F9l2XYppFHaCsBiE8hq9BXItlF+r7hcqWXK67qIYST23Jz6qJ+wOjvN0z706vgfFJjmf5AWtWHPXy1MVQyoL98A6BwiKKOtN5DVjWJwULFriMWw/IzeB0NTYRCDJvZjv1+EhfzhN488fsD5dTyGWFmNnaV4dNITWUentKzuGJdiQv7/SXmumbSdVxfA2Jd8E9CMYVyi8K8HhBb278pDoL/pT//YY3rE8Qn5lLMy6ELwgcVIBX9PUp6f4gs8svD2DoZJHw3Ev/lq9Gpv0GQ5W72qguMhiRH24sQNtVG7h965xACe3kzrHF7RIyh1Gtq19cy61Rpo4w9bNsFemETT7ReBb2TcmC+TJpWKNjRj0Tm9YCSGpdf8E0PVnkFIDWWAkSMkpFJ9w5fSjfEnHgNUKYY3ttyPiVBKlGrzT7UwQWF28wTZgM712x/to/uBp1bzxvfLdkmA1Iz9zQSMFdHEdldLMCx6fvWURnXqXSnyfQlua8lUIlD7mjzyE6puQRoo+sdODIO/x/Y+IWpy93IxWq8fUyHMY8mXWTXCllQvIhzHSK/SwpB8XYC78H5pyn84a5J5cyDLoNcXTIdnittoL2ftr4QOIvXGwK2jd6KpxV07sNlb8SgjB+/1QkrMXzqyjfOnYkaHptOoNBcRIfpzlUx/w47HYowGVuinh64X0oDE4OnjJPrvZsH0MMFqFRlrag0haYzcXBuFLL8cC3EslsW9hWkkO8oXEwAalMdsVZijyg7+KtZjVdirc+iuESWl+qYXPNuPaQ3UKUqWR8jJEtcAjv1Uuy7fYEgIrqTYkoJLeI3P5sA4OSCk6jbVA867k29x6450SZDk+vNuHbwDu0tkkerQ8nxFv2vdn4aWyHKMPvG2AhiiPwapfJIY7nuY7Pb9Fr4WwOgXQC/OOdkg0h6zAUSDHUNgJBjNQk4p6gqvCky1D5+a7pnKfgG2cxk1v2bOGUANMIX7vbYxD8xrUQR2ApCsSPMhyJoXa/dfNAfaveD3xaYQe+7RTUl343RrYFhdqPxAycmrw4ZLVCw0pOSbbGil9n8RkiMJJspWWQ7A9sWUJSmehy6/4DFjyah4sY3QOtyDCgagCHyrYymyu9DWwsy0YTxKdPSgQ7osIFibCE9t3HF9X0upJyTyZTjV3ns6I1uTHuK+2Z36U1C58w87ifT60F1rdGIwYc9Z6nbuTIsltD3Sj8mzBzYvbEWZ3wyYXJkQR/aIQLYz41zNRacsp9zzj+B5ROIUpu0UUxU2LNhcrwHes0BmgIlaleYtiqoFEIF6lb4K6m0ewOXfTjrQC7hG0EURDBot1nZMZDtNmFXinW1APez/5m2n/B2kC2nf5utOCz6sqNxjlqjAYB5vhJM8HilZE7SmvzedHbJn4i/gUrdMuh+k5JUqdwFfqd6GT153PP+FdP+09mn6rlkyi29hpPFU1a/vrLcpiyO0u231+iDnAeyYid4oFIosDuGsUWhDJvtHo6YeVWdH98e77vk/qosA8gZq0AFWwrpwakRsciLL8DB2jwUI2072i70zIAZVTAbqYaDk28bPcpAssQ8ceVfEquxWcC5y8rmfMCsAtmZwC2d3OPJlCz9vhG9/eWP5Nsioo9QWgTnY+kLxd12jW/QdfctarJxEQnNOCPmOLbMvbx8/wpqIoioyt9ROpIgHc2U3oL26Yc5tiDXHVSW0iNaNBPhJq+fKH7L/HWLwsNmgD9F8CyebCkyOgayeWFPmGHj2K6aa1S7WqcIAOmYBVZIg6aLR0VWjLptgoRko74s4AySk0mqFl4F2hHBtGldZFtlYC8doPRfDZAKDzj2EWLFwUkyjh4A2i2d8dPXySalpVUP+VaPBsWW9tY43jFiSj7CCwtZAp3oUxO3FcqU+oPf/Gf+eQaYdh54X1su5T0twd+cWoErvSbKvoa4NwrawVlR0FxRfIlICSKn+/EylEdAM8kKxUfX1dxda7OR44MTlzJI/YD6EgTbEKxVqU5zEtf3y6Xr/RgtvVTYCgrhquJBkBCgY27Ha6kl3IAdKIYAK51ZfNHoVsg0hxVfq+Z8Ucf3l+unVG00trkQxjPvqJTZesoNbeDM7bZbK4Wq8EX1Cn0ooMwwA8bVyLsjfaIqrguWGuSx+TbC6sqWBVdJZc4xFlCoJyo9/cj/0RGt+XqEjLrNoUqm4q2t5VER6fvE/ypBIgcgpiuSWNf55lrmSdXzOf8mrCMduXBU/9wZAoYRyTYBxg2AgD0T9JtCltE7+87iUOfschaSL4AIzW3CeG30bhHPv/qoItWwd7kp9zBmv8sz6T7cih/xY+W37baYFiBwtyaEw5vIaWC25taGTkEJ4lA7T39VQUT2nc4hloE1qlbjdJOOcCcEwsyKJ5MDKfohayXhW9dgr23ufc97jhMNKx4f6iybEt38J5pDkDNHJcz2KufR9WzIk9RYhdygF7rkF6U8ZpZTihcEuhPEyhYPzFpP3gTzSO3cWh2v4rPVxIP29x1iVroegMg4gIiCxljQiz3jugXNEKwMACVb2DwFVBz9aZU83Gq7vH09QS4kPlW2FnVrPsrrA+zL702B9IsLrF70TpbrMwhqb6HLDvL7HyFHaTOdSrnTyybA6re79UBpIZ3bPslOeH/67/iYHnUB/e5SjI/uIKhfMTBw2pub48wW5UwlhP19o7zzT8Gl7Rz1Lk6OV0LABVV0h+un4H0S3JNwZ3jnpmFmYB/OMf6yhDFcMmA7jizR0PQ3DHto9Vg1I5t0U+H45KopO/nFimbRnXb4Ca65bgJ2uLLRGMkgOKkV8Nap4S7jgqSGChVAMBt/WNqnKqaXCZhKG5fP0wIwvXys/0aJl2vPPS/CHt8mc0k2mV2vNrk7dDMIrnb4pAixK0xR47cfdM5ITwb8BqC0oashqDhXnq/y+pVApAlPWe72FS7/TARKTiUMnZOrYfR0UhdQDVKU6QeQdqG+IoGMoedO5PbpLbccjrLo+aCWWQSwn2CDtI+ICY3O6gldyp5PiW0LlCPvyWaahFrq4ItPn06KZk3zK0exqo97loNtLo2oY3SsUgnbrWe74Gm57gyBSGZ0qM8qgw8k1fegy878pJU8qx2sQlf61kcIQhGBqsyyVdj4EeLr90xC1/C36F1fW7loUs98m58OGY+WttflhXxalfCxGtRzHiONrrhnp1pHJnQqkWQJgoV+UWxRFO9d3MkdGoZqmvxv8OCc6HoRTaXdTIfbcSzHLdscLFXN1SiEGe/z5zuBGRQunypIeiw6ufVHDFFwnvaaPFfDXc8PFwbY482H9cbHBWLsFi0H1JM9ArMHXi59i7fUPouxoPwRAsMsS45JAyJEl+j/a97y8WNzot6xPOwTCikAChza1ueZk4lq6DU0y7ohMLF8GRUfiFx39iKTGm9/J4aDxzJLr4YWlIQrnARfOdXuHB8AABqV2sF4FeXyouzfx7p1RLSYszCW2YkVJ5VGa1HhijEUx1P6wpX8HoKTRPb1pVPvxmOdGErYV5I/wgb0MWsSE8irPj/TldvOij5rc+A5q/ogsE+6nb4wcaP9YaliINgLpcg/4usIiKf/b68EL/6BEb/LVr64lZXlDHfXV6zrAWXp5KJWVo3uZ+F2akdfpvWWQf3whoACrwth7i5OnT53ya7qFSH3fEvaiIKtPg/NDf9otkicR/Sdn/YDPkoP2eknkOPQJeAAAA==" alt="방구석 채굴왕" style="width:68px;height:68px;border-radius:15px;image-rendering:pixelated;display:block">
+      </div>
+      <div style="font-size:10px;font-weight:900;color:#38bdf8;letter-spacing:0.1em;margin-bottom:2px">방치형 코인채굴 시뮬레이터</div>
+      <h2 style="font-size:20px;font-weight:900;color:#fde68a;margin:0">방구석 채굴왕</h2>
+      <p id="gate-crypto-quote" style="font-size:11px;color:#cbd5e1;margin-top:6px;line-height:1.45;font-style:italic">“믿지 말고 검증하라.” — 비트코인 격언</p>
     </div>
     <div style="display:grid;gap:8px">
       <input id="gate-username" maxlength="16" placeholder="아이디 (2~16자)" class="save-code-box" style="margin:0;padding:10px 12px;font-size:13px">
@@ -4627,7 +4630,7 @@ header#dashboard button[onclick="openModal('wallet')"]{
     <div class="cyber-panel rounded-2xl p-5 w-full max-w-sm text-center border-2 border-amber-400 shadow-[0_0_50px_rgba(251,191,36,0.45)] space-y-3 modal-animate">
       <div class="text-4xl animate-bounce">👑</div>
       <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px]">
-        CRYPTO CORE TYCOON · HARDCORE TRUE ENDING
+        방구석 채굴왕 · HARDCORE TRUE ENDING
       </div>
       <h3 class="text-base font-black text-white">사토시 나카모토의 유일한 후계자 등극!</h3>
       <p class="text-xs text-slate-200 leading-relaxed">
@@ -6369,7 +6372,7 @@ async function submitAuthForm(mode){
       loadGame();renderCompanions();renderTargetCoinBar();updateHUD();
       showToast(`✅ [${d.username}] 계정 로그인 & 서버 기록 불러오기 완료!`);
     }else{
-      if(!state.nickname||state.nickname==='초보 센터장')state.nickname=d.username;
+      if(!state.nickname||state.nickname===getDefaultMinerNick())state.nickname=d.username;
       saveGame();updateHUD();
       showToast(`✅ [${d.username}] 계정 등록 & 현재 진행 연동 완료!`);
     }
@@ -6449,6 +6452,29 @@ function getMpUid(){
   }catch{return 'u_'+Math.random().toString(36).slice(2,8);}
 }
 const DEFAULT_PROD_SERVER = 'https://coin-6aan.onrender.com';
+function getDefaultMinerNick(){
+  try{
+    let n=localStorage.getItem('cc_default_miner_nick');
+    if(!n||!/^채굴러\d{3}$/.test(n)){
+      n='채굴러'+(100+Math.floor(Math.random()*900));
+      localStorage.setItem('cc_default_miner_nick',n);
+    }
+    return n;
+  }catch{return '채굴러'+(100+Math.floor(Math.random()*900));}
+}
+(function initGateCryptoQuote(){
+  const quotes=[
+    '“믿지 말고 검증하라.” — 비트코인 격언',
+    '“20년 뒤엔 거래량이 엄청나거나, 0이거나.” — 사토시 나카모토',
+    '“비트코인을 실행하는 것은 훌륭한 아이디어다.” — 할 피니',
+    '“가치가 있는 것은 단기 변동성을 이겨낸다.” — 비탈릭 부테린',
+    '“버틸 수 없다면 부자가 될 수 없다.” — 창펑 자오 (CZ)',
+    '“비트코인은 디지털 에너지 네트워크다.” — 마이클 세일러',
+    '“당신의 키가 아니면 당신의 코인이 아니다.” — 안드레아스 안토노풀로스'
+  ];
+  const el=document.getElementById('gate-crypto-quote');
+  if(el) el.textContent=quotes[Math.floor(Math.random()*quotes.length)];
+})();
 function isNativeAppRuntime(){
   try{
     if(window.Capacitor && typeof window.Capacitor.isNativePlatform==='function' && window.Capacitor.isNativePlatform()) return true;
@@ -6600,10 +6626,13 @@ function sendLiveChat(){
   const text=(inp?.value||'').trim().slice(0,80);
   if(!text)return;
   inp.value='';
-  const msg={id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),uid:mpState.uid,name:state.nickname||'센터장',text,ts:Date.now()};
+  const msg={id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),uid:mpState.uid,name:state.nickname||getDefaultMinerNick(),text,ts:Date.now()};
   appendChatMessage(msg);
   if(mpState.ws&&mpState.ws.readyState===1){
     mpState.ws.send(JSON.stringify({type:'chat',msg}));
+  }else if(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl)){
+    fetch(mpState.serverUrl+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(msg)})
+      .then(r=>r.ok?r.json():null).then(d=>{if(d?.chat)d.chat.forEach(appendChatMessage);mpState.httpOk=true;}).catch(()=>{});
   }
   if(mpBc){try{mpBc.postMessage({type:'chat',msg});}catch{}}
 }
@@ -6612,7 +6641,7 @@ function mySyncPayload(){
   const m=calculateMetrics();
   return {
     uid: mpState.uid,
-    name: state.nickname || '초보 센터장',
+    name: state.nickname || getDefaultMinerNick(),
     wealth: Math.floor(state.usd + getTotalPortfolioUsd()),
     eraIndex: state.eraIndex || 0,
     title: getCurrentEra().title,
@@ -6644,7 +6673,14 @@ function syncPlayerHeartbeat(){
     mpState.ws.send(JSON.stringify({type:'sync_player',player:me}));
   }else if(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl)){
     fetch(mpState.serverUrl+'/api/player/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(me)})
-      .then(r=>r.ok?r.json():null).then(d=>{if(d?.rankings){mpState.globalRankings=d.rankings;if(state.activeModal==='ranking')renderModalContent('ranking');}}).catch(()=>{});
+      .then(r=>r.ok?r.json():null).then(d=>{
+        if(!d)return;
+        mpState.httpOk=true;
+        if(d.online)mpState.onlinePlayers=d.online;
+        if(Array.isArray(d.chat))d.chat.forEach(appendChatMessage);
+        if(d.rankings){mpState.globalRankings=d.rankings;if(state.activeModal==='ranking')renderModalContent('ranking');}
+        renderLiveChat();
+      }).catch(()=>{});
   }
   if(mpBc){try{mpBc.postMessage({type:'sync_player',player:me});}catch{}}
   renderLiveChat();
@@ -6661,7 +6697,7 @@ function connectMultiplayer(){
     ws.onopen=()=>{
       mpState.connected=true;
       syncPlayerHeartbeat();
-      ws.send(JSON.stringify({type:'hello',uid:mpState.uid,name:state.nickname||'센터장'}));
+      ws.send(JSON.stringify({type:'hello',uid:mpState.uid,name:state.nickname||getDefaultMinerNick()}));
     };
     ws.onmessage=(ev)=>{
       try{
@@ -6726,7 +6762,7 @@ function requestPvpArenaMatch(){
   const d=state.chartDuel;
   if(!d||!d.id)return;
   if(!consumeArenaTicket()){if(state.activeModal==='arena')renderModalContent('arena');return;}
-  const seeker={uid:mpState.uid,name:state.nickname||'센터장',pick:d.pick,side:d.side,lev:d.lev,rating:state.arena.rating,ts:Date.now()};
+  const seeker={uid:mpState.uid,name:state.nickname||getDefaultMinerNick(),pick:d.pick,side:d.side,lev:d.lev,rating:state.arena.rating,ts:Date.now()};
   // Check if someone is already waiting in BroadcastChannel or server
   const waiting=Object.values(mpState.pvpQueue).find(q=>q.uid!==mpState.uid&&Date.now()-q.ts<30000);
   if(waiting){
@@ -6925,6 +6961,10 @@ function mineAt(x,y) {
   if(targetCoin.id==='btc')state.minedCredit+=minedBonus;
   state.temp = Math.max(20, state.temp - 1.5);
 
+  if (_tapCombo >= 3) {
+    floatingTexts.push({ x, y: Math.max(24, y - 26), text: `🔥 ${_tapCombo} COMBO!`, color: isMegaCrit ? '#fde047' : '#38bdf8', life: 0.55, maxLife: 0.55 });
+    if (_tapCombo % 10 === 0) showToast(`⚡ ${_tapCombo} COMBO! 크리티컬 채굴 발동!`);
+  }
   shockwaves.push({ x, y, radius: 6, maxRadius: isMegaCrit ? 48 : 34, color: isMegaCrit ? '#fde047' : targetCoin.color, life: 0.15, maxLife: 0.15 });
   if (shockwaves.length > 3) shockwaves.splice(0, shockwaves.length - 3);
 
@@ -8225,7 +8265,11 @@ function openPolyBetPicker(kind, id, side){
   renderModalContent();
 }
 
+let _polyBetBusy = false;
 async function confirmPolyBet(kind, id, side) {
+  if (_polyBetBusy) return;
+  _polyBetBusy = true;
+  setTimeout(() => { _polyBetBusy = false; }, 450);
   const isFree = (state.polyCoins || 0) < 1;
   const stake = isFree ? 1 : Math.min(polyStake, Math.max(1, state.polyCoins || 1));
   if (kind === 'coin') {
@@ -8652,7 +8696,7 @@ async function arenaRequest(payload){
     const w = Number(p.arenaWins || 0), l = Number(p.arenaLosses || 0);
     byUid.set(p.uid, {
       uid: p.uid,
-      name: p.name || '초보 센터장',
+      name: p.name || getDefaultMinerNick(),
       me: p.uid === mpState.uid ? 1 : 0,
       score: Math.round(Number(p.arenaRating || 1000)),
       wins: w,
@@ -8661,7 +8705,7 @@ async function arenaRequest(payload){
   }
   byUid.set(mpState.uid, {
     uid: mpState.uid,
-    name: state.nickname || '초보 센터장',
+    name: state.nickname || getDefaultMinerNick(),
     me: 1,
     score: Math.round(Number(state.arena?.rating || 1000)),
     wins: Number(state.arena?.wins || 0),
@@ -8673,22 +8717,15 @@ async function arenaRequest(payload){
     .map((r, i) => ({ ...r, pos: i + 1 }));
   return { rows };
  }
- if(location.protocol==='file:'||window.GAME_FILE){
-  if(payload.action==='prepare'){const deal=historicalDeal();_offlineDuelMem=deal;try{localStorage.setItem('offline_duel',JSON.stringify(deal));}catch{}return hiddenDeal(deal,_safeUuid());}
-  let deal=_offlineDuelMem;if(!deal){try{deal=JSON.parse(localStorage.getItem('offline_duel')||'null');}catch{}}
-  if(!deal){deal=historicalDeal();_offlineDuelMem=deal;}
-  const bot=deal.paths.map(p=>Math.abs((p[24]||100)/(p[20]||100)-1)).reduce((best,v,i,all)=>v>all[best]?i:best,0);
-  return {...deal,...payload,bot,botSide:(deal.paths[bot][24]||100)>=(deal.paths[bot][20]||100)?1:-1};
- }
- let device=localStorage.getItem('guildDevice');
- if(!device){device=_safeUuid();localStorage.setItem('guildDevice',device);}
- const opts={cache:'no-store',headers:{'X-Guild-Device':device}};
+ const baseSrv = (mpState.serverUrl && /^https?:\/\//i.test(mpState.serverUrl)) ? mpState.serverUrl.replace(/\/$/,'') : DEFAULT_PROD_SERVER;
+ const device = mpState.uid || localStorage.getItem('guildDevice') || _safeUuid();
+ const opts={cache:'no-store',credentials:'omit',mode:'cors',headers:{'X-Guild-Device':device}};
  if(payload){opts.method='POST';opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(payload);}
- const r=await fetch('/api/arena',opts);
+ const r=await fetch(baseSrv+'/api/arena',opts);
  if(!r.ok)throw Error('경기 서버에 연결하지 못했어. 다시 눌러 줘.');
  return r.json();
 }
-async function arenaAction(action){ if(typeof trackDailyQuest==='function')trackDailyQuest('arena',1);
+async function arenaAction(action){
  if(arenaBusy)return;
  arenaBusy=true;arenaError='';
  try{
@@ -8696,11 +8733,12 @@ async function arenaAction(action){ if(typeof trackDailyQuest==='function')track
    if(action==='board'){arenaView='board';arenaBoard=await arenaRequest();}
    if(action==='prepare'){
      const r=await arenaRequest({action,name:state.nickname});
-     state.chartDuel={id:r.id,hints:r.hints,metas:r.metas,bars:r.bars,paths:r.paths.map(p=>p.concat(Array(10).fill(p[24]))),pick:0,side:1,lev:1,phase:'select'};
+     state.chartDuel={id:r.id,hints:r.hints,metas:r.metas,bars:r.bars,paths:r.paths.map(p=>p.concat(Array(10).fill(p[24]||p[20]||100))),pick:0,side:1,lev:1,phase:'select'};
      arenaView='fight';saveGame();
    }
    if(action==='commit'&&d?.id&&d.phase==='select'){
      if(!consumeArenaTicket()){arenaBusy=false;if(state.activeModal==='arena')renderModalContent('arena');return;}
+     if(typeof trackDailyQuest==='function')trackDailyQuest('arena',1);
      const result=await arenaRequest({action,id:d.id,pick:d.pick,side:d.side,lev:d.lev});
      Object.assign(d,result,{phase:'running',start:Date.now()});saveGame();
    }
@@ -9012,7 +9050,7 @@ function duelContent(){
   const picking=d.phase==='select';
   const result=d.phase==='done';
   const gap=my-bot;
-  const name=safeName(state.nickname||'센터장');
+  const name=safeName(state.nickname||getDefaultMinerNick());
   const rival=d.rivalName||persona.name;
   const signed=v=>(v>0?'+':'')+v.toFixed(2)+'%';
   const tugPct=Math.max(8,Math.min(92,50+gap*3.2));
@@ -11376,7 +11414,7 @@ function enterCoreEvent(prizeId, count) {
   if (_rfBase) {
     fetch(_rfBase + '/api/event/raffle', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ uid: mpState.uid, name: state.nickname || '센터장', prizeId, count })
+      body: JSON.stringify({ uid: mpState.uid, name: state.nickname || getDefaultMinerNick(), prizeId, count })
     }).catch(() => {});
   }
   showToast(`${prize.title} ${count}회 응모 완료! (누적 ${state.eventEntries[prizeId]}회)`);
@@ -11806,7 +11844,7 @@ async function runGuildRequest(action,values){
         localStorage.setItem('guildDevice',device);
       }catch{}
     }
-    options.headers={...options.headers,'X-Center-Name':encodeURIComponent(state.nickname||'센터장')};
+    options.headers={...options.headers,'X-Center-Name':encodeURIComponent(state.nickname||getDefaultMinerNick())};
     if(device)options.headers={...options.headers,'X-Guild-Device':device};
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
@@ -12394,7 +12432,8 @@ function claimDailyFreeGems(){
 function getEmergencyCashSpec(era){
   const nextStage = (typeof getDefenseStage === 'function' ? getDefenseStage() : 0) + 1;
   const used = Number(state.eraCashBuys?.[nextStage] || 0);
-  const pct = 0.15;
+  const pctCurve = [0.12, 0.08, 0.05, 0.035, 0.025, 0.015];
+  const pct = pctCurve[Math.min(used, pctCurve.length - 1)];
   // Stage-accurate USD economic baselines (prevents block stages from leaping to Stage 5/9 cash!)
   const stageBaseUsd = {
     1: 240,             // ~₩33.6만 -> 15% = ₩5만
@@ -12799,6 +12838,10 @@ function claimNewbieQuest() {
   saveGame();
   updateHUD();
   if (state.activeModal === 'daily') renderModalContent('daily');
+  if (idx === 0) {
+    flashAlpha = 0.55;
+    if (typeof showRewardBanner === 'function') showRewardBanner('🎉 첫 입문 미션 달성!', q.rewardText || '초기 성장 보상이 지급되었습니다!');
+  }
   const tierName = q.tier || '입문';
   const tierItems = NEWBIE_QUESTS.filter(x => (x.tier || '입문') === tierName);
   const tierTotal = tierItems.length;
@@ -13215,7 +13258,7 @@ function renderModalContent(expectedModal) {
   }
   if(state.activeModal==='profile'){
     iconEl.innerHTML=pixelEvt('hud_profile','');titleEl.textContent='내 정보 · 프로필';
-    subEl.textContent=safeName(state.nickname||'초보 센터장')+' · '+m.era.year+'년';
+    subEl.textContent=safeName(state.nickname||getDefaultMinerNick())+' · '+m.era.year+'년';
     const rankInfo=getMyRankInfo();
     const myGuild=guildData?.guilds?.find(g=>g.id===guildData?.guild);
     const auth=getAuthSession();
@@ -13708,7 +13751,7 @@ function renderModalContent(expectedModal) {
       <details class="war-panel">
         <summary style="cursor:pointer;font-size:11px;color:#94a3b8;font-weight:800">고급 설정 (서버 연결)</summary>
         <div style="margin-top:8px">
-          <div class="set-acct-row" style="margin-bottom:6px"><span>서버 상태</span><b style="color:${mpState.connected?'#6ee7b7':'#94a3b8'}">${mpState.connected?'실시간 연결됨':'로컬 모드'}</b></div>
+          <div class="set-acct-row" style="margin-bottom:6px"><span>서버 상태</span><b style="color:${(mpState.connected||mpState.httpOk)?'#6ee7b7':'#94a3b8'}">${(mpState.connected||mpState.httpOk)?'실시간 연결됨':'로컬 모드'}</b></div>
           <div style="display:flex;gap:6px"><input id="mp-server-url" class="save-code-box" style="margin:0;flex:1" value="${mpState.serverUrl||''}" placeholder="https://coin-6aan.onrender.com"><button class="shop-buy-btn mint" onclick="saveServerUrlInput()" style="width:auto;white-space:nowrap">연결</button></div>
         </div>
       </details>
@@ -14672,6 +14715,12 @@ function paintGuide(){
  const [selector,title,detail,nextBtnTxt]=guideSteps[state.guideStep];
  if(selector==='#newbie-quest-bar'&&typeof updateNewbieQuestBar==='function')updateNewbieQuestBar();
  let el=document.querySelector(selector);if(!el||(el.offsetWidth<=0&&selector.startsWith('#target-coin-bar'))){el=document.querySelector('#hud-coin-card');}if(!el||el.offsetWidth<=0){el=document.querySelector('#dcCanvas');}if(!el)return;
+ if(state.activeModal && !el.closest('#overlay-backdrop')){
+   guideTarget?.classList.remove('guide-lit');
+   card.hidden=true;
+   hand.hidden=true;
+   return;
+ }
  if(guideTarget!==el){guideTarget?.classList.remove('guide-lit');el.classList.add('guide-lit');guideTarget=el;
  if(state.activeModal&&el.closest('#modal-body'))el.scrollIntoView({block:'center'});}
  card.hidden=false;
@@ -14842,7 +14891,7 @@ function fileGuildResponse(url,options={}){
  const s=JSON.parse(localStorage.getItem(key)||'null')||{guilds:[],membership:0,round,receipts:{},medals:[],winners:{},vault:{level:1,exp:0,totalUsd:0},warToday:0};
  const data=options.body?JSON.parse(options.body):{},q=new URL(url,'https://practice.invalid').searchParams;
  const m=calculateMetrics();
- const roster=g=>[...(s.membership===g.id?[{uid:'me',nickname:state.nickname||'센터장',leader:true,officer:false,role:'leader',hash:m.effectiveHash||0,contrib:s.contrib||0,me:true,online:true,present:s.check===day}]:[])];
+ const roster=g=>[...(s.membership===g.id?[{uid:'me',nickname:state.nickname||getDefaultMinerNick(),leader:true,officer:false,role:'leader',hash:m.effectiveHash||0,contrib:s.contrib||0,me:true,online:true,present:s.check===day}]:[])];
  const resp=v=>Promise.resolve(Response.json(v));
  if(q.has('profile')){const guild=s.guilds.find(g=>g.id===+q.get('profile'));return resp({guild,members:guild?roster(guild).map(r=>({name:r.nickname,leader:r.leader,hash:r.hash,online:true})):[]});}
  let notice='',donated=null;
@@ -14868,7 +14917,7 @@ function fileGuildResponse(url,options={}){
  return resp({_source:'local',round,end:(round+1)*259200,stock:300,day,guild:s.membership,medals:s.medals,checked:s.check===day,roster:team?roster(team):[],vault:s.vault,donated,notice,war:{dayIndex:dayIdx,dayWeight:wt[dayIdx]||0,weights:wt,myPts:0,oppPts:0,myToday:s.warToday||0,oppToday:Math.max(20,Math.floor((s.warToday||0)*0.7)+15),oppName:'크립토 섀도우단 (AI)',dayWinners:{}},guilds:s.guilds.map(g=>({...g,members:roster(g).length||1}))});
 }
 async function guildFetch(url,opts={}){
-  const hdrs={'X-Guild-Device':mpState.uid,'X-Guild-Nickname':encodeURIComponent(state.nickname||'센터장'),...(opts.headers||{})};
+  const hdrs={'X-Guild-Device':mpState.uid,'X-Guild-Nickname':encodeURIComponent(state.nickname||getDefaultMinerNick()),...(opts.headers||{})};
   const baseSrv = (mpState.serverUrl && /^https?:\/\//i.test(mpState.serverUrl)) ? mpState.serverUrl : DEFAULT_PROD_SERVER;
   const targetUrl = baseSrv.replace(/\/$/,'') + url;
   try{
@@ -14897,7 +14946,7 @@ async function syncGlobalMainnet(force=false){
     const r = await fetch(base + '/api/mainnet/sync', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ uid: mpState.uid || netUid, name: state.nickname || '센터장', hash: dispatchedHash })
+      body: JSON.stringify({ uid: mpState.uid || netUid, name: state.nickname || getDefaultMinerNick(), hash: dispatchedHash })
     });
     if(r.ok){
       const d = await r.json();
@@ -14910,7 +14959,7 @@ async function syncGlobalMainnet(force=false){
           netBook.burned = d.burned || 0;
           netBook.at = d.at;
           if((d.claimedMilli || 0) > 0 && netUid){
-            const me = netUser(netBook, netUid, state.nickname || '센터장');
+            const me = netUser(netBook, netUid, state.nickname || getDefaultMinerNick());
             me.core = (me.core || 0) + d.claimedMilli;
           }
           try{ localStorage.setItem(netKey, JSON.stringify(netBook)); }catch{}
@@ -15042,7 +15091,7 @@ async function netAction(kind='tick',extra={}){
       const prevMyHash = prevMe ? (prevMe.hash || 0) : 0;
       const newMyHash = Math.floor(a.hash || 0);
       if(newMyHash > 0){
-        others.push({ uid: mpState.uid || netUid, name: state.nickname || '센터장', hash: newMyHash });
+        others.push({ uid: mpState.uid || netUid, name: state.nickname || getDefaultMinerNick(), hash: newMyHash });
       }
       others.sort((x, y) => (y.hash||0) - (x.hash||0));
       globalMainnetSnap.topPeers = others.slice(0, 5);
@@ -15232,7 +15281,7 @@ function submitCoreOrderLocal(side, price, qty){
   const p = netBook.people[netUid];
   const lm = ensureLocalP2pMarket();
   const uid = mpState.uid || netUid || 'local';
-  const ownerName = state.nickname || '센터장';
+  const ownerName = state.nickname || getDefaultMinerNick();
   const totalUsdt = price * qty;
   const now = Date.now();
   let remaining = qty, filledQty = 0, filledUsdt = 0;
@@ -15269,7 +15318,10 @@ function submitCoreOrderLocal(side, price, qty){
   else showToast(`${side==='buy'?'매수':'매도'} 지정가 ${qty} CORE @ ${price} USDT 등록 완료`);
 }
 
+let coreOrderBusy = false;
+const coreCancellingOids = new Set();
 async function submitCoreOrder(){
+  if(coreOrderBusy) return;
   if(!netBook||!netBook.people?.[netUid]) return;
   const p = netBook.people[netUid];
   const price = Math.floor(Number(cxPrice) || 0);
@@ -15282,27 +15334,38 @@ async function submitCoreOrder(){
   } else {
     if((p.core||0) < qty * 1000){ showToast(`$CORE가 부족합니다 (${qty} CORE 필요)`); return; }
   }
-  const base=(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl))?mpState.serverUrl:'';
-  if(!base){ submitCoreOrderLocal(cxSide, price, qty); return; }
+  const base=(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl))?mpState.serverUrl:DEFAULT_PROD_SERVER;
+  coreOrderBusy = true;
+  if(cxSide === 'buy') p.usdt = Math.max(0, (p.usdt||0) - totalUsdt);
+  else p.core = Math.max(0, (p.core||0) - qty * 1000);
+  const rollbackEscrow = () => {
+    if(cxSide === 'buy') p.usdt = (p.usdt||0) + totalUsdt;
+    else p.core = (p.core||0) + qty * 1000;
+  };
   try{
     const uid = mpState.uid || netUid;
+    const clientOrderId = 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
     const r = await fetch(base + '/api/core/market/order', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ uid, name: state.nickname || '센터장', side: cxSide, price, qty })
+      body: JSON.stringify({ uid, name: state.nickname || getDefaultMinerNick(), side: cxSide, price, qty, clientOrderId })
     });
     const ct = r.headers.get('content-type') || '';
-    if(!r.ok || !ct.includes('application/json')){
-      submitCoreOrderLocal(cxSide, price, qty);
+    if(!ct.includes('application/json')){
+      rollbackEscrow();
+      showToast('서버 응답 오류가 발생했습니다.');
       return;
     }
     const d = await r.json();
-    if(!d.ok){ showToast(d.error || '주문 등록 실패'); return; }
+    if(!r.ok || !d.ok){
+      rollbackEscrow();
+      showToast(d.error || '주문 등록 실패');
+      return;
+    }
     if(cxSide === 'buy'){
-      p.usdt = Math.max(0, (p.usdt||0) - totalUsdt + (d.usdtRefund||0));
+      if(d.usdtRefund > 0) p.usdt = (p.usdt||0) + d.usdtRefund;
       if(d.filledQty > 0) p.core = (p.core||0) + d.filledQty * 1000;
     } else {
-      p.core = Math.max(0, (p.core||0) - qty * 1000);
       if(d.filledUsdt > 0) p.usdt = (p.usdt||0) + d.filledUsdt;
     }
     try{ localStorage.setItem(netKey, JSON.stringify(netBook)); }catch{}
@@ -15317,28 +15380,19 @@ async function submitCoreOrder(){
       showToast(`${cxSide==='buy'?'매수':'매도'} 지정가 ${qty} CORE @ ${price} USDT 등록 완료`);
     }
   }catch{
-    submitCoreOrderLocal(cxSide, price, qty);
+    rollbackEscrow();
+    showToast('네트워크 연결을 확인한 뒤 다시 시도해 주세요.');
+  }finally{
+    coreOrderBusy = false;
   }
 }
 
 async function cancelCoreOrder(oid){
   if(!netBook||!netBook.people?.[netUid]||!oid) return;
+  if(coreCancellingOids.has(oid)) return;
+  coreCancellingOids.add(oid);
   const p = netBook.people[netUid];
-  const cancelLocal = () => {
-    const lm = ensureLocalP2pMarket();
-    const idx = lm.orders.findIndex(o => o.id === oid);
-    if(idx >= 0){
-      const [rem] = lm.orders.splice(idx, 1);
-      if(rem.side === 'sell') p.core = (p.core||0) + Math.round(rem.remaining * 1000);
-      else p.usdt = (p.usdt||0) + rem.remaining * rem.price;
-      try{ localStorage.setItem(netKey, JSON.stringify(netBook)); }catch{}
-      coreMarketSnap = buildLocalP2pSnap();
-      saveGame(); updateHUD(); renderModalContent('mine');
-      showToast('미체결 주문을 취소하고 잔액을 환불했습니다.');
-    }
-  };
-  const base=(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl))?mpState.serverUrl:'';
-  if(!base){ cancelLocal(); return; }
+  const base=(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl))?mpState.serverUrl:DEFAULT_PROD_SERVER;
   try{
     const uid = mpState.uid || netUid;
     const r = await fetch(base + '/api/core/market/cancel', {
@@ -15347,9 +15401,13 @@ async function cancelCoreOrder(oid){
       body: JSON.stringify({ uid, oid })
     });
     const ct = r.headers.get('content-type') || '';
-    if(!r.ok || !ct.includes('application/json')){ cancelLocal(); return; }
+    if(!ct.includes('application/json')){ showToast('취소 처리 중 서버 오류가 발생했습니다.'); return; }
     const d = await r.json();
-    if(!d.ok){ cancelLocal(); return; }
+    if(!r.ok || !d.ok){
+      showToast(d.error || '이미 취소되었거나 체결된 주문입니다.');
+      syncCoreMarket(true);
+      return;
+    }
     if(d.refund){
       if(d.refund.core > 0) p.core = (p.core||0) + Math.round(d.refund.core * 1000);
       if(d.refund.usdt > 0) p.usdt = (p.usdt||0) + d.refund.usdt;
@@ -15360,7 +15418,9 @@ async function cancelCoreOrder(oid){
     saveGame(); updateHUD(); renderModalContent('mine');
     showToast('미체결 주문을 취소하고 잔액을 환불했습니다.');
   }catch{
-    cancelLocal();
+    showToast('네트워크 연결을 확인한 뒤 다시 시도해 주세요.');
+  }finally{
+    coreCancellingOids.delete(oid);
   }
 }
 
@@ -15419,13 +15479,15 @@ async function mintCustomCoin(){
   const ticker=(document.getElementById('cc-ticker')?.value||ccDraftTicker||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   const symbol=(document.getElementById('cc-sym')?.value||ccDraftSym||'🪙').trim()||'🪙';
   if(!/^[가-힣a-zA-Z0-9 ]{2,8}$/.test(name)||ticker.length<2){showToast('코인 이름은 한글/영문 2~8자, 티커는 영문 2~5자로 입력하세요!');return;}
-  let mintedEntry={ownerName:state.nickname||'센터장',name,ticker,symbol,ts:Date.now()};
+  if(window._mintCoinBusy)return;
+  window._mintCoinBusy=true;
+  let mintedEntry={ownerName:state.nickname||getDefaultMinerNick(),name,ticker,symbol,ts:Date.now()};
   try{
     const base=(mpState.serverUrl&&/^https?:\/\//i.test(mpState.serverUrl))?mpState.serverUrl:'';
     const r=await fetch(base+'/api/core/mint-coin',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({uid:mpState.uid||'anon',ownerName:state.nickname||'센터장',name,ticker,symbol})
+      body:JSON.stringify({uid:mpState.uid||'anon',ownerName:state.nickname||getDefaultMinerNick(),name,ticker,symbol})
     });
     const d=await r.json();
     if(!d.ok){showToast(d.error||'발행 실패');return;}
@@ -15433,7 +15495,7 @@ async function mintCustomCoin(){
     mintedEntry=d.coin||mintedEntry;
   }catch{
     customCoinsList.push(mintedEntry);
-  }
+  }finally{window._mintCoinBusy=false;}
   p.core-=1500000; netBook.burned=(netBook.burned||0)+1500000;
   state.myCustomCoin=mintedEntry;
   ccDraftName=''; ccDraftTicker=''; ccDraftSym='🪙';
@@ -15933,7 +15995,7 @@ function initializeGame() {
     function startMining() {
       if (startButton.disabled) return;
       startButton.disabled = true;
-      state.nickname = input.value.trim().slice(0,12) || "초보 센터장";
+      state.nickname = input.value.trim().slice(0,12) || getDefaultMinerNick();
       dialog.close();
       begin();
       state.guideStep=0;saveGame();paintGuide();

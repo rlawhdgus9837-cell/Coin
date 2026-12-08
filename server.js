@@ -197,7 +197,7 @@ function backfillPlayersFromAccounts() {
     const sd = acct.saveData || {};
     const existing = db.players[acct.uid];
     const sdWealth = Math.floor(Number(sd.usd || 0));
-    const nick = sd.nickname || acct.username || existing?.name || '초보 센터장';
+    const nick = (sd.nickname && sd.nickname !== '초보 센터장') ? sd.nickname : (acct.username || (existing?.name && existing.name !== '초보 센터장' ? existing.name : ('채굴러' + (100 + Math.floor(Math.random() * 900)))));
     if (!existing) {
       db.players[acct.uid] = {
         uid: acct.uid,
@@ -790,8 +790,114 @@ app.get('/privacy', (req, res) => {
 </html>`);
 });
 
+const _rateMap = new Map();
+const _idempMap = new Map();
+function checkRateLimit(key, minMs = 450) {
+  const now = Date.now();
+  const prev = _rateMap.get(key) || 0;
+  if (now - prev < minMs) return false;
+  _rateMap.set(key, now);
+  if (_rateMap.size > 5000) {
+    for (const [k, ts] of _rateMap) { if (now - ts > 60000) _rateMap.delete(k); }
+  }
+  return true;
+}
+function getIdemp(key) {
+  if (!key) return null;
+  const hit = _idempMap.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.ts > 60000) { _idempMap.delete(key); return null; }
+  return hit.res;
+}
+function setIdemp(key, resObj) {
+  if (!key) return;
+  _idempMap.set(key, { ts: Date.now(), res: resObj });
+  if (_idempMap.size > 2000) {
+    const now = Date.now();
+    for (const [k, v] of _idempMap) { if (now - v.ts > 60000) _idempMap.delete(k); }
+  }
+}
+
 app.get('/api/ranking', (req, res) => {
   res.json({ rankings: getRankings(), online: getOnlineSnapshot() });
+});
+app.get('/api/rankings', (req, res) => {
+  res.json({ ok: true, rankings: getRankings(), online: getOnlineSnapshot() });
+});
+app.get('/api/chat', (req, res) => {
+  res.json({ ok: true, chat: (db.chat || []).slice(-40), online: getOnlineSnapshot() });
+});
+app.post('/api/chat', (req, res) => {
+  const b = req.body || {};
+  const uid = String(b.uid || 'anon');
+  if (!checkRateLimit(`chat:${uid}`, 500)) {
+    return res.status(429).json({ ok: false, error: '잠시 후 다시 입력해 주세요.' });
+  }
+  const text = String(b.text || '').trim().slice(0, 80);
+  if (!text) return res.status(400).json({ ok: false, error: '메시지를 입력해 주세요.' });
+  const rawN = String(b.name || '').trim();
+  const name = (!rawN || rawN === '초보 센터장' || rawN === '센터장') ? '채굴러' : rawN.slice(0, 12);
+  const clean = { id: b.id || ('c_' + Date.now()), uid, name, text, ts: Date.now() };
+  db.chat ||= [];
+  db.chat.push(clean);
+  if (db.chat.length > 80) db.chat.shift();
+  saveDb();
+  broadcast({ type: 'chat', msg: clean });
+  res.json({ ok: true, msg: clean, chat: db.chat.slice(-40) });
+});
+
+const _arenaDeals = new Map();
+function buildArenaPaths() {
+  const metas = [
+    { ticker: 'LMN', name: '루멘', year: '2021', event: '변동성 돌파' },
+    { ticker: 'VGA', name: '베가', year: '2022', event: '유동성 랠리' },
+    { ticker: 'ORB', name: '오르빗', year: '2024', event: '기관 수급 급등' }
+  ];
+  const hints = ['단기 이평선 돌파 신호', '거래량 급증 박스권', '변동성 확대 구간'];
+  const paths = [0, 1, 2].map(() => {
+    let m = (Math.random() - 0.5) * 2.2;
+    const arr = [100];
+    for (let i = 1; i <= 24; i++) {
+      m = m * 0.82 + (Math.random() - 0.5) * 2.1;
+      arr.push(Number((arr[i - 1] * (1 + (m + (Math.random() - 0.5) * 1.4) / 100)).toFixed(4)));
+    }
+    return arr;
+  });
+  return { paths, hints, metas, bars: 20 };
+}
+app.all('/api/arena', (req, res) => {
+  if (req.method === 'GET') {
+    return res.json({ ok: true, rankings: getRankings() });
+  }
+  const b = req.body || {};
+  const uid = String(req.headers['x-guild-device'] || b.uid || 'anon');
+  const action = String(b.action || '');
+  if (action === 'prepare') {
+    if (!checkRateLimit(`arena_prep:${uid}`, 400)) {
+      return res.status(429).json({ ok: false, error: '잠시 후 다시 시도해 주세요.' });
+    }
+    const deal = buildArenaPaths();
+    const id = 'duel_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    _arenaDeals.set(id, { ...deal, ts: Date.now() });
+    if (_arenaDeals.size > 500) {
+      const now = Date.now();
+      for (const [k, v] of _arenaDeals) { if (now - v.ts > 600000) _arenaDeals.delete(k); }
+    }
+    const hiddenPaths = deal.paths.map(p => p.slice(0, 21));
+    return res.json({ ok: true, id, hints: deal.hints, metas: deal.metas, bars: deal.bars, paths: hiddenPaths });
+  }
+  if (action === 'commit') {
+    if (!checkRateLimit(`arena_commit:${uid}`, 450)) {
+      return res.status(429).json({ ok: false, error: '이미 경기를 시작하고 있습니다.' });
+    }
+    const id = String(b.id || '');
+    const deal = _arenaDeals.get(id) || buildArenaPaths();
+    _arenaDeals.delete(id);
+    const bot = deal.paths.map(p => Math.abs((p[24] || 100) / (p[20] || 100) - 1)).reduce((best, v, i, all) => v > all[best] ? i : best, 0);
+    const botSide = (deal.paths[bot][24] || 100) >= (deal.paths[bot][20] || 100) ? 1 : -1;
+    return res.json({ ok: true, id, ...deal, bot, botSide });
+  }
+  return res.status(400).json({ ok: false, error: 'unknown arena action' });
 });
 
 app.post('/api/player/sync', express.text({ type: 'text/plain', limit: '256kb' }), (req, res) => {
@@ -800,15 +906,20 @@ app.post('/api/player/sync', express.text({ type: 'text/plain', limit: '256kb' }
   if (!p || !p.uid) return res.status(400).json({ error: 'uid required' });
   const prev = db.players[p.uid] || {};
   const isClosing = !!p.offline;
+  const rawName = String(p.name || prev.name || '').trim();
+  const cleanName = (!rawName || rawName === '초보 센터장' || rawName === '초보채굴장' || rawName === '센터장')
+    ? ('채굴러' + (100 + (Math.abs(String(p.uid).split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0)) % 900)))
+    : rawName.slice(0, 12);
   db.players[p.uid] = {
     ...prev,
     ...p,
+    name: cleanName,
     offline: undefined,
     wealth: Math.max(0, Number(p.wealth ?? prev.wealth ?? 0)),
     lastSeen: isClosing ? (Date.now() - 45000) : Date.now()
   };
   saveDb();
-  res.json({ ok: true, rankings: getRankings(), online: getOnlineSnapshot() });
+  res.json({ ok: true, rankings: getRankings(), online: getOnlineSnapshot(), chat: (db.chat || []).slice(-40) });
 });
 
 
@@ -954,7 +1065,16 @@ app.post('/api/core/market/claim', (req, res) => {
 app.post('/api/core/market/order', (req, res) => {
   const b = req.body || {};
   const uid = String(b.uid || '').trim();
-  const ownerName = String(b.name || '센터장').trim().slice(0, 12);
+  const clientOrderId = String(b.clientOrderId || '').trim();
+  if (clientOrderId) {
+    const cached = getIdemp(`order:${uid}:${clientOrderId}`);
+    if (cached) return res.json(cached);
+  }
+  if (uid && !checkRateLimit(`order:${uid}`, 450)) {
+    return res.status(429).json({ ok: false, error: '주문이 너무 빠릅니다. 잠시 후 다시 시도해 주세요.' });
+  }
+  const rawOwner = String(b.name || '').trim();
+  const ownerName = (!rawOwner || rawOwner === '초보 센터장' || rawOwner === '센터장') ? '채굴러' : rawOwner.slice(0, 12);
   const side = b.side === 'buy' ? 'buy' : 'sell';
   const price = Math.floor(Number(b.price) || 0);
   const qty = Math.floor(Number(b.qty) || 0);
@@ -1022,19 +1142,24 @@ app.post('/api/core/market/order', (req, res) => {
 
   // If buyer paid limit price * qty upfront, calculate price-improvement USDT refund
   const usdtRefund = side === 'buy' ? Math.max(0, (filledQty * price) - filledUsdt) : 0;
-  res.json({
+  const orderResp = {
     ...buildCoreMarketSnapshot(uid),
     filledQty,
     filledUsdt,
     usdtRefund,
     remaining,
     order: createdOrder
-  });
+  };
+  if (clientOrderId) setIdemp(`order:${uid}:${clientOrderId}`, orderResp);
+  res.json(orderResp);
 });
 
 app.post('/api/core/market/cancel', (req, res) => {
   const uid = String(req.body?.uid || '').trim();
   const oid = String(req.body?.oid || '').trim();
+  if (uid && oid && !checkRateLimit(`cancel:${uid}:${oid}`, 400)) {
+    return res.status(429).json({ ok: false, error: '취소 요청 처리 중입니다.' });
+  }
   const cm = ensureCoreMarket();
   const idx = cm.orders.findIndex(o => o.id === oid && o.uid === uid);
   if (idx < 0) return res.status(404).json({ ok: false, error: '주문을 찾을 수 없거나 이미 체결되었습니다.' });
@@ -1051,6 +1176,15 @@ app.post('/api/core/market/cancel', (req, res) => {
 });
 
 app.post('/api/core/mint-coin', (req, res) => {
+  const reqUid = String(req.body?.uid || 'anon');
+  const mintIdemp = String(req.body?.clientOrderId || '').trim();
+  if (mintIdemp) {
+    const cached = getIdemp(`mint:${reqUid}:${mintIdemp}`);
+    if (cached) return res.json(cached);
+  }
+  if (!checkRateLimit(`mint:${reqUid}`, 1000)) {
+    return res.status(429).json({ ok: false, error: '코인 발행 요청이 처리 중입니다.' });
+  }
   db.customCoins ||= [];
   if (db.customCoins.length >= 10) {
     return res.status(400).json({ ok: false, error: '서버 발행 한도(최대 10종)가 모두 찼습니다!' });
@@ -1076,7 +1210,9 @@ app.post('/api/core/mint-coin', (req, res) => {
   };
   db.customCoins.push(entry);
   saveDb();
-  res.json({ ok: true, coin: entry, coins: db.customCoins });
+  const mintResp = { ok: true, coin: entry, coins: db.customCoins };
+  if (mintIdemp) setIdemp(`mint:${reqUid}:${mintIdemp}`, mintResp);
+  res.json(mintResp);
 });
 
 app.get('/api/poly', (req, res) => {
@@ -1087,7 +1223,14 @@ app.get('/api/poly', (req, res) => {
 
 app.post('/api/poly/bet', (req, res) => {
   db.polymarket ||= freshPolymarket();
-  const { uid, marketId, side, amount } = req.body || {};
+  const { uid, marketId, side, amount, clientOrderId } = req.body || {};
+  if (clientOrderId) {
+    const cached = getIdemp(`poly:${uid}:${clientOrderId}`);
+    if (cached) return res.json(cached);
+  }
+  if (uid && !checkRateLimit(`poly:${uid}`, 450)) {
+    return res.status(429).json({ ok: false, error: '베팅 요청이 너무 빠릅니다.' });
+  }
   const m = db.polymarket.markets.find(x => x.id === marketId);
   const amt = Math.max(1, Math.min(1000, Math.floor(Number(amount) || 0)));
   if (!uid || !m || m.status !== 'open' || (side !== 'yes' && side !== 'no') || amt < 1) {
@@ -1102,7 +1245,9 @@ app.post('/api/poly/bet', (req, res) => {
   else m.noPool = (Number(m.noPool) || 0) + amt;
   m.bets[uid] = { side, amount: (prev?.amount || 0) + amt, claimed: false };
   saveDb();
-  res.json({ ok: true, markets: db.polymarket.markets.map(x => formatPolyMarket(x, uid)) });
+  const polyResp = { ok: true, markets: db.polymarket.markets.map(x => formatPolyMarket(x, uid)) };
+  if (clientOrderId) setIdemp(`poly:${uid}:${clientOrderId}`, polyResp);
+  res.json(polyResp);
 });
 
 app.post('/api/poly/claim', (req, res) => {
@@ -1440,7 +1585,17 @@ app.post('/api/guild/chat', (req, res) => {
 app.all('/api/war', handleGuildApi);
 
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, path: '/ws' });
+const wss = new WebSocketServer({ noServer: true, perMessageDeflate: false });
+server.on('upgrade', (req, socket, head) => {
+  const pathname = String(req.url || '').split('?')[0];
+  if (pathname === '/ws') {
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      wss.emit('connection', ws, req);
+    });
+  } else {
+    socket.destroy();
+  }
+});
 let pvpWaiter = null;
 
 function broadcast(obj) {
@@ -1462,6 +1617,11 @@ wss.on('connection', (ws) => {
     let data;
     try { data = JSON.parse(raw.toString()); } catch { return; }
 
+    if (data.type === 'hello' && data.uid) {
+      ws.uid = String(data.uid);
+      if (db.players[ws.uid]) db.players[ws.uid].lastSeen = Date.now();
+      broadcast({ type: 'presence', online: getOnlineSnapshot(), rankings: getRankings() });
+    }
     if (data.type === 'sync_player' && data.player?.uid) {
       const p = data.player;
       ws.uid = p.uid;
@@ -1572,6 +1732,29 @@ initPersistence().then(() => {
   sanitizeLegacyPlayers();
   backfillPlayersFromAccounts();
   migrateTestNicknamesOnce();
+  (function migrateDefaultNicksToMinerNum() {
+    let changed = 0;
+    const isDef = (n) => {
+      const s = String(n || '').replace(/\s+/g, '').trim();
+      return !s || s === '초보센터장' || s === '초보채굴장' || s === '센터장';
+    };
+    const used = new Set(Object.values(db.players || {}).map(p => String(p?.name || '').trim()));
+    for (const [uid, p] of Object.entries(db.players || {})) {
+      if (!p || !isDef(p.name)) continue;
+      let pick = '';
+      for (let k = 0; k < 50; k++) {
+        const cand = '채굴러' + (100 + Math.floor(Math.random() * 900));
+        if (!used.has(cand)) { pick = cand; break; }
+      }
+      if (!pick) pick = '채굴러' + (1000 + changed);
+      used.add(pick);
+      p.name = pick;
+      if (db.guildState?.memberNames?.[uid]) db.guildState.memberNames[uid] = pick;
+      if (db.mainnet?.miners?.[uid]) db.mainnet.miners[uid].name = pick;
+      changed++;
+    }
+    if (changed > 0) { saveDb(); console.log(`[Nick Migration] Converted ${changed} default nicknames to 채굴러XXX.`); }
+  })();
   setInterval(() => { flushDb().catch(() => {}); }, 30000);
   server.listen(PORT, () => {
     console.log(`Crypto Core Tycoon Server running on port ${PORT} | storage=${getStorageMode()} | dataDir=${DATA_DIR} | players=${Object.keys(db.players).length} | accounts=${Object.keys(db.accounts).length}`);
