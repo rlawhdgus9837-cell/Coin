@@ -1,6 +1,6 @@
 {
   "appId": "com.cryptocore.tycoon",
-  "appName": "크립토 코어 타이쿤",
+  "appName": "방구석 채굴왕",
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
@@ -8,6 +8,9 @@
   },
   "android": {
     "allowMixedContent": false,
+    "backgroundColor": "#0b1220"
+  },
+  "ios": {
     "backgroundColor": "#0b1220"
   }
 }

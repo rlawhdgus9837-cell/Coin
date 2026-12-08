@@ -1,7 +1,7 @@
 {
   "name": "crypto-core-tycoon",
   "version": "1.0.0",
-  "description": "Crypto Core Tycoon - Unified Server & Capacitor Android Build",
+  "description": "방구석 채굴왕 - 방치형 코인채굴 시뮬레이터",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
